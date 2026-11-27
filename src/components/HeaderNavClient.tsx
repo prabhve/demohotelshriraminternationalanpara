@@ -2,27 +2,27 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Menu, X } from 'lucide-react';
+import { Calendar, Menu, X, Phone } from 'lucide-react';
 import { HOTEL_CONFIG } from '../config/hotelConfig';
 
 export type NavSectionId =
   | 'home'
   | 'about'
-  | 'rooms'
+  | 'accommodation'
   | 'dining'
   | 'facilities'
   | 'gallery'
-  | 'location'
+  | 'reviews'
   | 'contact';
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'rooms', label: 'Rooms' },
+  { id: 'accommodation', label: 'Accommodation' },
   { id: 'dining', label: 'Dining' },
   { id: 'facilities', label: 'Facilities' },
   { id: 'gallery', label: 'Gallery' },
-  { id: 'location', label: 'Location' },
+  { id: 'reviews', label: 'Reviews' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -34,16 +34,16 @@ export const HeaderNavClient: React.FC = () => {
     const sectionIds: NavSectionId[] = [
       'home',
       'about',
-      'rooms',
+      'accommodation',
       'dining',
       'facilities',
       'gallery',
-      'location',
+      'reviews',
       'contact',
     ];
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
+      const scrollPosition = window.scrollY + 150;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];
         const el = document.getElementById(id);
@@ -59,36 +59,44 @@ export const HeaderNavClient: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E0D8] shadow-2xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
-        {/* Left: Authentic Monogram Wordmark & Hotel Name */}
+    <header className="sticky top-0 z-40 bg-[#F6F1E8]/95 backdrop-blur-md border-b border-[#E4D8C9] shadow-2xs transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 lg:h-21 flex items-center justify-between gap-3 sm:gap-6">
+        {/* Left: Authentic Monogram & Hotel Wordmark */}
         <a
           href="#home"
-          onClick={() => setActiveNav('home')}
-          className="flex items-center gap-3 shrink-0 group"
+          onClick={() => {
+            setActiveNav('home');
+            setMobileMenuOpen(false);
+          }}
+          className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group"
         >
           <Image
             src="/assets/hotel/branding/sri-monogram.svg"
             alt="Hotel Shri Ram International Monogram"
-            width={40}
-            height={40}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-[#C5A059]/40 shrink-0"
+            width={42}
+            height={42}
+            className="w-9 h-9 sm:w-10.5 sm:h-10.5 rounded-lg border border-[#B8955E]/50 shrink-0 shadow-2xs"
           />
-          <span
-            className="text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#1C2420] group-hover:text-[#1B3B2B] transition-colors whitespace-nowrap"
-            style={{
-              fontFamily:
-                "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-            }}
-          >
-            {HOTEL_CONFIG.name}
-          </span>
+          <div className="min-w-0">
+            <span
+              className="block text-base sm:text-xl lg:text-[23px] font-semibold tracking-tight text-[#292522] group-hover:text-[#5B202B] transition-colors truncate"
+              style={{
+                fontFamily:
+                  "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+              }}
+            >
+              {HOTEL_CONFIG.name}
+            </span>
+            <span className="hidden sm:block text-[11px] uppercase tracking-[0.14em] text-[#73745F] font-medium">
+              Auri More · Anpara, Sonbhadra
+            </span>
+          </div>
         </a>
 
-        {/* Center Navigation: Home, About, Rooms, Dining, Facilities, Gallery, Location, Contact */}
+        {/* Center Navigation: Home, About, Accommodation, Dining, Facilities, Gallery, Reviews, Contact */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-[#4A5550]"
+          className="hidden xl:flex items-center gap-6 text-[13px] font-medium text-[#292522]/80"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.id;
@@ -97,15 +105,15 @@ export const HeaderNavClient: React.FC = () => {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setActiveNav(item.id)}
-                className={`relative py-1 transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'text-[#1B3B2B] font-semibold'
-                    : 'hover:text-[#1C2420]'
+                    ? 'text-[#5B202B] font-semibold'
+                    : 'hover:text-[#5B202B]'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#C5A059] rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B8955E] rounded-full" />
                 )}
               </a>
             );
@@ -113,12 +121,12 @@ export const HeaderNavClient: React.FC = () => {
         </nav>
 
         {/* Right: Book Your Stay Button + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="#booking"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#FAF8F5] bg-[#1B3B2B] hover:bg-[#142C20] rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-2xs"
+            className="hidden sm:inline-flex items-center gap-2 px-4.5 py-2.5 text-xs font-semibold text-[#F6F1E8] bg-[#5B202B] hover:bg-[#45161F] border border-[#B8955E]/35 rounded-md transition-colors whitespace-nowrap shrink-0 shadow-2xs"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
+            <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
             <span>Book Your Stay</span>
           </a>
 
@@ -129,10 +137,10 @@ export const HeaderNavClient: React.FC = () => {
               mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden p-2.5 text-[#1C2420] hover:bg-[#EAE4DC] rounded-lg transition-colors cursor-pointer"
+            className="xl:hidden p-2.5 text-[#292522] hover:bg-[#E8DDD0] border border-[#E4D8C9] rounded-md transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 text-[#5B202B]" />
             ) : (
               <Menu className="w-5 h-5" />
             )}
@@ -140,12 +148,12 @@ export const HeaderNavClient: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Slide-Out Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E0D8] px-4 pt-3 pb-5 shadow-lg">
+        <div className="xl:hidden bg-[#F6F1E8] border-b border-[#E4D8C9] px-4 pt-3 pb-5 shadow-lg">
           <nav
             aria-label="Mobile Navigation"
-            className="grid grid-cols-2 gap-1.5 text-sm font-medium text-[#1C2420]"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-sm font-medium text-[#292522]"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.id;
@@ -157,10 +165,10 @@ export const HeaderNavClient: React.FC = () => {
                     setActiveNav(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`px-3 py-2.5 rounded-lg transition-colors ${
+                  className={`px-3.5 py-2.5 rounded-md transition-colors border ${
                     isActive
-                      ? 'bg-[#1B3B2B]/10 text-[#1B3B2B] font-semibold'
-                      : 'hover:bg-[#FAF8F5]'
+                      ? 'bg-[#5B202B] text-[#F6F1E8] border-[#5B202B] font-semibold'
+                      : 'bg-white/70 border-[#E4D8C9] hover:bg-[#E8DDD0]'
                   }`}
                 >
                   {item.label}
@@ -169,13 +177,22 @@ export const HeaderNavClient: React.FC = () => {
             })}
           </nav>
 
-          <div className="mt-4 pt-3 border-t border-[#E5E0D8]">
+          <div className="mt-4 pt-3 border-t border-[#E4D8C9] flex flex-col sm:flex-row gap-2.5">
             <a
               href="#booking"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full py-3 px-4 bg-[#1B3B2B] text-[#FAF8F5] text-center text-xs font-semibold rounded-lg shadow-2xs"
+              className="flex-1 py-3 px-4 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-center text-xs font-semibold rounded-md shadow-2xs inline-flex items-center justify-center gap-2"
             >
-              Book Your Stay
+              <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
+              <span>Book Your Stay</span>
+            </a>
+            <a
+              href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 px-4 bg-white border border-[#E4D8C9] text-[#292522] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2 tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
+              <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
             </a>
           </div>
         </div>

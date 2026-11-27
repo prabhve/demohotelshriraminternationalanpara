@@ -9,6 +9,7 @@ import {
   Eye,
   MessageSquare,
   X,
+  Building2,
 } from 'lucide-react';
 import { HOTEL_CONFIG, RoomPreferenceOption } from '../config/hotelConfig';
 
@@ -48,134 +49,260 @@ export const RoomsShowcaseClient: React.FC = () => {
   };
 
   return (
-    <>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-wider text-[#1B3B2B] uppercase mb-2">
-            Rooms & Accommodation
-          </p>
-          <h2
-            className="text-3xl sm:text-4xl font-semibold text-[#1C2420]"
-            style={{
-              fontFamily:
-                "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-            }}
-          >
-            Comfortable Stays Tailored to Your Visit
-          </h2>
-          <p className="text-sm sm:text-base text-[#4A5550] mt-3 leading-relaxed">
-            Our three-storey property features 40 well-furnished guest rooms equipped with air conditioning, seasonal heating, attached bathrooms with hot and cold water, wardrobes, and room service. Select your stay preference below to enquire for live availability and current tariffs directly from our front desk.
-          </p>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {ROOM_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setRoomCategoryFilter(cat)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                roomCategoryFilter === cat
-                  ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B]'
-                  : 'bg-[#FAF8F5] text-[#4A5550] border-[#D5CFC4] hover:text-[#1C2420]'
-              }`}
+    <section
+      id="accommodation"
+      className="py-16 md:py-24 bg-[#E8DDD0]/55 border-b border-[#E4D8C9]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header & Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
+              Accommodation · 40 Guest Rooms Across 3 Floors
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+              style={{
+                fontFamily:
+                  "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+              }}
             >
-              {cat === 'All' ? 'All Stay Options' : cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-        {filteredRooms.map((room) => (
-          <div
-            key={room.id}
-            className="bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] transition-colors rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs"
-          >
-            <div>
-              <div className="relative h-56 bg-[#13281E] overflow-hidden">
-                <Image
-                  src={room.imageSrc}
-                  alt={room.imageAlt}
-                  width={960}
-                  height={660}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
-                  <span className="font-medium text-[#E6C98F]">
-                    {room.categoryTag}
-                  </span>
-                  <span>{room.occupancy}</span>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <h3
-                  className="text-2xl font-semibold text-[#1C2420]"
-                  style={{
-                    fontFamily:
-                      "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-                  }}
-                >
-                  {room.label}
-                </h3>
-                <p className="text-xs font-medium text-[#1B3B2B] mt-1">
-                  {room.subtitle}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4A5550] mt-3 pb-4 border-b border-[#E5E0D8]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <BedDouble className="w-3.5 h-3.5 text-[#1B3B2B]" />
-                    {room.bedding}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <ThermometerSun className="w-3.5 h-3.5 text-[#1B3B2B]" />
-                    {room.climateControl}
-                  </span>
-                </div>
-
-                <p className="text-sm text-[#4A5550] mt-4 leading-relaxed">
-                  {room.description}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {room.inclusions.map((inc, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2 text-xs text-[#1C2420]"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1B3B2B] shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="px-6 py-4 bg-white border-t border-[#E5E0D8] grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveRoomModal(room)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] border border-[#D5CFC4] text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Eye className="w-3.5 h-3.5 text-[#1B3B2B]" />
-                <span>Room Details</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleSelectRoomForEnquiry(room.id)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#1B3B2B] hover:bg-[#142C20] text-[#FAF8F5] text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-[#C5A059]" />
-                <span>Enquire Now</span>
-              </button>
-            </div>
+              Practical Comfort Tailored for Business &amp; Family Stays
+            </h2>
+            <p className="text-sm sm:text-base text-[#5C554E] mt-3 leading-relaxed">
+              Our three-storey property at Auri More offers 40 furnished
+              air-conditioned guest rooms equipped with seasonal room heating,
+              attached bathrooms with hot and cold running water, wooden
+              wardrobes, television, and room service. Select a stay preference
+              below to enquire directly with our reception desk.
+            </p>
           </div>
-        ))}
+
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {ROOM_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setRoomCategoryFilter(cat)}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                  roomCategoryFilter === cat
+                    ? 'bg-[#5B202B] text-[#F6F1E8] border-[#5B202B] shadow-2xs'
+                    : 'bg-[#FFFFFF] text-[#292522] border-[#E4D8C9] hover:bg-[#F6F1E8]'
+                }`}
+              >
+                {cat === 'All' ? 'All Stay Options' : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Varied Editorial Accommodation Showcase */}
+        <div className="space-y-8">
+          {filteredRooms.map((room, index) => {
+            const isFeaturedLead = index === 0 && roomCategoryFilter === 'All';
+
+            if (isFeaturedLead) {
+              return (
+                <article
+                  key={room.id}
+                  className="bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] transition-colors rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs"
+                >
+                  <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] bg-[#292522] overflow-hidden">
+                    <Image
+                      src={room.imageSrc}
+                      alt={room.imageAlt}
+                      width={960}
+                      height={660}
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-103"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F6F1E8]">
+                      <span className="px-2.5 py-1 rounded bg-[#5B202B] text-[#F6F1E8] font-semibold border border-[#B8955E]/40">
+                        {room.categoryTag}
+                      </span>
+                      <span className="font-medium text-[#E8DDD0]">
+                        {room.occupancy}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#73745F] mb-1.5">
+                        <Building2 className="w-3.5 h-3.5 text-[#5B202B]" />
+                        <span>Primary Room Configuration</span>
+                      </div>
+                      <h3
+                        className="text-2xl sm:text-3xl font-semibold text-[#292522]"
+                        style={{
+                          fontFamily:
+                            "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+                        }}
+                      >
+                        {room.label}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-medium text-[#5B202B] mt-1">
+                        {room.subtitle}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5C554E] mt-4 pb-4 border-b border-[#E4D8C9]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <BedDouble className="w-4 h-4 text-[#5B202B]" />
+                          {room.bedding}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <ThermometerSun className="w-4 h-4 text-[#5B202B]" />
+                          {room.climateControl}
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-[#5C554E] mt-4 leading-relaxed">
+                        {room.description}
+                      </p>
+
+                      <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {room.inclusions.map((inc, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-xs text-[#292522]"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#5B202B] shrink-0 mt-0.5" />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-7 pt-5 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs text-[#73745F]">
+                        Live availability &amp; tariff confirmed directly by
+                        reception
+                      </span>
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setActiveRoomModal(room)}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F6F1E8] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-[#5B202B]" />
+                          <span>View Details</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectRoomForEnquiry(room.id)}
+                          className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+                          <span>Enquire for Stay</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            }
+
+            return null;
+          })}
+
+          {/* Secondary 2-Column Editorial Cards for Corporate & Family/Group Stays */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+            {filteredRooms
+              .filter((_, idx) => !(idx === 0 && roomCategoryFilter === 'All'))
+              .map((room) => (
+                <article
+                  key={room.id}
+                  className="bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] transition-colors rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs"
+                >
+                  <div>
+                    <div className="relative h-60 bg-[#292522] overflow-hidden">
+                      <Image
+                        src={room.imageSrc}
+                        alt={room.imageAlt}
+                        width={960}
+                        height={660}
+                        loading="lazy"
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-103"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/80 via-transparent to-transparent" />
+                      <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between text-xs text-[#F6F1E8]">
+                        <span className="px-2.5 py-1 rounded bg-[#5B202B] text-[#F6F1E8] font-semibold border border-[#B8955E]/40">
+                          {room.categoryTag}
+                        </span>
+                        <span className="text-[#E8DDD0]">{room.occupancy}</span>
+                      </div>
+                    </div>
+
+                    <div className="p-6 sm:p-7">
+                      <h3
+                        className="text-2xl font-semibold text-[#292522]"
+                        style={{
+                          fontFamily:
+                            "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+                        }}
+                      >
+                        {room.label}
+                      </h3>
+                      <p className="text-xs font-medium text-[#5B202B] mt-1">
+                        {room.subtitle}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5C554E] mt-3.5 pb-3.5 border-b border-[#E4D8C9]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <BedDouble className="w-3.5 h-3.5 text-[#5B202B]" />
+                          {room.bedding}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <ThermometerSun className="w-3.5 h-3.5 text-[#5B202B]" />
+                          {room.climateControl}
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-[#5C554E] mt-4 leading-relaxed">
+                        {room.description}
+                      </p>
+
+                      <ul className="mt-4 space-y-2">
+                        {room.inclusions.map((inc, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-xs text-[#292522]"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#5B202B] shrink-0 mt-0.5" />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-7 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveRoomModal(room)}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#5B202B]" />
+                      <span>Room Details</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelectRoomForEnquiry(room.id)}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+                      <span>Enquire Now</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
       </div>
 
       {/* Room Details Modal */}
@@ -184,16 +311,16 @@ export const RoomsShowcaseClient: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={activeRoomModal.label}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#292522]/80 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setActiveRoomModal(null)}
         >
           <div
-            className="bg-white border border-[#E5E0D8] rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl"
+            className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 bg-[#152D21] text-[#FAF8F5] flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#5B202B] text-[#F6F1E8] flex items-center justify-between">
               <div>
-                <span className="text-xs text-[#E6C98F] font-medium">
+                <span className="text-xs text-[#E8DDD0] font-medium">
                   {activeRoomModal.categoryTag}
                 </span>
                 <h3
@@ -210,14 +337,14 @@ export const RoomsShowcaseClient: React.FC = () => {
                 type="button"
                 onClick={() => setActiveRoomModal(null)}
                 aria-label="Close room details"
-                className="p-1.5 text-[#D5CFC4] hover:text-white rounded-lg cursor-pointer"
+                className="p-1.5 text-[#E8DDD0] hover:text-white rounded-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-              <div className="h-60 bg-[#13281E] rounded-xl overflow-hidden">
+              <div className="h-60 bg-[#292522] rounded-lg overflow-hidden">
                 <Image
                   src={activeRoomModal.imageSrc}
                   alt={activeRoomModal.imageAlt}
@@ -228,52 +355,52 @@ export const RoomsShowcaseClient: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div className="p-3 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg">
-                  <span className="text-[#4A5550] block">Occupancy</span>
-                  <strong className="text-[#1C2420] mt-0.5 block">
+                <div className="p-3 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md">
+                  <span className="text-[#5C554E] block">Occupancy</span>
+                  <strong className="text-[#292522] mt-0.5 block">
                     {activeRoomModal.occupancy}
                   </strong>
                 </div>
-                <div className="p-3 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg">
-                  <span className="text-[#4A5550] block">Bedding</span>
-                  <strong className="text-[#1C2420] mt-0.5 block">
+                <div className="p-3 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md">
+                  <span className="text-[#5C554E] block">Bedding</span>
+                  <strong className="text-[#292522] mt-0.5 block">
                     {activeRoomModal.bedding}
                   </strong>
                 </div>
-                <div className="p-3 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg">
-                  <span className="text-[#4A5550] block">Climate Control</span>
-                  <strong className="text-[#1C2420] mt-0.5 block">
+                <div className="p-3 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md">
+                  <span className="text-[#5C554E] block">Climate Control</span>
+                  <strong className="text-[#292522] mt-0.5 block">
                     {activeRoomModal.climateControl}
                   </strong>
                 </div>
               </div>
 
-              <p className="text-sm text-[#4A5550] leading-relaxed">
+              <p className="text-sm text-[#5C554E] leading-relaxed">
                 {activeRoomModal.description}
               </p>
 
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1B3B2B] mb-2.5">
-                  Room Amenities & Inclusions
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B202B] mb-2.5">
+                  Confirmed Room Amenities &amp; Inclusions
                 </h4>
                 <ul className="space-y-2">
                   {activeRoomModal.inclusions.map((inc, i) => (
                     <li
                       key={i}
-                      className="flex items-center gap-2 text-xs text-[#1C2420]"
+                      className="flex items-center gap-2 text-xs text-[#292522]"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#1B3B2B] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E0D8] flex flex-wrap items-center justify-end gap-3">
+              <div className="pt-4 border-t border-[#E4D8C9] flex flex-wrap items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveRoomModal(null)}
-                  className="px-4 py-2.5 bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] border border-[#D5CFC4] text-xs font-semibold rounded-lg cursor-pointer"
+                  className="px-4 py-2.5 bg-[#F6F1E8] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md cursor-pointer"
                 >
                   Close
                 </button>
@@ -284,9 +411,9 @@ export const RoomsShowcaseClient: React.FC = () => {
                     setActiveRoomModal(null);
                     handleSelectRoomForEnquiry(id);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1B3B2B] hover:bg-[#142C20] text-[#FAF8F5] text-xs font-semibold rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#C5A059]" />
+                  <MessageSquare className="w-4 h-4 text-[#B8955E]" />
                   <span>Enquire Availability on WhatsApp</span>
                 </button>
               </div>
@@ -294,6 +421,6 @@ export const RoomsShowcaseClient: React.FC = () => {
           </div>
         </div>
       )}
-    </>
+    </section>
   );
 };

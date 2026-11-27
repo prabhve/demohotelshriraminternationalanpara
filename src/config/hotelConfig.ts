@@ -28,19 +28,29 @@ export interface GalleryPhotoItem {
   subtitle: string;
   hindiSubtitle: string;
   src: string;
-  category: 'Exterior' | 'Guest Rooms' | 'Dining' | 'Facilities';
+  category: 'Exterior' | 'Reception' | 'Guest Rooms' | 'Dining' | 'Facilities';
   width: number;
   height: number;
+  aspectClass?: string;
+}
+
+export interface HeroSlideItem {
+  id: string;
+  src: string;
+  alt: string;
+  captionTitle: string;
+  captionLocation: string;
+  objectPosition?: string;
 }
 
 export const HOTEL_CONFIG = {
   name: 'Hotel Shri Ram International',
   alternateName: 'Hotel Sriram International',
   hindiName: 'होटल श्री राम इंटरनेशनल',
-  tagline: 'Welcome to Hotel Shri Ram International',
-  hindiTagline: 'होटल श्री राम इंटरनेशनल में आपका स्वागत है',
+  tagline: 'An Elegant Stay in the Heart of Anpara',
+  hindiTagline: 'अनपरा के केंद्र में एक सुखद और भव्य ठहराव',
   subTagline:
-    'Experience a welcoming stay at Auri More, Near Police Station, Anpara. Well-furnished air-conditioned rooms, in-house multicuisine dining, banquet facilities, and convenient access just 1 km from Anpara Railway Station.',
+    'Discover a welcoming stay at Auri More, Anpara, Sonbhadra — featuring 40 furnished air-conditioned guest rooms, in-house multicuisine dining, Platinum Cafe, Hills Bar & Lounge, and an indoor banquet hall just 1.0 km from Anpara Railway Station.',
   hindiSubTagline:
     'औड़ी मोड़, अनपरा पुलिस स्टेशन के पास एक सुखद और आरामदायक ठहराव का अनुभव करें। अनपरा रेलवे स्टेशन से मात्र 1 किमी की दूरी पर सुसज्जित वातानुकूलित कमरे, मल्टी-कुज़ीन डाइनिंग और बैंक्वेट हॉल।',
   propertyFacts: {
@@ -71,6 +81,48 @@ export const HOTEL_CONFIG = {
     note: 'Standard check-in and check-out schedule (confirm flexible arrival or departure times directly with reception)',
     hindiNote: 'मानक चेक-इन और चेक-आउट समय (लचीले समय के लिए रिसेप्शन से संपर्क करें)',
   },
+  heroSlides: [
+    {
+      id: 'hero-facade-banner',
+      src: '/assets/hotel/exterior/hotel-facade-banner.jpg',
+      alt: 'Hotel Shri Ram International exterior facade and Platinum Cafe entrance at Auri More, Anpara',
+      captionTitle: 'Hotel Shri Ram International & Platinum Cafe Frontage',
+      captionLocation: 'Auri More, Near Police Station, NH-75, Anpara',
+      objectPosition: 'center center',
+    },
+    {
+      id: 'hero-tripadvisor-entrance',
+      src: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
+      alt: 'Hotel Shri Ram International building fascia, arched glass windows, and wrought-iron gate at Auri More',
+      captionTitle: 'Three-Storey Hotel Facade & Gated Forecourt',
+      captionLocation: 'Auri More, Anpara, Sonbhadra – 231225',
+      objectPosition: 'center 35%',
+    },
+    {
+      id: 'hero-banquet-hall',
+      src: '/assets/hotel/facilities/banquet-conference-hall.jpg',
+      alt: 'Indoor Banquet and Conference Hall at Hotel Shri Ram International, Anpara',
+      captionTitle: 'Indoor Banquet & Conference Hall',
+      captionLocation: 'Meetings, Corporate Events & Family Celebrations',
+      objectPosition: 'center center',
+    },
+    {
+      id: 'hero-guest-room',
+      src: '/assets/hotel/rooms/guest-room-main.jpg',
+      alt: 'Furnished air-conditioned guest room interior at Hotel Shri Ram International, Anpara',
+      captionTitle: '40 Furnished Air-Conditioned Guest Rooms',
+      captionLocation: 'Across Three Floors with Elevator & Backup Power',
+      objectPosition: 'center center',
+    },
+    {
+      id: 'hero-hills-bar',
+      src: '/assets/hotel/dining/hills-bar-lounge.jpg',
+      alt: 'Hills Bar and Lounge interior at Hotel Shri Ram International, Anpara',
+      captionTitle: 'In-House Multicuisine Dining & Hills Bar Lounge',
+      captionLocation: 'Ground-Floor Platinum Cafe & Evening Refreshments',
+      objectPosition: 'center center',
+    },
+  ] as HeroSlideItem[],
   ratingsAndSources: {
     googleMaps: {
       platform: 'Google Business Profile',
@@ -320,8 +372,8 @@ export const HOTEL_CONFIG = {
         'Convenient stay for families travelling across Sonbhadra, visiting local temples, or attending family celebrations in our in-house banquet hall. Coordinate single or multiple rooms directly with our reception desk.',
       hindiDescription:
         'सोनभद्र यात्रा, स्थानीय मंदिर दर्शन या पारिवारिक समारोहों के लिए एक या अधिक कमरों की सुविधा।',
-      imageSrc: '/assets/hotel/exterior/hotel-facade-banner.jpg',
-      imageAlt: 'Hotel Shri Ram International building exterior at Auri More, Anpara',
+      imageSrc: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
+      imageAlt: 'Hotel Shri Ram International building exterior and entrance at Auri More, Anpara',
       inclusions: [
         'Safe Auri More Location Adjacent to Anpara Police Station',
         'In-House Multicuisine Restaurant for Family Dining',
@@ -371,6 +423,19 @@ export const HOTEL_CONFIG = {
       height: 1480,
     },
     {
+      id: 'reception-tripadvisor-view',
+      title: 'Front Entrance Gate & Platinum Cafe Canopy',
+      hindiTitle: 'मुख्य प्रवेश द्वार एवं प्लैटिनम कैफे कैनोपी',
+      subtitle:
+        'Street-level view of the gated driveway, maroon flag, cream and burgundy fascia, and Platinum Cafe porch at Auri More.',
+      hindiSubtitle:
+        'औड़ी मोड़ स्थित मुख्य द्वार और प्लैटिनम कैफे पोर्च का दृश्य।',
+      src: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
+      category: 'Reception',
+      width: 768,
+      height: 868,
+    },
+    {
       id: 'guest-room-interior',
       title: 'Furnished Air-Conditioned Guest Room',
       hindiTitle: 'सुसज्जित वातानुकूलित अतिथि कमरा',
@@ -385,10 +450,10 @@ export const HOTEL_CONFIG = {
     },
     {
       id: 'platinum-cafe-porch',
-      title: 'Ground-Floor Entrance & Platinum Cafe Canopy',
-      hindiTitle: 'मुख्य प्रवेश द्वार एवं प्लैटिनम कैफे पोर्च',
+      title: 'Ground-Floor Reception Porch & Platinum Cafe',
+      hindiTitle: 'ग्राउंड-फ्लोर रिसेप्शन पोर्च एवं प्लैटिनम कैफे',
       subtitle:
-        'Close-up view of the hotel entrance canopy with Platinum Cafe signage, red entrance pillar, and forecourt gate.',
+        'Close-up view of the hotel entrance canopy with Platinum Cafe signage, red entrance pillar, and forecourt greenery.',
       hindiSubtitle:
         'प्लैटिनम कैफे साइनेज और मुख्य प्रवेश द्वार का दृश्य।',
       src: '/assets/hotel/dining/platinum-cafe-entrance.jpg',

@@ -1,5 +1,70 @@
 @import "tailwindcss";
 
+:root {
+  --bg-ivory: #F6F1E8;
+  --bg-champagne: #E8DDD0;
+  --bg-card: #FFFFFF;
+  --brand-burgundy: #5B202B;
+  --brand-burgundy-dark: #45161F;
+  --brand-charcoal: #292522;
+  --brand-gold: #B8955E;
+  --brand-olive: #73745F;
+  --border-stone: #E4D8C9;
+  --text-primary: #292522;
+  --text-muted: #5C554E;
+}
+
+@theme {
+  --color-ivory: #F6F1E8;
+  --color-champagne: #E8DDD0;
+  --color-burgundy: #5B202B;
+  --color-burgundy-dark: #45161F;
+  --color-charcoal: #292522;
+  --color-gold: #B8955E;
+  --color-olive: #73745F;
+  --color-stone: #E4D8C9;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--brand-charcoal);
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--brand-charcoal);
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+@keyframes kenBurnsSubtle {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-ken-burns {
+    animation: kenBurnsSubtle 7s ease-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns {
+    animation: none !important;
+    transform: scale(1) !important;
+  }
 }

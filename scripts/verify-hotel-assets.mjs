@@ -78,9 +78,10 @@ function scanDir(dir) {
   }
 }
 
+scanDir('app');
 scanDir('src');
 if (!hasError) {
-  console.log('[PASS] Zero external stock image URLs or hotlinks found in /src.');
+  console.log('[PASS] Zero external stock image URLs or hotlinks found in /app and /src.');
   console.log('=== VERIFICATION SUCCEEDED ===');
 } else {
   process.exit(1);

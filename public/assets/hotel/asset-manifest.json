@@ -29,6 +29,24 @@
       "dimensions": "1536x1480"
     },
     {
+      "filename": "platinum-cafe-tripadvisor.jpg",
+      "localPath": "/assets/hotel/reception/platinum-cafe-tripadvisor.jpg",
+      "category": "reception",
+      "actualSubject": "Street-level photograph of Hotel Shri Ram International showing cream and maroon fascia, four arched glass windows, ground-floor PLATINUM CAFE canopy, and wrought-iron entrance gate at Auri More, Anpara",
+      "originalSourceUrl": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/27/d2/73/getlstd-property-photo.jpg",
+      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
+      "dimensions": "768x868"
+    },
+    {
+      "filename": "hotel-entrance-platinum-cafe.jpg",
+      "localPath": "/assets/hotel/gallery/hotel-entrance-platinum-cafe.jpg",
+      "category": "gallery",
+      "actualSubject": "Gallery photograph of Hotel Shri Ram International facade and Platinum Cafe entrance at Auri More, Anpara",
+      "originalSourceUrl": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/27/d2/73/getlstd-property-photo.jpg",
+      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
+      "dimensions": "768x868"
+    },
+    {
       "filename": "platinum-cafe-entrance.jpg",
       "localPath": "/assets/hotel/dining/platinum-cafe-entrance.jpg",
       "category": "dining",

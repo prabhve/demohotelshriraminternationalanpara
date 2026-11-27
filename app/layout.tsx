@@ -1,9 +1,5 @@
 import type { Metadata } from 'next';
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from 'next/font/google';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -13,30 +9,34 @@ const cormorantGaramond = Cormorant_Garamond({
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
+  variable: '--font-manrope',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
+const rawAppUrl = process.env.APP_URL || '';
+const siteUrl = rawAppUrl.startsWith('http')
+  ? rawAppUrl
+  : 'https://demohotelshriraminternationalanpara.vercel.app';
 
 export const metadata: Metadata = {
-  title: 'Hotel Shri Ram International – Anpara, Sonbhadra',
+  metadataBase: new URL(siteUrl),
+  title: 'Hotel Shri Ram International – Auri More, Anpara, Sonbhadra',
   description:
-    'Official hospitality portal & WhatsApp reservation enquiry platform for Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh (231225).',
+    'Discover a welcoming stay at Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra (231225). 40 AC guest rooms, Platinum Cafe, Hills Bar & Banquet Hall.',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Hotel Shri Ram International – Anpara, Sonbhadra',
+    title: 'Hotel Shri Ram International – Auri More, Anpara, Sonbhadra',
     description:
-      'Official hospitality portal & WhatsApp reservation enquiry platform for Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh (231225).',
+      'Discover a welcoming stay at Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra (231225). 40 AC guest rooms, Platinum Cafe, Hills Bar & Banquet Hall.',
+    url: siteUrl,
     type: 'website',
     siteName: 'Hotel Shri Ram International',
+    locale: 'en_IN',
     images: [
       {
         url: '/assets/hotel/exterior/hotel-facade-banner.jpg',
@@ -48,10 +48,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hotel Shri Ram International – Anpara, Sonbhadra',
+    title: 'Hotel Shri Ram International – Auri More, Anpara, Sonbhadra',
     description:
-      'Official hospitality portal & WhatsApp reservation enquiry platform for Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh (231225).',
+      'Discover a welcoming stay at Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra (231225). 40 AC guest rooms, Platinum Cafe, Hills Bar & Banquet Hall.',
     images: ['/assets/hotel/exterior/hotel-facade-banner.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -61,10 +65,20 @@ const hotelJsonLd = {
   name: 'Hotel Shri Ram International',
   alternateName: 'Hotel Sriram International Anpara',
   description:
-    'Three-storey hotel offering 40 furnished air-conditioned guest rooms, multicuisine restaurant, Platinum Cafe entrance frontage, Hills Bar & Lounge, indoor banquet hall, and on-site parking at Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh.',
-  image: '/assets/hotel/exterior/hotel-facade-banner.jpg',
+    'Three-storey hotel offering 40 furnished air-conditioned guest rooms, in-house multicuisine restaurant, Platinum Cafe entrance frontage, Hills Bar & Lounge, indoor banquet hall, and on-site parking at Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh 231225.',
+  url: siteUrl,
+  image: [
+    `${siteUrl}/assets/hotel/exterior/hotel-facade-banner.jpg`,
+    `${siteUrl}/assets/hotel/reception/platinum-cafe-tripadvisor.jpg`,
+    `${siteUrl}/assets/hotel/rooms/guest-room-main.jpg`,
+    `${siteUrl}/assets/hotel/dining/hills-bar-lounge.jpg`,
+    `${siteUrl}/assets/hotel/facilities/banquet-conference-hall.jpg`,
+  ],
   telephone: ['+91-9598614567', '+91-5446-274049'],
   email: 'hotelsriraminternational2009@gmail.com',
+  checkinTime: '11:00',
+  checkoutTime: '11:30',
+  numberOfRooms: 40,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Auri More, Near Police Station, NH-75',
@@ -79,7 +93,7 @@ const hotelJsonLd = {
     longitude: 82.7676875,
   },
   hasMap:
-    'https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.2076875,82.7676875,17z/',
+    'https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.1981993,82.7670737,3230m/',
   amenityFeature: [
     {
       '@type': 'LocationFeatureSpecification',
@@ -88,17 +102,22 @@ const hotelJsonLd = {
     },
     {
       '@type': 'LocationFeatureSpecification',
-      name: 'On-site Parking',
+      name: 'On-Site Vehicle Parking',
       value: true,
     },
     {
       '@type': 'LocationFeatureSpecification',
-      name: 'Multicuisine Restaurant',
+      name: 'Multicuisine Restaurant & Platinum Cafe',
       value: true,
     },
     {
       '@type': 'LocationFeatureSpecification',
-      name: 'Banquet Hall',
+      name: 'Hills Bar & Lounge',
+      value: true,
+    },
+    {
+      '@type': 'LocationFeatureSpecification',
+      name: 'Banquet & Conference Hall',
       value: true,
     },
     {
@@ -117,12 +136,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${cormorantGaramond.variable} ${manrope.variable}`}
     >
       <body
-        className="bg-[#FAF8F5] text-[#1C2420] antialiased selection:bg-[#1B3B2B] selection:text-[#FAF8F5]"
+        className="bg-[#F6F1E8] text-[#292522] antialiased selection:bg-[#5B202B] selection:text-[#F6F1E8]"
         style={{
-          fontFamily: "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif",
+          fontFamily: "var(--font-manrope), 'Manrope', system-ui, sans-serif",
         }}
       >
         <script

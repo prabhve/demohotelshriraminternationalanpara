@@ -8,6 +8,7 @@ import { HOTEL_CONFIG, GalleryPhotoItem } from '../config/hotelConfig';
 const GALLERY_CATEGORIES = [
   'All',
   'Exterior',
+  'Reception',
   'Guest Rooms',
   'Dining',
   'Facilities',
@@ -51,92 +52,122 @@ export const PhotoGalleryClient: React.FC = () => {
       : null;
 
   return (
-    <>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-[#1B3B2B] uppercase mb-2">
-            Hotel Photo Gallery
-          </p>
-          <h2
-            className="text-3xl sm:text-4xl font-semibold text-[#1C2420]"
-            style={{
-              fontFamily:
-                "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-            }}
-          >
-            Explore Hotel Shri Ram International, Anpara
-          </h2>
-          <p className="text-sm sm:text-base text-[#4A5550] mt-2.5 leading-relaxed">
-            Browse authentic photographs of our building exterior at Auri More, the Platinum Cafe entrance canopy, furnished guest rooms, Hills Bar & Lounge, and our indoor banquet hall.
-          </p>
-        </div>
-
-        {/* Gallery Category Filter */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {GALLERY_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setGalleryCategory(cat);
-                setLightboxIndex(null);
+    <section
+      id="gallery"
+      className="py-16 md:py-24 bg-[#F6F1E8] border-b border-[#E4D8C9]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
+              Property Photo Gallery
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+              style={{
+                fontFamily:
+                  "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
               }}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                galleryCategory === cat
-                  ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B]'
-                  : 'bg-white text-[#4A5550] border-[#D5CFC4] hover:text-[#1C2420]'
-              }`}
             >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Gallery Grid using next/image */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredGallery.map((item, idx) => (
-          <div
-            key={item.id}
-            onClick={() => setLightboxIndex(idx)}
-            className="group bg-white border border-[#E5E0D8] hover:border-[#C5A059] rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs cursor-pointer transition-colors"
-          >
-            <div className="relative h-64 bg-[#14291E] overflow-hidden">
-              <Image
-                src={item.src}
-                alt={item.title}
-                width={item.width}
-                height={item.height}
-                loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute top-3 left-3 text-xs font-medium text-white bg-black/55 px-2.5 py-1 rounded">
-                {item.category}
-              </div>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightboxIndex(idx);
-                }}
-                aria-label={`Open ${item.title} in lightbox`}
-                className="absolute bottom-3 right-3 px-3 py-1.5 bg-black/70 hover:bg-black/85 text-[#FAF8F5] text-xs font-medium rounded-lg border border-white/20 inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Maximize2 className="w-3.5 h-3.5 text-[#C5A059]" />
-                <span>View Photo</span>
-              </button>
-            </div>
-            <div className="p-5">
-              <h3 className="text-base font-semibold text-[#1C2420]">
-                {item.title}
-              </h3>
-              <p className="text-xs text-[#4A5550] mt-1.5 leading-relaxed">
-                {item.subtitle}
-              </p>
-            </div>
+              Authentic Views of Hotel Shri Ram International
+            </h2>
+            <p className="text-sm sm:text-base text-[#5C554E] mt-2.5 leading-relaxed">
+              Explore actual photographs of our three-storey exterior at Auri
+              More, the Platinum Cafe entrance canopy, furnished guest rooms,
+              Hills Bar &amp; Lounge, and our indoor banquet hall.
+            </p>
           </div>
-        ))}
+
+          {/* Gallery Category Filter */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {GALLERY_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setGalleryCategory(cat);
+                  setLightboxIndex(null);
+                }}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                  galleryCategory === cat
+                    ? 'bg-[#5B202B] text-[#F6F1E8] border-[#5B202B] shadow-2xs'
+                    : 'bg-[#FFFFFF] text-[#292522] border-[#E4D8C9] hover:bg-[#E8DDD0]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Editorial Asymmetric Masonry-Style Grid using next/image */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {filteredGallery.map((item, idx) => {
+            // Varied editorial column spans when viewing 'All'
+            const colSpanClass =
+              galleryCategory === 'All'
+                ? idx === 0
+                  ? 'md:col-span-7'
+                  : idx === 1
+                    ? 'md:col-span-5'
+                    : idx === 5
+                      ? 'md:col-span-7'
+                      : idx === 6
+                        ? 'md:col-span-5'
+                        : 'md:col-span-4'
+                : 'md:col-span-6 lg:col-span-4';
+
+            return (
+              <article
+                key={item.id}
+                onClick={() => setLightboxIndex(idx)}
+                className={`${colSpanClass} group bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs cursor-pointer transition-colors`}
+              >
+                <div className="relative h-64 sm:h-72 bg-[#292522] overflow-hidden">
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-104"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/75 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-3.5 left-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#F6F1E8] bg-[#5B202B]/90 border border-[#B8955E]/40 px-2.5 py-1 rounded">
+                    {item.category}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIndex(idx);
+                    }}
+                    aria-label={`Open ${item.title} in fullscreen lightbox`}
+                    className="absolute bottom-3.5 right-3.5 px-3 py-1.5 bg-[#292522]/85 hover:bg-[#5B202B] text-[#F6F1E8] text-xs font-medium rounded-md border border-[#E4D8C9]/25 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5 text-[#B8955E]" />
+                    <span>Enlarge</span>
+                  </button>
+                </div>
+                <div className="p-5">
+                  <h3
+                    className="text-lg font-semibold text-[#292522]"
+                    style={{
+                      fontFamily:
+                        "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#5C554E] mt-1 leading-relaxed">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
 
       {/* Lightbox Modal with Next / Previous Navigation */}
@@ -145,20 +176,26 @@ export const PhotoGalleryClient: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#292522]/92 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="bg-[#152D21] border border-[#C5A059]/40 rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl"
+            className="bg-[#292522] border border-[#B8955E]/45 rounded-xl max-w-5xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-4">
+            <div className="px-5 py-3.5 bg-[#5B202B] border-b border-[#B8955E]/30 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-medium text-[#E6C98F]">
-                  {activeLightboxItem.category} · {lightboxIndex + 1} /{' '}
-                  {filteredGallery.length}
+                <span className="text-xs font-medium text-[#E8DDD0]">
+                  {activeLightboxItem.category} · Photograph {lightboxIndex + 1}{' '}
+                  of {filteredGallery.length}
                 </span>
-                <h3 className="text-base font-semibold text-[#FAF8F5]">
+                <h3
+                  className="text-lg font-semibold text-[#F6F1E8]"
+                  style={{
+                    fontFamily:
+                      "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+                  }}
+                >
                   {activeLightboxItem.title}
                 </h3>
               </div>
@@ -166,13 +203,13 @@ export const PhotoGalleryClient: React.FC = () => {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close photo lightbox"
-                className="p-2 text-[#D5CFC4] hover:text-white rounded-lg cursor-pointer"
+                className="p-2 text-[#E8DDD0] hover:text-white rounded-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative p-4 sm:p-6 bg-[#0F2218] flex items-center justify-center min-h-[320px] max-h-[72vh]">
+            <div className="relative p-4 sm:p-6 bg-[#1C1917] flex items-center justify-center min-h-[320px] max-h-[72vh]">
               {filteredGallery.length > 1 && (
                 <button
                   type="button"
@@ -183,7 +220,7 @@ export const PhotoGalleryClient: React.FC = () => {
                     )
                   }
                   aria-label="Previous photo"
-                  className="absolute left-3 sm:left-5 z-10 p-2.5 rounded-full bg-black/65 hover:bg-black/85 text-white border border-white/20 cursor-pointer transition-colors"
+                  className="absolute left-3 sm:left-5 z-10 p-2.5 rounded-full bg-[#292522]/85 hover:bg-[#5B202B] text-[#F6F1E8] border border-[#B8955E]/40 cursor-pointer transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -194,7 +231,7 @@ export const PhotoGalleryClient: React.FC = () => {
                 alt={activeLightboxItem.title}
                 width={activeLightboxItem.width}
                 height={activeLightboxItem.height}
-                className="max-h-[64vh] w-auto object-contain rounded-lg"
+                className="max-h-[64vh] w-auto object-contain rounded-md"
               />
 
               {filteredGallery.length > 1 && (
@@ -206,22 +243,22 @@ export const PhotoGalleryClient: React.FC = () => {
                     )
                   }
                   aria-label="Next photo"
-                  className="absolute right-3 sm:right-5 z-10 p-2.5 rounded-full bg-black/65 hover:bg-black/85 text-white border border-white/20 cursor-pointer transition-colors"
+                  className="absolute right-3 sm:right-5 z-10 p-2.5 rounded-full bg-[#292522]/85 hover:bg-[#5B202B] text-[#F6F1E8] border border-[#B8955E]/40 cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
               )}
             </div>
 
-            <div className="px-5 py-3.5 bg-[#11231A] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#D5CFC4]">
+            <div className="px-5 py-3.5 bg-[#292522] border-t border-[#E4D8C9]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#E8DDD0]">
               <span>{activeLightboxItem.subtitle}</span>
-              <span className="text-[#E6C98F]">
-                Hotel Shri Ram International, Anpara
+              <span className="text-[#B8955E] font-medium">
+                Hotel Shri Ram International · Auri More, Anpara
               </span>
             </div>
           </div>
         </div>
       )}
-    </>
+    </section>
   );
 };
