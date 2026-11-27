@@ -1,0 +1,6 @@
+{
+  "name": "Hotel Shri Ram International – Anpara, Sonbhadra",
+  "description": "Official hospitality portal & WhatsApp reservation enquiry platform for Hotel Shri Ram International, Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh (231225).",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,52 @@
+{
+  "property": "Hotel Shri Ram International",
+  "location": "Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh – 231225, India",
+  "coordinates": {
+    "latitude": 24.2076875,
+    "longitude": 82.7676875
+  },
+  "policy": "STRICT_VISUAL_HONESTY_NO_FAKE_OR_STOCK_PHOTOS",
+  "lastAudited": "2026-11-27",
+  "authorizedAssets": [
+    {
+      "fileName": "sri-monogram.svg",
+      "localPath": "/assets/hotel/logo/sri-monogram.svg",
+      "originalSource": "First-Party Typographic Brand Identity System",
+      "sourceUrl": "local://public/assets/hotel/logo/sri-monogram.svg",
+      "category": "logo",
+      "usagePermissionStatus": "Authorized First-Party Vector Graphic",
+      "optimizedVersion": "SVG vector (lossless)"
+    },
+    {
+      "fileName": "auri-more-architectural-elevation.svg",
+      "localPath": "/assets/hotel/exterior/auri-more-architectural-elevation.svg",
+      "originalSource": "First-Party Architectural Schematic (Non-Photographic)",
+      "sourceUrl": "local://public/assets/hotel/exterior/auri-more-architectural-elevation.svg",
+      "category": "exterior",
+      "usagePermissionStatus": "Authorized First-Party Schematic Illustration (Clearly labeled non-photograph while awaiting owner RAW photos)",
+      "optimizedVersion": "SVG vector (lossless)"
+    }
+  ],
+  "thirdPartySourcesAudited": [
+    {
+      "source": "https://www.hotelshriraminternational.com/",
+      "status": "Offline / Unreachable during HTTP verification probe",
+      "mediaDownloaded": 0,
+      "notes": "Official domain did not return retrievable first-party image files."
+    },
+    {
+      "source": "Google Maps User-Uploaded Photos & Tripadvisor / Justdial Listings",
+      "status": "Excluded by Copyright Compliance Policy",
+      "mediaDownloaded": 0,
+      "notes": "Per Phase 2 directive: Third-party user-uploaded photographs on Google Maps, Tripadvisor, and Justdial were NOT scraped or republished without explicit copyright authorization."
+    }
+  ],
+  "unavailableGalleryCategoriesHiddenUntilSupplied": [
+    "exterior_photography",
+    "rooms_photography",
+    "reception_photography",
+    "restaurant_photography",
+    "facilities_photography",
+    "walkthrough_videos"
+  ]
+}

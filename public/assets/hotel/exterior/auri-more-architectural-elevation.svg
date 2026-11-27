@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#172E23"/>
+  <!-- Architectural Grid Overlay -->
+  <g stroke="#C5A059" stroke-opacity="0.14" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="200" y1="0" x2="200" y2="675"/>
+    <line x1="400" y1="0" x2="400" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="800" y1="0" x2="800" y2="675"/>
+    <line x1="1000" y1="0" x2="1000" y2="675"/>
+  </g>
+  <!-- Architectural Elevation Wireframe of Multi-Storey Hotel Facade -->
+  <g stroke="#C5A059" stroke-opacity="0.45" stroke-width="1.5">
+    <rect x="260" y="130" width="680" height="410" fill="#1B3B2B" fill-opacity="0.7"/>
+    <rect x="290" y="95" width="620" height="35" fill="#1B3B2B"/>
+    <!-- Windows Row 1 -->
+    <rect x="310" y="170" width="90" height="65"/>
+    <rect x="440" y="170" width="90" height="65"/>
+    <rect x="555" y="170" width="90" height="65"/>
+    <rect x="670" y="170" width="90" height="65"/>
+    <rect x="800" y="170" width="90" height="65"/>
+    <!-- Windows Row 2 -->
+    <rect x="310" y="275" width="90" height="65"/>
+    <rect x="440" y="275" width="90" height="65"/>
+    <rect x="555" y="275" width="90" height="65"/>
+    <rect x="670" y="275" width="90" height="65"/>
+    <rect x="800" y="275" width="90" height="65"/>
+    <!-- Ground Floor Entrance & Dining Canopy -->
+    <rect x="490" y="395" width="220" height="145" stroke-width="2"/>
+    <line x1="600" y1="395" x2="600" y2="540"/>
+    <rect x="310" y="410" width="140" height="90"/>
+    <rect x="750" y="410" width="140" height="90"/>
+    <!-- Ground Baseline -->
+    <line x1="160" y1="540" x2="1040" y2="540" stroke-width="2.5"/>
+  </g>
+  <!-- Honest Verification Stamp -->
+  <rect x="350" y="348" width="500" height="38" rx="4" fill="#11221A" stroke="#C5A059" stroke-width="1"/>
+  <text x="600" y="372" text-anchor="middle" font-family="monospace" font-size="13" fill="#E6C98F" letter-spacing="2">ARCHITECTURAL ELEVATION · 24.2076875° N, 82.7676875° E</text>
+  <text x="600" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FAF8F5" letter-spacing="4">HOTEL SHRI RAM INTERNATIONAL · AURI MORE, ANPARA</text>
+</svg>
