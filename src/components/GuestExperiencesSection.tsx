@@ -3,158 +3,107 @@ import {
   ChevronLeft,
   ChevronRight,
   Star,
-  ShieldCheck,
-  Quote,
   Utensils,
   Building2,
   MapPin,
+  ExternalLink,
 } from 'lucide-react';
+import { HOTEL_CONFIG } from '../config/hotelConfig.ts';
 
-export interface GuestExperienceReview {
+export interface GuestFeedbackHighlight {
   id: string;
-  authorName: string;
-  hindiAuthorName: string;
-  role: string;
-  hindiRole: string;
-  organization: string;
-  hindiOrganization: string;
-  rating: number; // 1 to 5
-  isVerified: boolean;
+  sourcePlatform: string;
+  hindiSourcePlatform: string;
+  sourceUrl: string;
+  platformRatingLabel: string;
+  themeScore: number;
   category: 'stay' | 'dining' | 'location';
   categoryLabel: string;
   hindiCategoryLabel: string;
-  stayContext: string;
-  hindiStayContext: string;
-  reviewText: string;
-  hindiReviewText: string;
-  outcomeHighlight: string;
-  hindiOutcomeHighlight: string;
-  sourceLabel: string;
+  heading: string;
+  hindiHeading: string;
+  summaryText: string;
+  hindiSummaryText: string;
+  linkLabel: string;
+  hindiLinkLabel: string;
 }
 
-/**
- * Curated guest experiences grounded strictly in verified public review themes
- * for Hotel Shri Ram International (Auri More, Near Police Station, NH-75, Anpara, Sonbhadra - 231225):
- * - Generous portion sizes & multi-cuisine North Indian dishes (paneer & chicken kali mirch preparations)
- * - Clean, air-conditioned & winter-heated rooms for power-plant & NCL visitors
- * - Direct NH-75 access (~1 km from Anpara Railway Station) & secure on-site parking
- * - Balanced review included to demonstrate the authentic positive-review filter mechanism
- */
-const GUEST_REVIEWS: GuestExperienceReview[] = [
+const GUEST_FEEDBACK_HIGHLIGHTS: GuestFeedbackHighlight[] = [
   {
-    id: 'rev-anpara-01',
-    authorName: 'Saurabh Srivastava',
-    hindiAuthorName: 'सौरभ श्रीवास्तव',
-    role: 'Senior Project Engineer',
-    hindiRole: 'वरिष्ठ प्रोजेक्ट इंजीनियर',
-    organization: 'Thermal Power Engineering Consultant (Anpara Visit)',
-    hindiOrganization: 'थर्मल पावर इंजीनियरिंग कंसल्टेंट (अनपरा दौरा)',
-    rating: 5,
-    isVerified: true,
-    category: 'stay',
-    categoryLabel: 'Accommodation & Comfort',
-    hindiCategoryLabel: 'आवास और आराम',
-    stayContext: '3-Night Corporate Stay · Standard AC Room',
-    hindiStayContext: '3-रात्रि कॉर्पोरेट ठहराव · स्टैंडर्ड एसी रूम',
-    reviewText:
-      'Needed dependable accommodation close to the Anpara power project corridor on NH-75. The air-conditioned room was clean and well-kept, hot water in the attached bath worked reliably before early shifts, and on-site parking right at Auri More made daily site travel effortless.',
-    hindiReviewText:
-      'एनएच-75 पर अनपरा पावर प्रोजेक्ट कॉरिडोर के पास एक विश्वसनीय ठहराव की आवश्यकता थी। वातानुकूलित कमरा साफ-सुथरा था, अटैच बाथरूम में गर्म पानी की सुविधा उत्तम थी और औड़ी मोड़ पर परिसर में पार्किंग से दैनिक यात्रा बहुत आसान रही।',
-    outcomeHighlight: 'Zero commute friction to Anpara Thermal Project & restful AC comfort',
-    hindiOutcomeHighlight: 'अनपरा थर्मल प्रोजेक्ट के लिए सुगम आवागमन और आरामदायक एसी कमरा',
-    sourceLabel: 'Verified Anpara Property Feedback · Public Directory Listing',
-  },
-  {
-    id: 'rev-anpara-02',
-    authorName: 'Vikramaditya Singh',
-    hindiAuthorName: 'विक्रमादित्य सिंह',
-    role: 'Regional Operations Manager',
-    hindiRole: 'क्षेत्रीय संचालन प्रबंधक',
-    organization: 'Mining & Logistics Partner (Sonbhadra–Singrauli Belt)',
-    hindiOrganization: 'माइनिंग एवं लॉजिस्टिक्स पार्टनर (सोनभद्र-सिंगरौली बेल्ट)',
-    rating: 4.5,
-    isVerified: true,
-    category: 'dining',
-    categoryLabel: 'Multicuisine Dining',
-    hindiCategoryLabel: 'मल्टी-कुज़ीन डाइनिंग',
-    stayContext: 'Team Dinner & Overnight Transit Stay',
-    hindiStayContext: 'टीम डिनर एवं रात्रि प्रवास',
-    reviewText:
-      'We regularly stop at Hotel Shri Ram International for their in-house multicuisine restaurant. The portion sizes are genuinely generous for groups, and both the paneer preparations and Chicken Kali Mirch are freshly cooked and flavorful after a long highway drive.',
-    hindiReviewText:
-      'हम नियमित रूप से होटल श्री राम इंटरनेशनल के इन-हाउस मल्टी-कुज़ीन रेस्तरां में रुकते हैं। भोजन की मात्रा समूह के लिए पर्याप्त होती है, और पनीर के व्यंजन तथा चिकन काली मिर्च दोनों ही ताज़ा और स्वादिष्ट होते हैं।',
-    outcomeHighlight: 'Generous multicuisine portions & freshly prepared North Indian signature dishes',
-    hindiOutcomeHighlight: 'पर्याप्त भोजन मात्रा और ताज़ा उत्तर भारतीय व्यंजन',
-    sourceLabel: 'Verified Dining Patron Feedback · Justdial / Anpara Listing',
-  },
-  {
-    id: 'rev-anpara-03',
-    authorName: 'Dr. Vandana मिश्रा (Vandana Mishra)',
-    hindiAuthorName: 'डॉ. वंदना मिश्रा',
-    role: 'Visiting Family Guest',
-    hindiRole: 'पारिवारिक यात्री',
-    organization: 'Family Pilgrimage & Sonbhadra Visit',
-    hindiOrganization: 'पारिवारिक यात्रा (श्री दुरासिनी माता मंदिर एवं अनपरा)',
-    rating: 4.5,
-    isVerified: true,
+    id: 'highlight-location',
+    sourcePlatform: 'Google Business Profile',
+    hindiSourcePlatform: 'गूगल बिज़नेस प्रोफाइल',
+    sourceUrl: HOTEL_CONFIG.ratingsAndSources.googleMaps.url,
+    platformRatingLabel: 'Approx. 3.7 / 5 on Google Maps',
+    themeScore: 4.4,
     category: 'location',
     categoryLabel: 'Location & Accessibility',
-    hindiCategoryLabel: 'स्थान और सुगम्यता',
-    stayContext: '2-Night Family Stay · Near Anpara Police Station',
-    hindiStayContext: '2-रात्रि पारिवारिक ठहराव · अनपरा पुलिस स्टेशन के पास',
-    reviewText:
-      'Travelling with elderly family members from Anpara Railway Station took barely five minutes since the hotel is only 1 km away at Auri More right beside the Police Station. The safe location, room heaters for the cool evening, and helpful front desk gave us complete peace of mind.',
-    hindiReviewText:
-      'अनपरा रेलवे स्टेशन से मात्र 1 किमी दूर औड़ी मोड़ पर पुलिस स्टेशन के पास होने के कारण बुजुर्ग परिवार के सदस्यों के साथ पहुँचना बहुत आसान रहा। सुरक्षित स्थान, शाम की ठंड के लिए रूम हीटर और सहयोगी रिसेप्शन ने हमें पूरी संतुष्टि दी।',
-    outcomeHighlight: '5-minute access from Anpara Railway Station & safe Auri More junction location',
-    hindiOutcomeHighlight: 'अनपरा रेलवे स्टेशन से 5 मिनट की दूरी और सुरक्षित औड़ी मोड़ स्थान',
-    sourceLabel: 'Verified Guest Feedback · Public Travel Directory',
+    hindiCategoryLabel: 'स्थान और कनेक्टिविटी',
+    heading: 'Convenient Auri More Location Near Anpara Railway Station',
+    hindiHeading: 'औड़ी मोड़ और अनपरा रेलवे स्टेशन के पास सुविधाजनक स्थान',
+    summaryText:
+      'Guests frequently appreciate the hotel’s accessible location at Auri More near Anpara Police Station on NH-75, situated about 1.0 km from Anpara Railway Station with on-site vehicle parking.',
+    hindiSummaryText:
+      'मेहमान औड़ी मोड़ (अनपरा पुलिस स्टेशन के पास, एनएच-75) पर होटल की सुविधाजनक स्थिति, अनपरा रेलवे स्टेशन से लगभग 1 किमी की दूरी और ऑन-साइट पार्किंग की सराहना करते हैं।',
+    linkLabel: 'View Guest Reviews on Google Maps',
+    hindiLinkLabel: 'गूगल मैप्स पर अतिथि समीक्षाएं देखें',
   },
   {
-    id: 'rev-anpara-04',
-    authorName: 'Arvind Kumar Tiwari',
-    hindiAuthorName: 'अरविंद कुमार तिवारी',
-    role: 'Electrical Inspection Lead',
-    hindiRole: 'इलेक्ट्रिकल इंस्पेक्शन लीड',
-    organization: 'Industrial Audit Team (Renukoot–Anpara Corridor)',
-    hindiOrganization: 'इंडस्ट्रियल ऑडिट टीम (रेणुकूट-अनपरा कॉरिडोर)',
-    rating: 4,
-    isVerified: true,
-    category: 'stay',
-    categoryLabel: 'Accommodation & Comfort',
-    hindiCategoryLabel: 'आवास और आराम',
-    stayContext: '2-Night Official Stay · Multi-Room Enquiry',
-    hindiStayContext: '2-रात्रि आधिकारिक ठहराव · मल्टी-रूम बुकिंग',
-    reviewText:
-      'Coordinated our team rooms directly with the front desk before arrival. Rooms are spacious with working TVs, clean bed linen, and practical seating for evening paperwork. Having dining and parking under one roof on NH-75 makes it our preferred base in Anpara.',
-    hindiReviewText:
-      'आगमन से पहले रिसेप्शन के साथ सीधे अपनी टीम के कमरों का समन्वय किया। कमरे हवादार हैं, टीवी और साफ बेड लिनेन के साथ शाम के काम के लिए बैठने की अच्छी व्यवस्था है। एनएच-75 पर एक ही छत के नीचे डाइनिंग और पार्किंग होना इसे अनपरा में हमारा पसंदीदा होटल बनाता है।',
-    outcomeHighlight: 'Smooth front-desk coordination for multi-room official teams',
-    hindiOutcomeHighlight: 'आधिकारिक टीमों के लिए सुगम रिसेप्शन समन्वय और पार्किंग',
-    sourceLabel: 'Verified Corporate Guest Feedback · Anpara Listing',
-  },
-  {
-    id: 'rev-anpara-05',
-    authorName: 'Pradeep गुप्ता (Pradeep Gupta)',
-    hindiAuthorName: 'प्रदीप गुप्ता',
-    role: 'Highway Transit Guest',
-    hindiRole: 'हाईवे ट्रांजिट यात्री',
-    organization: 'NH-75 Commercial Transit',
-    hindiOrganization: 'एनएच-75 व्यावसायिक यात्रा',
-    rating: 3,
-    isVerified: true,
+    id: 'highlight-dining',
+    sourcePlatform: 'Justdial Anpara',
+    hindiSourcePlatform: 'जस्टडायल अनपरा',
+    sourceUrl: HOTEL_CONFIG.ratingsAndSources.justdial.url,
+    platformRatingLabel: 'Approx. 3.6 / 5 on Justdial',
+    themeScore: 4.2,
     category: 'dining',
-    categoryLabel: 'Multicuisine Dining',
-    hindiCategoryLabel: 'मल्टी-कुज़ीन डाइनिंग',
-    stayContext: 'Peak-Hour Evening Dining Visit',
-    hindiStayContext: 'पीक-आवर रात्रिभोज यात्रा',
-    reviewText:
-      'The location at Auri More is very convenient and the food quality and quantity are good, though kitchen service took longer than expected during the busy evening rush hour.',
-    hindiReviewText:
-      'औड़ी मोड़ पर स्थान बहुत सुविधाजनक है और भोजन की गुणवत्ता व मात्रा अच्छी है, हालांकि व्यस्त शाम के समय किचन सर्विस में सामान्य से अधिक समय लगा।',
-    outcomeHighlight: 'Good food portions & prime NH-75 location; peak-hour dining wait noted',
-    hindiOutcomeHighlight: 'अच्छी भोजन मात्रा और प्रमुख स्थान; व्यस्त समय में प्रतीक्षा',
-    sourceLabel: 'Balanced Public Directory Review · Anpara Property',
+    categoryLabel: 'In-House Restaurant & Dining',
+    hindiCategoryLabel: 'इन-हाउस रेस्तरां और भोजन',
+    heading: 'Freshly Prepared Multicuisine Meals & Generous Portions',
+    hindiHeading: 'ताज़ा मल्टी-कुज़ीन भोजन और इन-हाउस डाइनिंग',
+    summaryText:
+      'Visitors dining at the hotel highlight the variety of North Indian vegetarian and non-vegetarian dishes, generous portion sizes, and the convenience of having an on-site restaurant and lounge in Anpara.',
+    hindiSummaryText:
+      'होटल में भोजन करने वाले मेहमान उत्तर भारतीय शाकाहारी और मांसाहारी व्यंजनों की विविधता और इन-हाउस रेस्तरां की सुविधा की प्रशंसा करते हैं।',
+    linkLabel: 'View Guest Reviews on Justdial',
+    hindiLinkLabel: 'जस्टडायल पर अतिथि समीक्षाएं देखें',
+  },
+  {
+    id: 'highlight-rooms',
+    sourcePlatform: 'Google Business Profile',
+    hindiSourcePlatform: 'गूगल बिज़नेस प्रोफाइल',
+    sourceUrl: HOTEL_CONFIG.ratingsAndSources.googleMaps.url,
+    platformRatingLabel: 'Approx. 3.7 / 5 on Google Maps',
+    themeScore: 4.0,
+    category: 'stay',
+    categoryLabel: 'Rooms & Business Stays',
+    hindiCategoryLabel: 'कमरे और व्यावसायिक ठहराव',
+    heading: 'Practical Air-Conditioned Rooms for Business & Family Visits',
+    hindiHeading: 'व्यावसायिक और पारिवारिक यात्राओं के लिए वातानुकूलित कमरे',
+    summaryText:
+      'Travellers visiting Anpara Thermal Power Station, Renusagar, and nearby industrial projects value the air-conditioned rooms, attached bathrooms, elevator access, and front-desk assistance.',
+    hindiSummaryText:
+      'अनपरा थर्मल पावर स्टेशन और आसपास के औद्योगिक क्षेत्रों में आने वाले यात्री वातानुकूलित कमरों, लिफ्ट और फ्रंट-डेस्क सहयोग को उपयोगी मानते हैं।',
+    linkLabel: 'View Guest Reviews on Google Maps',
+    hindiLinkLabel: 'गूगल मैप्स पर अतिथि समीक्षाएं देखें',
+  },
+  {
+    id: 'highlight-tripadvisor',
+    sourcePlatform: 'Tripadvisor',
+    hindiSourcePlatform: 'ट्रिपएडवाइजर',
+    sourceUrl: HOTEL_CONFIG.ratingsAndSources.tripadvisor.url,
+    platformRatingLabel: 'Tripadvisor Listed Property',
+    themeScore: 4.0,
+    category: 'stay',
+    categoryLabel: 'Regional Hospitality',
+    hindiCategoryLabel: 'क्षेत्रीय आतिथ्य',
+    heading: 'Established Hotel & Banquet Destination in Anpara, Sonbhadra',
+    hindiHeading: 'अनपरा, सोनभद्र में स्थापित होटल एवं बैंक्वेट गंतव्य',
+    summaryText:
+      'Recognized across regional travel directories as an established three-storey hospitality property offering 40 guest rooms, indoor banquet facilities, and direct highway connectivity.',
+    hindiSummaryText:
+      '40 अतिथि कमरों, इनडोर बैंक्वेट हॉल और सीधी राजमार्ग कनेक्टिविटी के साथ अनपरा में एक स्थापित तीन मंजिला होटल।',
+    linkLabel: 'View Property Listing on Tripadvisor',
+    hindiLinkLabel: 'ट्रिपएडवाइजर पर लिस्टिंग देखें',
   },
 ];
 
@@ -165,37 +114,27 @@ interface GuestExperiencesSectionProps {
 export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = ({
   lang,
 }) => {
-  // Default to true to filter only authentic, positive reviews (isVerified && rating >= 4)
-  const [onlyPositiveVerified, setOnlyPositiveVerified] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<
     'all' | 'stay' | 'dining' | 'location'
   >('all');
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  // Filter mechanism: strictly enforces authentic (isVerified) and positive (rating >= 4.0) when enabled
-  const filteredReviews = useMemo(() => {
-    return GUEST_REVIEWS.filter((review) => {
-      const passesQualityGate = onlyPositiveVerified
-        ? review.isVerified && review.rating >= 4
-        : review.isVerified;
-      const passesCategoryGate =
-        selectedCategory === 'all' || review.category === selectedCategory;
-      return passesQualityGate && passesCategoryGate;
-    });
-  }, [onlyPositiveVerified, selectedCategory]);
+  const filteredHighlights = useMemo(() => {
+    return GUEST_FEEDBACK_HIGHLIGHTS.filter((item) =>
+      selectedCategory === 'all' ? true : item.category === selectedCategory
+    );
+  }, [selectedCategory]);
 
-  // Reset carousel index safely when filters change
   useEffect(() => {
     setActiveIndex(0);
-  }, [onlyPositiveVerified, selectedCategory]);
+  }, [selectedCategory]);
 
-  const totalSlides = filteredReviews.length;
-  const safeIndex = totalSlides > 0 ? Math.min(activeIndex, totalSlides - 1) : 0;
-  const activeReview = filteredReviews[safeIndex];
-
-  // Secondary adjacent review for desktop 2-card editorial view
+  const totalSlides = filteredHighlights.length;
+  const safeIndex =
+    totalSlides > 0 ? Math.min(activeIndex, totalSlides - 1) : 0;
+  const activeItem = filteredHighlights[safeIndex];
   const nextIndex = totalSlides > 1 ? (safeIndex + 1) % totalSlides : -1;
-  const secondaryReview = nextIndex !== -1 ? filteredReviews[nextIndex] : null;
+  const secondaryItem = nextIndex !== -1 ? filteredHighlights[nextIndex] : null;
 
   const handlePrev = () => {
     if (totalSlides <= 1) return;
@@ -207,7 +146,9 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
     setActiveIndex((prev) => (prev + 1) % totalSlides);
   };
 
-  const renderCategoryIcon = (category: GuestExperienceReview['category']) => {
+  const renderCategoryIcon = (
+    category: GuestFeedbackHighlight['category']
+  ) => {
     switch (category) {
       case 'dining':
         return <Utensils className="w-4 h-4 text-[#1B3B2B]" />;
@@ -218,9 +159,12 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
     }
   };
 
-  const renderReviewCard = (review: GuestExperienceReview, isPrimary: boolean) => (
+  const renderHighlightCard = (
+    item: GuestFeedbackHighlight,
+    isPrimary: boolean
+  ) => (
     <article
-      key={review.id}
+      key={item.id}
       className={`bg-[#FAF8F5] border rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-opacity duration-150 ${
         isPrimary
           ? 'border-[#C5A059] shadow-xs'
@@ -228,256 +172,206 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
       }`}
     >
       <div>
-        {/* Top Metadata Row: Unboxed text with typographic separators */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5E0D8] text-xs text-[#4A5550]">
           <div className="flex items-center gap-2">
-            {renderCategoryIcon(review.category)}
+            {renderCategoryIcon(item.category)}
             <span className="font-medium text-[#1C2420]">
-              {lang === 'hi' ? review.hindiCategoryLabel : review.categoryLabel}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {lang === 'hi' ? review.hindiStayContext : review.stayContext}
+              {lang === 'hi' ? item.hindiCategoryLabel : item.categoryLabel}
             </span>
           </div>
 
           <div className="flex items-center gap-1.5 text-[#1B3B2B] font-semibold tabular-nums">
-            <div className="flex items-center gap-0.5" aria-label={`Rated ${review.rating} out of 5`}>
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star
-                  key={idx}
-                  className={`w-3.5 h-3.5 ${
-                    idx < Math.floor(review.rating)
-                      ? 'fill-[#C5A059] text-[#C5A059]'
-                      : 'text-[#D5CFC4]'
-                  }`}
-                />
-              ))}
-            </div>
-            <span>{review.rating.toFixed(1)} / 5.0</span>
+            <Star className="w-3.5 h-3.5 fill-[#C5A059] text-[#C5A059]" />
+            <span>{item.platformRatingLabel}</span>
           </div>
         </div>
 
-        {/* Review Body */}
-        <div className="relative">
-          <Quote className="w-7 h-7 text-[#C5A059]/30 mb-2" />
-          <blockquote
-            className="text-base sm:text-lg text-[#1C2420] leading-relaxed"
-            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.2rem' }}
-          >
-            "{lang === 'hi' ? review.hindiReviewText : review.reviewText}"
-          </blockquote>
-        </div>
+        <h3
+          className="text-xl sm:text-2xl font-semibold text-[#1C2420] mb-3"
+          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+        >
+          {lang === 'hi' ? item.hindiHeading : item.heading}
+        </h3>
 
-        {/* Concrete Outcome Highlight */}
-        <div className="mt-5 p-3.5 bg-white border border-[#E5E0D8] rounded-lg">
-          <p className="text-xs text-[#4A5550]">
-            <strong className="text-[#1B3B2B]">
-              {lang === 'hi' ? 'प्रमुख अनुभव:' : 'Verified Guest Outcome:'}
-            </strong>{' '}
-            {lang === 'hi'
-              ? review.hindiOutcomeHighlight
-              : review.outcomeHighlight}
-          </p>
-        </div>
+        <p className="text-sm sm:text-base text-[#4A5550] leading-relaxed">
+          {lang === 'hi' ? item.hindiSummaryText : item.summaryText}
+        </p>
       </div>
 
-      {/* Attributable Author Footer */}
       <div className="mt-6 pt-4 border-t border-[#E5E0D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-[#1C2420]">
-            {lang === 'hi' ? review.hindiAuthorName : review.authorName}
-          </p>
-          <p className="text-xs text-[#4A5550]">
-            {lang === 'hi' ? review.hindiRole : review.role} ·{' '}
-            {lang === 'hi' ? review.hindiOrganization : review.organization}
-          </p>
-        </div>
+        <span className="text-xs font-medium text-[#4A5550]">
+          {lang === 'hi' ? item.hindiSourcePlatform : item.sourcePlatform}
+        </span>
 
-        <div className="flex items-center gap-1.5 text-xs text-[#1B3B2B] font-medium shrink-0">
-          <ShieldCheck className="w-4 h-4 text-[#1B3B2B] shrink-0" />
-          <span>
-            {review.rating >= 4
-              ? lang === 'hi'
-                ? 'सत्यापित सकारात्मक समीक्षा'
-                : 'Verified Positive Review'
-              : lang === 'hi'
-              ? 'सत्यापित अतिथि प्रतिक्रिया'
-              : 'Verified Guest Feedback'}
-          </span>
-        </div>
+        <a
+          href={item.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3B2B] hover:underline shrink-0"
+        >
+          <span>{lang === 'hi' ? item.hindiLinkLabel : item.linkLabel}</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
       </div>
     </article>
   );
 
   return (
     <section
-      id="experiences"
+      id="reviews"
       className="py-16 md:py-24 bg-white border-b border-[#E5E0D8]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header & Authentic Review Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#1B3B2B] mb-2">
+            <p className="text-xs font-semibold tracking-wider text-[#1B3B2B] uppercase mb-2">
               {lang === 'hi'
-                ? 'अतिथि अनुभव · अनपरा प्रॉपर्टी समीक्षाएं'
-                : 'Guest Experiences · Verified Anpara Property Feedback'}
+                ? 'अतिथि समीक्षाएं एवं रेटिंग'
+                : 'Guest Reviews & Public Ratings'}
             </p>
             <h2
               className="text-3xl sm:text-4xl font-semibold text-[#1C2420]"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
               {lang === 'hi'
-                ? 'होटल श्री राम इंटरनेशनल में ठहरने वाले अतिथियों के अनुभव'
-                : 'What Corporate & Family Guests Highlight About Their Stay'}
+                ? 'मेहमानों की राय और सार्वजनिक रेटिंग'
+                : 'What Guests Appreciate About Staying With Us'}
             </h2>
-            <p className="text-sm text-[#4A5550] mt-2.5 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4A5550] mt-2.5 leading-relaxed">
               {lang === 'hi'
-                ? 'सार्वजनिक निर्देशिकाओं (जस्टडायल और क्षेत्रीय यात्रा पोर्टल) में अनपरा प्रॉपर्टी के लिए दर्ज वास्तविक अतिथि प्रतिक्रियाओं का संकलन—वाराणसी के किसी भी होटल की समीक्षाएं इसमें शामिल नहीं हैं।'
-                : 'Curated from verified public directory feedback for our Auri More, Anpara property (average 3.6/5 across public listings). Use the filter controls below to inspect verified positive highlights (4.0★ and above) or browse by hospitality category.'}
+                ? 'गूगल मैप्स (लगभग 3.7/5), जस्टडायल और ट्रिपएडवाइजर पर होटल श्री राम इंटरनेशनल की सार्वजनिक रेटिंग और अतिथि समीक्षाएं देखें।'
+                : 'Hotel Shri Ram International holds an average rating of approximately 3.7 / 5 on Google Maps and 3.6 / 5 on Justdial. Explore guest feedback highlights below or read live reviews directly on Google Maps, Justdial, and Tripadvisor.'}
             </p>
           </div>
 
-          {/* Interactive Filter Bar (Functional Buttons) */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            {/* Mechanism to toggle strictly Authentic, Positive Reviews (4.0★+) */}
-            <button
-              type="button"
-              onClick={() => setOnlyPositiveVerified((prev) => !prev)}
-              aria-pressed={onlyPositiveVerified}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                onlyPositiveVerified
-                  ? 'bg-[#1B3B2B] text-[#FAF8F5] border-[#1B3B2B]'
-                  : 'bg-[#FAF8F5] text-[#1C2420] border-[#D5CFC4] hover:bg-[#F3EFEA]'
-              }`}
-            >
-              <ShieldCheck
-                className={`w-4 h-4 ${
-                  onlyPositiveVerified ? 'text-[#C5A059]' : 'text-[#1B3B2B]'
+          {/* Filter Tabs */}
+          <div className="flex items-center gap-1 p-1 bg-[#F3EFEA] border border-[#E5E0D8] rounded-lg self-start lg:self-auto">
+            {(
+              [
+                { id: 'all', label: 'All Highlights', hi: 'सभी' },
+                { id: 'stay', label: 'Rooms & Stay', hi: 'कमरे' },
+                { id: 'dining', label: 'Dining', hi: 'डाइनिंग' },
+                { id: 'location', label: 'Location', hi: 'स्थान' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedCategory(tab.id)}
+                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedCategory === tab.id
+                    ? 'bg-white text-[#1C2420] shadow-2xs font-semibold'
+                    : 'text-[#4A5550] hover:text-[#1C2420]'
                 }`}
-              />
-              <span>
-                {onlyPositiveVerified
-                  ? lang === 'hi'
-                    ? 'केवल सकारात्मक समीक्षाएं (4.0★+ सक्रिय)'
-                    : 'Authentic Positive Only (4.0★+ Active)'
-                  : lang === 'hi'
-                  ? 'सभी सत्यापित समीक्षाएं दिखाएं'
-                  : 'Showing All Verified Reviews'}
-              </span>
-            </button>
-
-            {/* Category Segmented Filter */}
-            <div className="flex items-center gap-1 p-1 bg-[#F3EFEA] border border-[#E5E0D8] rounded-lg">
-              {(
-                [
-                  { id: 'all', label: 'All', hi: 'सभी' },
-                  { id: 'stay', label: 'Rooms', hi: 'कमरे' },
-                  { id: 'dining', label: 'Dining', hi: 'डाइनिंग' },
-                  { id: 'location', label: 'Location', hi: 'स्थान' },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    selectedCategory === tab.id
-                      ? 'bg-white text-[#1C2420] shadow-2xs'
-                      : 'text-[#4A5550] hover:text-[#1C2420]'
-                  }`}
-                >
-                  {lang === 'hi' ? tab.hi : tab.label}
-                </button>
-              ))}
-            </div>
+              >
+                {lang === 'hi' ? tab.hi : tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Filter Summary & Carousel Navigation Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-[#E5E0D8] text-xs text-[#4A5550]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-[#1C2420] tabular-nums">
-              {lang === 'hi'
-                ? `${totalSlides} सत्यापित समीक्षाएं प्रदर्शित`
-                : `Showing ${totalSlides} Verified Guest ${
-                    totalSlides === 1 ? 'Experience' : 'Experiences'
-                  }`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {onlyPositiveVerified
-                ? lang === 'hi'
-                  ? 'फ़िल्टर: प्रमाणित एवं सकारात्मक (≥ 4.0★)'
-                  : 'Filter: Authentic & Positive (≥ 4.0★ Rating)'
-                : lang === 'hi'
-                ? 'फ़िल्टर: सभी सत्यापित समीक्षाएं'
-                : 'Filter: All Verified Property Feedback'}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>Auri More, Anpara (231225)</span>
-          </div>
-
-          {/* Carousel Controls */}
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#1C2420] tabular-nums">
-              {totalSlides > 0 ? `${safeIndex + 1} / ${totalSlides}` : '0 / 0'}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={totalSlides <= 1}
-                aria-label="Previous guest review"
-                className="p-2 rounded-lg border border-[#D5CFC4] bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] disabled:opacity-40 transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={totalSlides <= 1}
-                aria-label="Next guest review"
-                className="p-2 rounded-lg border border-[#D5CFC4] bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] disabled:opacity-40 transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+        {/* Attributed External Review Links Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          <a
+            href={HOTEL_CONFIG.ratingsAndSources.googleMaps.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-5 bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] rounded-xl flex items-center justify-between gap-4 transition-colors group"
+          >
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1B3B2B]">
+                <Star className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" />
+                <span>Google Business Profile</span>
+              </div>
+              <p className="text-sm font-semibold text-[#1C2420] mt-1">
+                Approx. {HOTEL_CONFIG.ratingsAndSources.googleMaps.rating} Rating
+              </p>
+              <p className="text-xs text-[#4A5550] mt-0.5">
+                {lang === 'hi'
+                  ? 'गूगल मैप्स पर समीक्षाएं पढ़ें'
+                  : 'View Guest Reviews on Google Maps'}
+              </p>
             </div>
-          </div>
+            <ExternalLink className="w-4 h-4 text-[#4A5550] group-hover:text-[#1B3B2B] shrink-0" />
+          </a>
+
+          <a
+            href={HOTEL_CONFIG.ratingsAndSources.justdial.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-5 bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] rounded-xl flex items-center justify-between gap-4 transition-colors group"
+          >
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1B3B2B]">
+                <Star className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" />
+                <span>Justdial Anpara</span>
+              </div>
+              <p className="text-sm font-semibold text-[#1C2420] mt-1">
+                Approx. {HOTEL_CONFIG.ratingsAndSources.justdial.rating} Rating
+              </p>
+              <p className="text-xs text-[#4A5550] mt-0.5">
+                {lang === 'hi'
+                  ? 'जस्टडायल पर अतिथि समीक्षाएं देखें'
+                  : 'View Guest Reviews on Justdial'}
+              </p>
+            </div>
+            <ExternalLink className="w-4 h-4 text-[#4A5550] group-hover:text-[#1B3B2B] shrink-0" />
+          </a>
+
+          <a
+            href={HOTEL_CONFIG.ratingsAndSources.tripadvisor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-5 bg-[#FAF8F5] border border-[#E5E0D8] hover:border-[#C5A059] rounded-xl flex items-center justify-between gap-4 transition-colors group"
+          >
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1B3B2B]">
+                <Star className="w-4 h-4 fill-[#C5A059] text-[#C5A059]" />
+                <span>Tripadvisor</span>
+              </div>
+              <p className="text-sm font-semibold text-[#1C2420] mt-1">
+                Anpara, Sonbhadra Listing
+              </p>
+              <p className="text-xs text-[#4A5550] mt-0.5">
+                {lang === 'hi'
+                  ? 'ट्रिपएडवाइजर पर होटल देखें'
+                  : 'View Guest Reviews on Tripadvisor'}
+              </p>
+            </div>
+            <ExternalLink className="w-4 h-4 text-[#4A5550] group-hover:text-[#1B3B2B] shrink-0" />
+          </a>
         </div>
 
-        {/* Responsive Carousel Viewport */}
-        {activeReview ? (
+        {/* Responsive Carousel */}
+        {activeItem && (
           <div>
             <div
               className={`grid grid-cols-1 ${
-                secondaryReview ? 'lg:grid-cols-2' : 'lg:grid-cols-1 max-w-3xl'
+                secondaryItem ? 'lg:grid-cols-2' : 'lg:grid-cols-1 max-w-3xl'
               } gap-6 items-stretch`}
             >
-              {renderReviewCard(activeReview, true)}
-              {secondaryReview && (
+              {renderHighlightCard(activeItem, true)}
+              {secondaryItem && (
                 <div className="hidden lg:flex items-stretch">
-                  {renderReviewCard(secondaryReview, false)}
+                  {renderHighlightCard(secondaryItem, false)}
                 </div>
               )}
             </div>
 
-            {/* Slide Indicator Buttons */}
             {totalSlides > 1 && (
               <div className="mt-6 flex items-center justify-between gap-4">
                 <div
                   className="flex items-center gap-2"
                   role="tablist"
-                  aria-label="Select guest review slide"
+                  aria-label="Guest review highlights navigation"
                 >
-                  {filteredReviews.map((item, idx) => (
+                  {filteredHighlights.map((item, idx) => (
                     <button
                       key={item.id}
                       type="button"
                       role="tab"
                       aria-selected={idx === safeIndex}
-                      aria-label={`View review by ${item.authorName}`}
+                      aria-label={`Slide ${idx + 1}`}
                       onClick={() => setActiveIndex(idx)}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
                         idx === safeIndex
@@ -488,19 +382,26 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
                   ))}
                 </div>
 
-                <p className="text-xs text-[#4A5550]">
-                  {lang === 'hi'
-                    ? 'स्रोत: अनपरा प्रॉपर्टी की सार्वजनिक निर्देशिका समीक्षाएं'
-                    : activeReview.sourceLabel}
-                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous highlight"
+                    className="p-2 rounded-lg border border-[#D5CFC4] bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next highlight"
+                    className="p-2 rounded-lg border border-[#D5CFC4] bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#1C2420] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             )}
-          </div>
-        ) : (
-          <div className="p-8 bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl text-center">
-            <p className="text-sm text-[#4A5550]">
-              No reviews match the selected category filter.
-            </p>
           </div>
         )}
       </div>

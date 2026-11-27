@@ -7,37 +7,13 @@ import {
   ExternalLink,
   Copy,
   Check,
-  LogIn,
-  LogOut,
-  ShieldCheck,
   Clock,
-  XCircle,
   AlertCircle,
+  History,
+  Trash2,
+  FileText,
+  Train,
 } from 'lucide-react';
-import {
-  User,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth';
-import {
-  collection,
-  doc,
-  getDoc,
-  onSnapshot,
-  query,
-  where,
-  serverTimestamp,
-  writeBatch,
-  updateDoc,
-} from 'firebase/firestore';
-import {
-  auth,
-  db,
-  googleAuthProvider,
-  handleFirestoreError,
-  OperationType,
-} from '../lib/firebase.ts';
 import {
   HOTEL_CONFIG,
   BookingEnquiryFormValues,
@@ -45,7 +21,7 @@ import {
   buildWhatsAppClickToChatUrl,
 } from '../config/hotelConfig.ts';
 
-interface SavedEnquiry {
+interface LocalSavedEnquiry {
   id: string;
   guestName: string;
   mobile: string;
@@ -59,18 +35,30 @@ interface SavedEnquiry {
   stayPurpose: string;
   specialRequests: string;
   whatsappMessage: string;
-  status: 'enquired_whatsapp' | 'confirmed_by_hotel' | 'cancelled';
-  createdAt?: { seconds: number };
+  createdAt: string;
+}
+
+const LOCAL_STORAGE_KEY = 'sri_anpara_recent_enquiries';
+
+export interface PrefilledBookingDraft {
+  checkIn?: string;
+  checkOut?: string;
+  adults?: number;
+  roomPreference?: string;
+  stayPurpose?: string;
+  timestamp?: number;
 }
 
 interface WhatsAppBookingSectionProps {
   lang: 'en' | 'hi';
   preselectedRoomPreference?: string;
+  prefilledDraft?: PrefilledBookingDraft | null;
 }
 
 export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
   lang,
   preselectedRoomPreference,
+  prefilledDraft,
 }) => {
   const todayStr = new Date().toISOString().split('T')[0];
   const tomorrowDate = new Date();
@@ -93,6 +81,11 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
     privacyConsent: false,
   });
 
+  // Quick add-on toggles selectively integrated from the previous website's booking flow
+  const [requireGstInvoice, setRequireGstInvoice] = useState<boolean>(false);
+  const [requireStationTransfer, setRequireStationTransfer] =
+    useState<boolean>(false);
+
   useEffect(() => {
     if (preselectedRoomPreference) {
       setFormValues((prev) => ({
@@ -102,103 +95,43 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
     }
   }, [preselectedRoomPreference]);
 
+  useEffect(() => {
+    if (prefilledDraft) {
+      setFormValues((prev) => ({
+        ...prev,
+        checkIn: prefilledDraft.checkIn || prev.checkIn,
+        checkOut: prefilledDraft.checkOut || prev.checkOut,
+        adults: prefilledDraft.adults ?? prev.adults,
+        roomPreference: prefilledDraft.roomPreference || prev.roomPreference,
+        stayPurpose: prefilledDraft.stayPurpose || prev.stayPurpose,
+      }));
+    }
+  }, [prefilledDraft]);
+
   const [validationError, setValidationError] = useState<string>('');
   const [generatedMessage, setGeneratedMessage] = useState<string>('');
   const [whatsappUrl, setWhatsappUrl] = useState<string>('');
   const [copiedMessage, setCopiedMessage] = useState<boolean>(false);
-
-  // Firebase Auth & Saved Enquiries State
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [isAuthReady, setIsAuthReady] = useState<boolean>(false);
-  const [savedEnquiries, setSavedEnquiries] = useState<SavedEnquiry[]>([]);
-  const [authError, setAuthError] = useState<string>('');
-  const [savingToFirestore, setSavingToFirestore] = useState<boolean>(false);
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (user) => {
-      setCurrentUser(user);
-      setIsAuthReady(true);
-      if (user) {
-        setFormValues((prev) => ({
-          ...prev,
-          guestName: prev.guestName || user.displayName || '',
-          email: prev.email || user.email || '',
-        }));
-      }
-    });
-    return () => unsub();
-  }, []);
-
-  useEffect(() => {
-    if (!isAuthReady || !currentUser) {
-      setSavedEnquiries([]);
-      return;
-    }
-
-    const enquiriesQuery = query(
-      collection(db, 'enquiries'),
-      where('userId', '==', currentUser.uid)
-    );
-
-    const unsubSnapshot = onSnapshot(
-      enquiriesQuery,
-      (snapshot) => {
-        const list: SavedEnquiry[] = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<SavedEnquiry, 'id'>),
-        }));
-        list.sort(
-          (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)
-        );
-        setSavedEnquiries(list);
-      },
-      (err) => {
-        handleFirestoreError(err, OperationType.LIST, 'enquiries');
-      }
-    );
-
-    return () => unsubSnapshot();
-  }, [isAuthReady, currentUser]);
-
-  const handleGoogleSignIn = async () => {
-    setAuthError('');
-    try {
-      const cred = await signInWithPopup(auth, googleAuthProvider);
-      const user = cred.user;
-      const userPublicRef = doc(db, 'users', user.uid);
-      const userPrivateRef = doc(db, 'users', user.uid, 'private', 'info');
-
+  const [recentEnquiries, setRecentEnquiries] = useState<LocalSavedEnquiry[]>(
+    () => {
       try {
-        const snap = await getDoc(userPublicRef);
-        if (!snap.exists()) {
-          const batch = writeBatch(db);
-          batch.set(userPublicRef, {
-            uid: user.uid,
-            displayName: (user.displayName || 'Guest').slice(0, 100),
-            createdAt: serverTimestamp(),
-          });
-          batch.set(userPrivateRef, {
-            uid: user.uid,
-            email: (user.email || 'guest@example.com').slice(0, 150),
-            phone: (user.phoneNumber || '').slice(0, 30),
-            updatedAt: serverTimestamp(),
-          });
-          await batch.commit();
-        }
-      } catch (fsErr) {
-        handleFirestoreError(fsErr, OperationType.WRITE, `users/${user.uid}`);
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
       }
-    } catch (err: any) {
-      console.error('Google Sign-In error:', err);
-      setAuthError(
-        err?.message || 'Unable to sign in with Google. Please try again.'
-      );
     }
-  };
+  );
 
-  const handleSignOut = async () => {
-    await signOut(auth);
-  };
+  // Compute stay nights dynamically for clear UX summary
+  const stayNights = Math.max(
+    1,
+    Math.ceil(
+      (new Date(formValues.checkOut).getTime() -
+        new Date(formValues.checkIn).getTime()) /
+        86400000
+    ) || 1
+  );
 
   const validateForm = (): string | null => {
     const trimmedName = formValues.guestName.trim();
@@ -263,7 +196,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
     return null;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setValidationError('');
 
@@ -273,72 +206,68 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
       return;
     }
 
-    const message = buildWhatsAppEnquiryMessage(formValues);
+    const requestAddons: string[] = [];
+    if (requireGstInvoice) {
+      requestAddons.push('Corporate Billing / Tax Invoice Enquiry');
+    }
+    if (requireStationTransfer) {
+      requestAddons.push(
+        'Anpara Railway Station (~1 km) Cab / Transfer Assistance Enquiry'
+      );
+    }
+    if (formValues.specialRequests.trim()) {
+      requestAddons.push(formValues.specialRequests.trim());
+    }
+
+    const combinedValues: BookingEnquiryFormValues = {
+      ...formValues,
+      specialRequests: requestAddons.join(' | '),
+    };
+
+    const message = buildWhatsAppEnquiryMessage(combinedValues);
     const url = buildWhatsAppClickToChatUrl(message);
 
     setGeneratedMessage(message);
     setWhatsappUrl(url);
 
-    // If user is authenticated with Google, also persist the enquiry in Firestore
-    if (currentUser && currentUser.emailVerified) {
-      setSavingToFirestore(true);
-      try {
-        const userPublicRef = doc(db, 'users', currentUser.uid);
-        const userSnap = await getDoc(userPublicRef);
-        const batch = writeBatch(db);
+    // Preserve booking details locally in browser storage for guest convenience
+    const entry: LocalSavedEnquiry = {
+      id: `enq_${Date.now()}`,
+      guestName: formValues.guestName.trim(),
+      mobile: formValues.mobile.trim(),
+      email: formValues.email.trim(),
+      checkIn: formValues.checkIn,
+      checkOut: formValues.checkOut,
+      adults: Number(formValues.adults),
+      children: Number(formValues.children),
+      rooms: Number(formValues.rooms),
+      roomPreference: formValues.roomPreference,
+      stayPurpose: formValues.stayPurpose,
+      specialRequests: combinedValues.specialRequests,
+      whatsappMessage: message,
+      createdAt: new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }),
+    };
 
-        if (!userSnap.exists()) {
-          batch.set(userPublicRef, {
-            uid: currentUser.uid,
-            displayName: (
-              currentUser.displayName || formValues.guestName.trim()
-            ).slice(0, 100),
-            createdAt: serverTimestamp(),
-          });
-        }
-
-        const enquiryId = `enq_${Date.now()}_${Math.random()
-          .toString(36)
-          .substring(2, 8)}`;
-        const enquiryRef = doc(db, 'enquiries', enquiryId);
-
-        batch.set(enquiryRef, {
-          userId: currentUser.uid,
-          guestName: formValues.guestName.trim().slice(0, 100),
-          mobile: formValues.mobile.trim().slice(0, 25),
-          email: formValues.email.trim().slice(0, 150),
-          checkIn: formValues.checkIn,
-          checkOut: formValues.checkOut,
-          adults: Number(formValues.adults),
-          children: Number(formValues.children),
-          rooms: Number(formValues.rooms),
-          roomPreference: formValues.roomPreference.slice(0, 80),
-          stayPurpose: formValues.stayPurpose.slice(0, 60),
-          specialRequests: formValues.specialRequests.trim().slice(0, 500),
-          whatsappMessage: message.slice(0, 1500),
-          status: 'enquired_whatsapp',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-
-        await batch.commit();
-      } catch (err) {
-        handleFirestoreError(err, OperationType.CREATE, 'enquiries');
-      } finally {
-        setSavingToFirestore(false);
-      }
+    const updated = [entry, ...recentEnquiries].slice(0, 5);
+    setRecentEnquiries(updated);
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // ignore storage errors
     }
   };
 
-  const handleCancelSavedEnquiry = async (enquiryId: string) => {
+  const handleClearRecent = (id: string) => {
+    const updated = recentEnquiries.filter((item) => item.id !== id);
+    setRecentEnquiries(updated);
     try {
-      const ref = doc(db, 'enquiries', enquiryId);
-      await updateDoc(ref, {
-        status: 'cancelled',
-        updatedAt: serverTimestamp(),
-      });
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `enquiries/${enquiryId}`);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // ignore
     }
   };
 
@@ -362,25 +291,31 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Booking Form */}
           <div className="lg:col-span-7 bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 shadow-sm">
-            <div className="border-b border-[#E5E0D8] pb-5 mb-6">
-              <p className="text-xs font-medium tracking-wider text-[#1B3B2B] mb-1">
-                {lang === 'hi'
-                  ? 'प्रत्यक्ष व्हाट्सएप आरक्षण पूछताछ'
-                  : 'Direct Reception Enquiry · No Upfront Payment Gateway'}
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-semibold text-[#1C2420]"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              >
-                {lang === 'hi'
-                  ? 'व्हाट्सएप पर कमरे की उपलब्धता और किराया जानें'
-                  : 'Enquire About Room Availability & Tariff on WhatsApp'}
-              </h2>
-              <p className="text-sm text-[#4A5550] mt-2 leading-relaxed">
-                {lang === 'hi'
-                  ? 'अपनी यात्रा की तिथियां और आवश्यकताएं भरें। यह फॉर्म होटल श्री राम इंटरनेशनल (अनपरा) के रिसेप्शन के लिए आपका व्हाट्सएप संदेश तैयार करेगा।'
-                  : 'Complete your stay requirements below to generate a pre-filled WhatsApp enquiry directly to Hotel Shri Ram International reception (+91 95986 14567).'}
-              </p>
+            <div className="border-b border-[#E5E0D8] pb-5 mb-6 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium tracking-wider text-[#1B3B2B] mb-1">
+                  {lang === 'hi'
+                    ? 'प्रत्यक्ष व्हाट्सएप आरक्षण पूछताछ'
+                    : 'Direct Reception Enquiry · No Upfront Payment Gateway'}
+                </p>
+                <h2
+                  className="text-2xl sm:text-3xl font-semibold text-[#1C2420]"
+                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                >
+                  {lang === 'hi'
+                    ? 'व्हाट्सएप पर कमरे की उपलब्धता और किराया जानें'
+                    : 'Enquire About Room Availability & Tariff on WhatsApp'}
+                </h2>
+                <p className="text-sm text-[#4A5550] mt-2 leading-relaxed">
+                  {lang === 'hi'
+                    ? 'अपनी यात्रा की तिथियां और आवश्यकताएं भरें। यह फॉर्म होटल श्री राम इंटरनेशनल (अनपरा) के रिसेप्शन के लिए आपका व्हाट्सएप संदेश तैयार करेगा।'
+                    : 'Complete your stay requirements below to generate a pre-filled WhatsApp enquiry directly to Hotel Shri Ram International reception (+91 95986 14567).'}
+                </p>
+              </div>
+              <div className="px-3 py-1.5 bg-[#FAF8F5] border border-[#D5CFC4] rounded-lg text-xs font-mono text-[#1B3B2B] shrink-0 tabular-nums">
+                {stayNights} {stayNights === 1 ? 'Night' : 'Nights'} ·{' '}
+                {formValues.rooms} {formValues.rooms === 1 ? 'Room' : 'Rooms'}
+              </div>
             </div>
 
             {validationError && (
@@ -643,20 +578,67 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                 </div>
               </div>
 
+              {/* Quick Corporate & Transit Assistance Toggles (Integrated from Old Booking Flow) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <label
+                  className={`flex items-center gap-2.5 p-3 rounded-lg border text-xs cursor-pointer transition-colors ${
+                    requireGstInvoice
+                      ? 'bg-[#1B3B2B]/5 border-[#1B3B2B] text-[#1C2420] font-medium'
+                      : 'bg-[#FAF8F5] border-[#D5CFC4] text-[#4A5550]'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={requireGstInvoice}
+                    onChange={(e) => setRequireGstInvoice(e.target.checked)}
+                    className="rounded border-[#D5CFC4] text-[#1B3B2B] focus:ring-[#1B3B2B]"
+                  />
+                  <FileText className="w-3.5 h-3.5 text-[#1B3B2B] shrink-0" />
+                  <span>
+                    {lang === 'hi'
+                      ? 'कॉर्पोरेट बिलिंग / इनवॉइस पूछताछ'
+                      : 'Corporate Billing / Tax Invoice Enquiry'}
+                  </span>
+                </label>
+
+                <label
+                  className={`flex items-center gap-2.5 p-3 rounded-lg border text-xs cursor-pointer transition-colors ${
+                    requireStationTransfer
+                      ? 'bg-[#1B3B2B]/5 border-[#1B3B2B] text-[#1C2420] font-medium'
+                      : 'bg-[#FAF8F5] border-[#D5CFC4] text-[#4A5550]'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={requireStationTransfer}
+                    onChange={(e) =>
+                      setRequireStationTransfer(e.target.checked)
+                    }
+                    className="rounded border-[#D5CFC4] text-[#1B3B2B] focus:ring-[#1B3B2B]"
+                  />
+                  <Train className="w-3.5 h-3.5 text-[#1B3B2B] shrink-0" />
+                  <span>
+                    {lang === 'hi'
+                      ? 'अनपरा रेलवे स्टेशन (1 किमी) कैब सहायता'
+                      : 'Anpara Station (~1 km) Cab Assistance'}
+                  </span>
+                </label>
+              </div>
+
               <div>
                 <label
                   htmlFor="specialRequests"
                   className="block text-xs font-medium text-[#1C2420] mb-1.5"
                 >
                   {lang === 'hi'
-                    ? 'विशेष अनुरोध (आगमन का समय, कॉर्पोरेट बिलिंग, भोजन प्राथमिकता)'
-                    : 'Special Requests (Expected arrival time, corporate GST billing, meal preference)'}
+                    ? 'विशेष अनुरोध (आगमन का समय, भोजन प्राथमिकता)'
+                    : 'Additional Notes (Expected arrival time, meal preference, group details)'}
                 </label>
                 <textarea
                   id="specialRequests"
                   rows={3}
                   maxLength={500}
-                  placeholder="e.g. Arriving by Shaktipunj Express around 10:00 AM; require GST invoice for official power plant visit."
+                  placeholder="e.g. Arriving by Shaktipunj Express around 10:00 AM; visiting Anpara Thermal Power project."
                   value={formValues.specialRequests}
                   onChange={(e) =>
                     setFormValues({
@@ -692,7 +674,6 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={savingToFirestore}
                   className="w-full py-3.5 px-6 bg-[#1B3B2B] hover:bg-[#142C20] text-[#FAF8F5] font-medium text-sm rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4 text-[#C5A059]" />
@@ -745,7 +726,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyMessage}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-[#F3EFEA] text-[#1C2420] border border-[#D5CFC4] text-xs font-medium rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-[#F3EFEA] text-[#1C2420] border border-[#D5CFC4] text-xs font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     {copiedMessage ? (
                       <>
@@ -764,124 +745,79 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
             )}
           </div>
 
-          {/* Right Column: Guest Account & Saved Firestore Enquiries + Direct Reception Info */}
+          {/* Right Column: Local Preserved Booking Drafts + Direct Reception Info */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Firebase Auth & Firestore Enquiry Log Card */}
+            {/* Preserved Booking Enquiries (Client-side Local Storage, Zero Cloud DB Dependency) */}
             <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 shadow-sm">
-              <div className="flex items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4 mb-4">
+              <div className="flex items-center gap-2.5 border-b border-[#E5E0D8] pb-4 mb-4">
+                <History className="w-4 h-4 text-[#1B3B2B] shrink-0" />
                 <div>
                   <span className="text-xs font-medium text-[#1B3B2B]">
-                    Guest Account & Enquiry History
+                    {lang === 'hi'
+                      ? 'हाल की बुकिंग पूछताछ'
+                      : 'Preserved Enquiry Details'}
                   </span>
                   <h3
                     className="text-xl font-semibold text-[#1C2420]"
-                    style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                    style={{
+                      fontFamily: "'Cormorant Garamond', Georgia, serif",
+                    }}
                   >
-                    Save & Track Your Enquiries
+                    {lang === 'hi'
+                      ? 'आपके इस ब्राउज़र में सहेजी गई पूछताछ'
+                      : 'Recent WhatsApp Enquiries on This Device'}
                   </h3>
                 </div>
-                {currentUser ? (
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#4A5550] hover:text-[#1C2420] border border-[#D5CFC4] rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Sign Out</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleGoogleSignIn}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-[#1B3B2B] text-[#FAF8F5] hover:bg-[#142C20] rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <LogIn className="w-3.5 h-3.5 text-[#C5A059]" />
-                    <span>Sign in with Google</span>
-                  </button>
-                )}
               </div>
 
-              {authError && (
-                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 mb-3">
-                  {authError}
-                </p>
-              )}
-
-              {!currentUser ? (
-                <div className="text-xs text-[#4A5550] space-y-2 leading-relaxed">
-                  <p>
-                    Sign in with your Google account to automatically save a private copy of your WhatsApp room enquiries, revisit your check-in dates, or re-open your WhatsApp thread with one click.
-                  </p>
-                  <p className="flex items-center gap-1.5 text-[#1B3B2B] font-medium">
-                    <ShieldCheck className="w-4 h-4 shrink-0" />
-                    <span>
-                      Note: Guests can also enquire directly on WhatsApp without signing in.
-                    </span>
-                  </p>
+              {recentEnquiries.length === 0 ? (
+                <div className="p-4 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs text-[#4A5550] leading-relaxed">
+                  {lang === 'hi'
+                    ? 'जब आप फॉर्म सबमिट करेंगे, तो आपकी बुकिंग का विवरण यहाँ सुरक्षित रहेगा ताकि आप किसी भी समय एक क्लिक में व्हाट्सएप चैट पुनः खोल सकें।'
+                    : 'When you prepare a reservation enquiry, your stay dates and message are preserved locally in your browser so you can re-open your WhatsApp chat anytime with one click.'}
                 </div>
               ) : (
-                <div>
-                  <p className="text-xs text-[#4A5550] mb-3">
-                    Signed in as{' '}
-                    <span className="font-semibold text-[#1C2420]">
-                      {currentUser.displayName || currentUser.email}
-                    </span>
-                  </p>
-
-                  {savedEnquiries.length === 0 ? (
-                    <div className="p-4 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs text-[#4A5550]">
-                      No saved enquiries yet. Submit the reservation enquiry form to save your stay request here.
-                    </div>
-                  ) : (
-                    <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
-                      {savedEnquiries.map((item) => (
-                        <div
-                          key={item.id}
-                          className="p-3.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs"
+                <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
+                  {recentEnquiries.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-3.5 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="font-semibold text-[#1C2420] tabular-nums">
+                          {item.checkIn} → {item.checkOut}
+                        </span>
+                        <span className="text-[#4A5550] tabular-nums">
+                          {item.createdAt}
+                        </span>
+                      </div>
+                      <p className="text-[#4A5550] mb-2">
+                        {item.guestName} · {item.roomPreference} · {item.rooms}{' '}
+                        Room(s)
+                      </p>
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E0D8]">
+                        <a
+                          href={buildWhatsAppClickToChatUrl(
+                            item.whatsappMessage
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#1B3B2B] font-semibold hover:underline"
                         >
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="font-semibold text-[#1C2420] tabular-nums">
-                              {item.checkIn} → {item.checkOut}
-                            </span>
-                            <span className="text-[#4A5550]">
-                              {item.status === 'cancelled'
-                                ? 'Cancelled'
-                                : 'WhatsApp Enquiry'}
-                            </span>
-                          </div>
-                          <p className="text-[#4A5550] mb-2">
-                            {item.roomPreference} · {item.rooms} Room(s) ·{' '}
-                            {item.adults} Adult(s)
-                          </p>
-                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E0D8]">
-                            <a
-                              href={buildWhatsAppClickToChatUrl(
-                                item.whatsappMessage
-                              )}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#1B3B2B] font-medium hover:underline"
-                            >
-                              <MessageSquare className="w-3.5 h-3.5" />
-                              <span>Re-open in WhatsApp</span>
-                            </a>
-                            {item.status !== 'cancelled' && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleCancelSavedEnquiry(item.id)
-                                }
-                                className="inline-flex items-center gap-1 text-red-700 hover:underline"
-                              >
-                                <XCircle className="w-3.5 h-3.5" />
-                                <span>Mark Cancelled</span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
+                          <MessageSquare className="w-3.5 h-3.5" />
+                          <span>Re-open in WhatsApp</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleClearRecent(item.id)}
+                          className="inline-flex items-center gap-1 text-[#4A5550] hover:text-red-700 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Remove</span>
+                        </button>
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
               )}
             </div>
