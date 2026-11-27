@@ -8,14 +8,14 @@ import {
   Train,
   Building2,
 } from 'lucide-react';
-import { HOTEL_CONFIG } from '../config/hotelConfig.ts';
+import { HOTEL_CONFIG } from '../config/hotelConfig';
 
 interface LocationMapSectionProps {
-  lang: 'en' | 'hi';
+  lang?: 'en' | 'hi';
 }
 
 export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
-  lang,
+  lang = 'en',
 }) => {
   return (
     <section

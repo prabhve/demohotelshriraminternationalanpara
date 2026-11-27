@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   ChevronLeft,
@@ -8,7 +10,7 @@ import {
   MapPin,
   ExternalLink,
 } from 'lucide-react';
-import { HOTEL_CONFIG } from '../config/hotelConfig.ts';
+import { HOTEL_CONFIG } from '../config/hotelConfig';
 
 export interface GuestFeedbackHighlight {
   id: string;
@@ -108,11 +110,11 @@ const GUEST_FEEDBACK_HIGHLIGHTS: GuestFeedbackHighlight[] = [
 ];
 
 interface GuestExperiencesSectionProps {
-  lang: 'en' | 'hi';
+  lang?: 'en' | 'hi';
 }
 
 export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = ({
-  lang,
+  lang = 'en',
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<
     'all' | 'stay' | 'dining' | 'location'

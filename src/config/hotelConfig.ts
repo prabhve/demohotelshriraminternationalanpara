@@ -95,13 +95,13 @@ export const HOTEL_CONFIG = {
   },
   contact: {
     whatsappNumberDigits:
-      import.meta.env.VITE_HOTEL_WHATSAPP_NUMBER || '919598614567',
+      process.env.NEXT_PUBLIC_HOTEL_WHATSAPP_NUMBER || '919598614567',
     mobileDisplay: '+91 95986 14567',
     mobileTel: '+919598614567',
-    landlineDisplay: import.meta.env.VITE_HOTEL_LANDLINE || '05446 274049',
+    landlineDisplay: process.env.NEXT_PUBLIC_HOTEL_LANDLINE || '05446 274049',
     landlineTel: '+915446274049',
     email:
-      import.meta.env.VITE_HOTEL_EMAIL ||
+      process.env.NEXT_PUBLIC_HOTEL_EMAIL ||
       'hotelsriraminternational2009@gmail.com',
     googleMapsPlaceUrl:
       'https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.1981993,82.7670737,3230m/',

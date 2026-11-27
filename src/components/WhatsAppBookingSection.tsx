@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import {
   MessageSquare,
@@ -19,7 +21,7 @@ import {
   BookingEnquiryFormValues,
   buildWhatsAppEnquiryMessage,
   buildWhatsAppClickToChatUrl,
-} from '../config/hotelConfig.ts';
+} from '../config/hotelConfig';
 
 interface LocalSavedEnquiry {
   id: string;
@@ -50,13 +52,13 @@ export interface PrefilledBookingDraft {
 }
 
 interface WhatsAppBookingSectionProps {
-  lang: 'en' | 'hi';
+  lang?: 'en' | 'hi';
   preselectedRoomPreference?: string;
   prefilledDraft?: PrefilledBookingDraft | null;
 }
 
 export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
-  lang,
+  lang = 'en',
   preselectedRoomPreference,
   prefilledDraft,
 }) => {
@@ -108,20 +110,44 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
     }
   }, [prefilledDraft]);
 
+  useEffect(() => {
+    const handlePrefillEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<PrefilledBookingDraft>;
+      const draft = customEvent.detail;
+      if (!draft) return;
+      setFormValues((prev) => ({
+        ...prev,
+        checkIn: draft.checkIn || prev.checkIn,
+        checkOut: draft.checkOut || prev.checkOut,
+        adults: draft.adults ?? prev.adults,
+        roomPreference: draft.roomPreference || prev.roomPreference,
+        stayPurpose: draft.stayPurpose || prev.stayPurpose,
+      }));
+    };
+
+    window.addEventListener('sri:prefill-booking', handlePrefillEvent);
+    return () =>
+      window.removeEventListener('sri:prefill-booking', handlePrefillEvent);
+  }, []);
+
   const [validationError, setValidationError] = useState<string>('');
   const [generatedMessage, setGeneratedMessage] = useState<string>('');
   const [whatsappUrl, setWhatsappUrl] = useState<string>('');
   const [copiedMessage, setCopiedMessage] = useState<boolean>(false);
   const [recentEnquiries, setRecentEnquiries] = useState<LocalSavedEnquiry[]>(
-    () => {
-      try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
-      }
-    }
+    []
   );
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (raw) {
+        setRecentEnquiries(JSON.parse(raw));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   // Compute stay nights dynamically for clear UX summary
   const stayNights = Math.max(
