@@ -44,6 +44,32 @@ if (fs.existsSync(indexRsc)) {
   fs.copyFileSync(indexRsc, path.join(DIST_DIR, 'index.rsc'));
 }
 
+const SUBROUTES = [
+  'about',
+  'accommodation',
+  'dining',
+  'facilities',
+  'gallery',
+  'location',
+  'contact',
+  'faq',
+];
+
+for (const route of SUBROUTES) {
+  const routeHtml = path.join(NEXT_APP_DIR, `${route}.html`);
+  if (fs.existsSync(routeHtml)) {
+    fs.copyFileSync(routeHtml, path.join(DIST_DIR, `${route}.html`));
+    const routeDir = path.join(DIST_DIR, route);
+    fs.mkdirSync(routeDir, { recursive: true });
+    fs.copyFileSync(routeHtml, path.join(routeDir, 'index.html'));
+  }
+
+  const routeRsc = path.join(NEXT_APP_DIR, `${route}.rsc`);
+  if (fs.existsSync(routeRsc)) {
+    fs.copyFileSync(routeRsc, path.join(DIST_DIR, `${route}.rsc`));
+  }
+}
+
 const notFoundHtml = path.join(NEXT_APP_DIR, '_not-found.html');
 if (fs.existsSync(notFoundHtml)) {
   fs.copyFileSync(notFoundHtml, path.join(DIST_DIR, '404.html'));

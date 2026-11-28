@@ -23,6 +23,7 @@ import {
   buildWhatsAppEnquiryMessage,
   buildWhatsAppClickToChatUrl,
 } from '../config/hotelConfig';
+import { trackConversionEvent } from '../lib/analytics';
 
 interface LocalSavedEnquiry {
   id: string;
@@ -255,6 +256,14 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
     setGeneratedMessage(message);
     setWhatsappUrl(url);
 
+    trackConversionEvent('booking_form_submission', {
+      room_preference: formValues.roomPreference,
+      stay_purpose: formValues.stayPurpose,
+      rooms_count: Number(formValues.rooms),
+      adults_count: Number(formValues.adults),
+      nights_count: stayNights,
+    });
+
     const entry: LocalSavedEnquiry = {
       id: `enq_${Date.now()}`,
       guestName: formValues.guestName.trim(),
@@ -343,6 +352,11 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
               href={directWhatsAppEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackConversionEvent('whatsapp_click', {
+                  cta_location: 'booking_banner',
+                })
+              }
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] text-xs sm:text-sm font-semibold rounded-md transition-colors shadow-md"
             >
               <MessageSquare className="w-4 h-4 shrink-0" />
@@ -351,6 +365,12 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
 
             <a
               href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
+              onClick={() =>
+                trackConversionEvent('phone_call_click', {
+                  cta_location: 'booking_banner',
+                  phone_type: 'mobile',
+                })
+              }
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#292522]/60 hover:bg-[#292522] text-[#F6F1E8] border border-[#E4D8C9]/30 text-xs sm:text-sm font-semibold rounded-md transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4 text-[#B8955E] shrink-0" />
@@ -816,6 +836,11 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackConversionEvent('whatsapp_click', {
+                        cta_location: 'booking_form_ready_panel',
+                      })
+                    }
                     className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
                   >
                     <MessageSquare className="w-4 h-4 text-[#B8955E] shrink-0" />

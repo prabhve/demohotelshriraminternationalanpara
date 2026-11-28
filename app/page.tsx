@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Phone,
   PhoneCall,
@@ -26,6 +27,7 @@ import {
   HOTEL_CONFIG,
   buildWhatsAppClickToChatUrl,
 } from '../src/config/hotelConfig';
+import { buildHotelEntityGraphJsonLd } from '../src/config/seo';
 import { HeaderNavClient } from '../src/components/HeaderNavClient';
 import { HeroSlideshowClient } from '../src/components/HeroSlideshowClient';
 import { RoomsShowcaseClient } from '../src/components/RoomsShowcaseClient';
@@ -71,8 +73,21 @@ export default function HomePage() {
     `Hello Hotel Shri Ram International, Anpara!\n\nI would like to enquire about dining / group meal arrangements at your in-house restaurant and Platinum Cafe (Auri More, Anpara).`
   );
 
+  const homeJsonLd = buildHotelEntityGraphJsonLd({
+    pageKey: 'home',
+    includeFaqSchema: true,
+    faqs: HOTEL_CONFIG.verifiedFaqs.map((f) => ({
+      question: f.q,
+      answer: f.a,
+    })),
+  });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#292522] pb-18 lg:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* Keyboard Accessibility Skip Link */}
       <a
         href="#main-content"
@@ -362,6 +377,62 @@ export default function HomePage() {
                       </p>
                     </div>
                   </div>
+                </div>
+
+                {/* GEO / AI Answer-First Entity & Disambiguation Summary Block */}
+                <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5B202B]">
+                      Quick Property Facts (Anpara, Sonbhadra – PIN 231225)
+                    </h3>
+                    <Link
+                      href="/about"
+                      className="text-xs font-semibold text-[#5B202B] hover:underline"
+                    >
+                      Full Property Overview →
+                    </Link>
+                  </div>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                    <div>
+                      <dt className="text-[#73745F] inline">Canonical Entity: </dt>
+                      <dd className="font-semibold text-[#292522] inline">
+                        Hotel Shri Ram International (Hotel Sriram International)
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#73745F] inline">Exact Location: </dt>
+                      <dd className="font-semibold text-[#292522] inline">
+                        Auri More, Near Police Station, NH-75, Anpara
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#73745F] inline">Room Inventory: </dt>
+                      <dd className="font-semibold text-[#292522] inline">
+                        40 Furnished AC Rooms across 3 Floors
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#73745F] inline">Check-In / Out: </dt>
+                      <dd className="font-semibold text-[#292522] inline tabular-nums">
+                        11:00 AM / 11:30 AM
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#73745F] inline">Transit Access: </dt>
+                      <dd className="font-semibold text-[#292522] inline">
+                        1.0 km Anpara Railway Station · 2.0 km Bus Stand
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#73745F] inline">Reservations: </dt>
+                      <dd className="font-semibold text-[#292522] inline tabular-nums">
+                        WhatsApp +91 95986 14567 · 05446 274049
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="text-[11px] text-[#73745F] pt-1 border-t border-[#E4D8C9]">
+                    Note: Independent hospitality property in Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225) — distinct from any similarly named properties in Varanasi.
+                  </p>
                 </div>
               </div>
             </div>
@@ -931,31 +1002,30 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Column 2: Navigation */}
+            {/* Column 2: Dedicated Pages & Section Navigation */}
             <div className="lg:col-span-2 space-y-2.5">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[#B8955E]">
-                Navigation
+                Explore Pages
               </h3>
               <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2 text-xs">
                 {[
-                  { id: 'home', label: 'Home' },
-                  { id: 'about', label: 'About the Hotel' },
-                  { id: 'accommodation', label: 'Accommodation' },
-                  { id: 'dining', label: 'Dining & Hills Bar' },
-                  { id: 'facilities', label: 'Banquet & Facilities' },
-                  { id: 'gallery', label: 'Photo Gallery' },
-                  { id: 'reviews', label: 'Guest Reviews' },
-                  { id: 'location', label: 'Map & Location' },
-                  { id: 'booking', label: 'Book Your Stay' },
-                  { id: 'contact', label: 'Contact & FAQs' },
+                  { href: '/', label: 'Home' },
+                  { href: '/about', label: 'About the Hotel' },
+                  { href: '/accommodation', label: 'Accommodation' },
+                  { href: '/dining', label: 'Dining & Hills Bar' },
+                  { href: '/facilities', label: 'Banquet & Facilities' },
+                  { href: '/gallery', label: 'Photo Gallery' },
+                  { href: '/location', label: 'Map & Location' },
+                  { href: '/contact', label: 'Contact & Booking' },
+                  { href: '/faq', label: 'Guest FAQs' },
                 ].map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={`#${link.id}`}
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
                       className="text-[#E8DDD0]/85 hover:text-[#B8955E] transition-colors inline-block py-0.5"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

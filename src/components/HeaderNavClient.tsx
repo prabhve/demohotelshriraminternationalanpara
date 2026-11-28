@@ -7,6 +7,7 @@ import {
   HOTEL_CONFIG,
   buildWhatsAppClickToChatUrl,
 } from '../config/hotelConfig';
+import { trackConversionEvent } from '../lib/analytics';
 
 export type NavSectionId =
   | 'home'
@@ -103,7 +104,7 @@ export const HeaderNavClient: React.FC = () => {
       <div className="sri-container h-15 lg:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Authentic Monogram & Hotel Wordmark */}
         <a
-          href="#home"
+          href="/#home"
           onClick={() => {
             setActiveNav('home');
             setMobileMenuOpen(false);
@@ -144,7 +145,7 @@ export const HeaderNavClient: React.FC = () => {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 onClick={() => setActiveNav(item.id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
@@ -165,7 +166,7 @@ export const HeaderNavClient: React.FC = () => {
         {/* Right: Booking CTA (Always Accessible at All Widths) + Mobile/Tablet Menu Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <a
-            href="#booking"
+            href="/#booking"
             onClick={() => setMobileMenuOpen(false)}
             className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-[#F6F1E8] bg-[#5B202B] hover:bg-[#45161F] border border-[#B8955E]/40 rounded-md transition-colors whitespace-nowrap shrink-0 shadow-2xs"
           >
@@ -219,7 +220,7 @@ export const HeaderNavClient: React.FC = () => {
                   return (
                     <a
                       key={item.id}
-                      href={`#${item.id}`}
+                      href={`/#${item.id}`}
                       onClick={() => {
                         setActiveNav(item.id);
                         setMobileMenuOpen(false);
@@ -243,7 +244,7 @@ export const HeaderNavClient: React.FC = () => {
 
               <div className="mt-4 pt-3.5 border-t border-[#E4D8C9] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <a
-                  href="#booking"
+                  href="/#booking"
                   onClick={() => setMobileMenuOpen(false)}
                   className="min-h-[44px] py-2.5 px-4 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-center text-xs font-semibold rounded-md shadow-2xs inline-flex items-center justify-center gap-2"
                 >
@@ -254,7 +255,12 @@ export const HeaderNavClient: React.FC = () => {
                   href={quickWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    trackConversionEvent('whatsapp_click', {
+                      cta_location: 'mobile_drawer',
+                    });
+                    setMobileMenuOpen(false);
+                  }}
                   className="min-h-[44px] py-2.5 px-4 bg-[#292522] hover:bg-[#1E1A18] text-[#F6F1E8] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
@@ -262,7 +268,13 @@ export const HeaderNavClient: React.FC = () => {
                 </a>
                 <a
                   href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    trackConversionEvent('phone_call_click', {
+                      cta_location: 'mobile_drawer',
+                      phone_type: 'mobile',
+                    });
+                    setMobileMenuOpen(false);
+                  }}
                   className="min-h-[44px] py-2.5 px-4 bg-white border border-[#E4D8C9] text-[#292522] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2 tabular-nums"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#5B202B]" />

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HOTEL_CONFIG, GalleryPhotoItem } from '../config/hotelConfig';
+import { trackConversionEvent } from '../lib/analytics';
 
 const GALLERY_CATEGORIES = [
   'All',
@@ -139,6 +140,10 @@ export const PhotoGalleryClient: React.FC = () => {
                 onClick={() => {
                   setGalleryCategory(cat);
                   setLightboxIndex(null);
+                  trackConversionEvent('gallery_engagement', {
+                    action: 'category_filter',
+                    category: cat,
+                  });
                 }}
                 className={`min-h-[40px] px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
                   galleryCategory === cat
@@ -171,7 +176,14 @@ export const PhotoGalleryClient: React.FC = () => {
             return (
               <article
                 key={item.id}
-                onClick={() => setLightboxIndex(idx)}
+                onClick={() => {
+                  setLightboxIndex(idx);
+                  trackConversionEvent('gallery_engagement', {
+                    action: 'open_lightbox',
+                    photo_id: item.id,
+                    category: item.category,
+                  });
+                }}
                 className={`${colSpanClass} group card-3d-hover bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs cursor-pointer`}
               >
                 <div className="relative aspect-16/11 sm:aspect-16/10 bg-[#292522] overflow-hidden">

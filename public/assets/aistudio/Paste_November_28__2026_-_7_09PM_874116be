@@ -1,0 +1,974 @@
+# MASTER SEARCH VISIBILITY ENGINEERING
+# ADVANCED SEO + LOCAL SEO + AEO + GEO + LLMO
+## HOTEL SHRI RAM INTERNATIONAL — ANPARA, SONBHADRA
+
+You are now acting as a senior technical SEO architect, local search strategist, Answer Engine Optimization specialist, Generative Engine Optimization specialist, LLM discoverability engineer, Next.js developer and digital growth consultant.
+
+Your task is to transform my existing Hotel Shri Ram International website into a technically excellent, search-friendly, locally authoritative and AI-discoverable hotel website.
+
+EXISTING PRODUCTION CANDIDATE:
+https://demohotelshriraminternationalanpara.vercel.app/
+
+BUSINESS:
+Hotel Shri Ram International
+
+LOCATION:
+Auri More, Near Police Station,
+Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+
+GOOGLE MAPS:
+https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.1981993,82.7670737,3230m/
+
+COORDINATES:
+24.2076875, 82.7676875
+
+IMPORTANT:
+
+The project is already developed using NEXT.JS.
+
+Preserve the current Next.js architecture, React, TypeScript and existing working functionality.
+
+Do not migrate to another framework.
+
+This is a real implementation project.
+
+Do not just generate an SEO report or recommendations.
+
+Inspect and modify the actual existing codebase.
+
+==================================================
+PHASE 1 — COMPLETE TECHNICAL SEO AUDIT
+==================================================
+
+Inspect every existing page, route, component and metadata implementation.
+
+Audit:
+
+- Page titles.
+- Meta descriptions.
+- H1–H6 hierarchy.
+- Canonical URLs.
+- Robots directives.
+- Robots.txt.
+- XML sitemap.
+- Image SEO.
+- Video SEO.
+- Internal linking.
+- External linking.
+- Structured data.
+- Open Graph.
+- Twitter metadata.
+- URL structure.
+- HTTP status codes.
+- Redirect behaviour.
+- JavaScript rendering.
+- Server-side rendering.
+- Mobile indexing.
+- Page speed.
+- Core Web Vitals.
+- Accessibility.
+- Duplicate content.
+- Broken links.
+- Missing alt text.
+- Missing metadata.
+- Indexability.
+- Crawlability.
+- Search engine rendering.
+
+Identify all technical issues and actually fix them.
+
+==================================================
+PHASE 2 — ESTABLISH A SINGLE VERIFIED HOTEL ENTITY
+==================================================
+
+The most important objective is to help search engines and AI platforms correctly identify this exact business.
+
+There are similarly named hotels in other cities.
+
+Always establish the identity as:
+
+Hotel Shri Ram International
+Auri More, Anpara,
+Sonbhadra, Uttar Pradesh, India.
+
+Do not mix it with similarly named properties in Varanasi or elsewhere.
+
+Create a centralized business information source in the codebase.
+
+Suggested structure:
+
+src/
+  config/
+    hotel.ts
+    seo.ts
+    business-facts.ts
+
+Store and maintain:
+
+- Official hotel name.
+- Official website URL.
+- Address.
+- Latitude and longitude.
+- Primary contact number.
+- WhatsApp number.
+- Email.
+- Operating hours, where applicable.
+- Check-in and checkout timings.
+- Room categories.
+- Room facilities.
+- Dining facilities.
+- Confirmed amenities.
+- Official social profiles.
+- Google Business Profile URL.
+- Official hotel photographs.
+
+Important verification rule:
+
+The following are research leads, not automatically owner-confirmed details:
+
+Mobile: +91 95986 14567
+Landline: 05446 274049
+Email: hotelsriraminternational2009@gmail.com
+Potential domain: hotelshriraminternational.com
+
+Verify them with hotel management before publishing as official contact information.
+
+Never invent missing information.
+
+Create a source-of-truth document with three statuses:
+
+VERIFIED:
+Confirmed by management or an authoritative source.
+
+PENDING:
+Needs owner confirmation.
+
+UNAVAILABLE:
+Not publicly known or not provided.
+
+Only publish verified facts as definitive statements.
+
+==================================================
+PHASE 3 — DOMAIN AND CANONICAL STRATEGY
+==================================================
+
+The website currently uses a Vercel deployment domain.
+
+Investigate whether the hotel has an officially owned custom domain.
+
+Do not assume that a publicly listed domain is owned or controlled by the hotel.
+
+If hotelshriraminternational.com is verified as the hotel's domain, recommend using it as the primary domain.
+
+Otherwise, use the actual approved production domain.
+
+Implement:
+
+- One canonical domain.
+- Consistent HTTPS URLs.
+- Proper canonical tags.
+- Correct trailing slash policy.
+- Redirects between www and non-www if appropriate.
+- Redirect obsolete URLs where necessary.
+- No duplicate production versions.
+- No mixed HTTP/HTTPS URLs.
+
+Use a configurable environment variable:
+
+NEXT_PUBLIC_SITE_URL
+
+All canonical URLs, sitemap entries, Open Graph URLs and structured data must derive from the same verified production domain.
+
+Do not hardcode the Vercel preview URL across the application.
+
+Vercel preview deployments should be marked noindex.
+
+Do not accidentally apply noindex to the real production website.
+
+==================================================
+PHASE 4 — LOCAL SEO DOMINATION STRATEGY
+==================================================
+
+The primary business objective is to improve discoverability for customers searching around Anpara and Sonbhadra.
+
+Research actual local search demand and competitor results.
+
+Develop keyword clusters.
+
+PRIMARY KEYWORDS:
+
+- Hotel Shri Ram International Anpara.
+- Hotel in Anpara.
+- Hotel in Anpara Sonbhadra.
+- Hotel near Auri More.
+- Accommodation in Anpara.
+- Hotels in Sonbhadra.
+
+SECONDARY KEYWORDS:
+
+- Rooms in Anpara.
+- Stay in Anpara.
+- Hotel near Anpara Police Station.
+- Hotel accommodation Sonbhadra.
+- Hotel contact number Anpara.
+
+NATURAL QUESTION QUERIES:
+
+- Where can I stay in Anpara?
+- Where is Hotel Shri Ram International located?
+- How can I contact Hotel Shri Ram International?
+- How can I enquire about rooms in Anpara?
+- What facilities does the hotel provide?
+- How can I reach the hotel?
+
+Also investigate naturally used Hindi queries.
+
+Do not keyword-stuff the website.
+
+Do not create hundreds of repetitive location pages.
+
+Do not manufacture pages for locations where the business has no genuine presence.
+
+Develop useful local content only when it includes accurate, relevant information.
+
+==================================================
+PHASE 5 — GOOGLE BUSINESS PROFILE
+==================================================
+
+This is an essential part of the local SEO strategy.
+
+Investigate the exact Google Business Profile belonging to this hotel.
+
+Prepare a complete optimization checklist.
+
+Verify:
+
+- Correct business name.
+- Primary business category.
+- Additional relevant categories.
+- Full business address.
+- Map pin.
+- Business phone.
+- Official website.
+- Opening information.
+- Hotel-related business attributes.
+- Room and property photographs.
+- Videos.
+- Description.
+- Booking/contact link.
+- Review profile.
+
+Ensure the website and Business Profile use consistent business details.
+
+Do not add keywords to the official business name if they are not genuinely part of the business name.
+
+Only the authorized hotel owner or manager should verify and manage the Business Profile.
+
+Create an owner checklist for any changes requiring account access.
+
+## Review strategy
+
+Create a professional, ethical process for obtaining genuine customer reviews.
+
+Include:
+- Direct Google review link.
+- Post-stay review invitation.
+- QR-code review option.
+- Polite review request message.
+- Review response guidelines.
+- Genuine customer feedback collection.
+
+Never:
+- Purchase reviews.
+- Generate fake reviews.
+- Offer rewards for positive reviews.
+- Suppress negative reviews.
+- Invent testimonials.
+- Use misleading ratings.
+
+==================================================
+PHASE 6 — ON-PAGE SEO FOR EVERY PAGE
+==================================================
+
+Create unique, useful SEO metadata for every indexable page.
+
+Suggested site structure:
+
+/
+ /about
+ /accommodation
+ /dining
+ /facilities
+ /gallery
+ /location
+ /contact
+ /faq
+
+Only create pages where sufficient genuine information exists.
+
+A section with no real information should not be transformed into a thin SEO page.
+
+For each page implement:
+
+- Unique title.
+- Unique meta description.
+- One descriptive H1.
+- Logical H2 and H3 headings.
+- Relevant descriptive URLs.
+- Helpful introductory content.
+- Descriptive image alt text.
+- Relevant internal links.
+- Contextual CTA.
+- Appropriate canonical.
+- Open Graph metadata.
+
+Potential homepage title:
+
+Hotel Shri Ram International | Hotel in Anpara, Sonbhadra
+
+Potential homepage description:
+
+Explore Hotel Shri Ram International in Auri More, Anpara, Sonbhadra. View genuine property photographs, discover verified facilities and enquire about your stay.
+
+Improve the copy naturally and accurately.
+
+Do not use duplicate titles across pages.
+
+Avoid excessively long keyword-filled descriptions.
+
+==================================================
+PHASE 7 — STRUCTURED DATA AND ENTITY SEO
+==================================================
+
+Implement accurate JSON-LD structured data.
+
+Create a central structured data component or helper.
+
+Use Schema.org Hotel as the primary entity type, which is part of the LocalBusiness hierarchy.
+
+Implement appropriate entities such as:
+
+1. Hotel.
+2. WebSite.
+3. WebPage.
+4. BreadcrumbList for applicable internal pages.
+5. FAQPage only where genuine visible FAQ content exists and the markup is appropriate.
+
+Hotel schema may contain verified information such as:
+
+- @id.
+- @type.
+- Name.
+- URL.
+- Description.
+- Image.
+- Telephone.
+- Email.
+- Address.
+- Geo coordinates.
+- hasMap.
+- sameAs for verified official profiles.
+- amenityFeature for verified amenities.
+- Price information only when accurate and current.
+
+Use PostalAddress and GeoCoordinates correctly.
+
+Use stable entity IDs.
+
+Reference the same Hotel entity across relevant pages.
+
+Ensure JSON-LD information exactly matches visible page content.
+
+NEVER invent:
+
+- Aggregate ratings.
+- Review counts.
+- Customer reviews.
+- Hotel star classifications.
+- Room prices.
+- Offers.
+- Opening hours.
+- Services.
+- Awards.
+
+IMPORTANT REVIEW MARKUP RULE:
+
+Do not add fake AggregateRating or self-serving review markup.
+
+Google's policies restrict self-serving review snippets for local businesses. Use the genuine external Google reviews link for customers instead.
+
+Structured data improves machine understanding and eligibility for relevant search features; it does not guarantee rankings or rich results.
+
+Validate all structured data using appropriate official testing tools.
+
+==================================================
+PHASE 8 — AEO: ANSWER ENGINE OPTIMIZATION
+==================================================
+
+Make the website capable of directly answering common customer questions.
+
+Create a dedicated, useful FAQ section and, if content warrants it, a separate FAQ page.
+
+Answer real questions clearly and naturally.
+
+Potential question categories:
+
+PROPERTY IDENTITY:
+- What is Hotel Shri Ram International?
+- Where is Hotel Shri Ram International located?
+- Is the hotel located in Anpara, Sonbhadra?
+
+BOOKING:
+- How can I enquire about a room?
+- How can I contact the hotel?
+- How do I request a reservation?
+- How can I ask for current room availability?
+
+ACCOMMODATION:
+- What room options are available?
+- What facilities are provided in the rooms?
+- How many guests can stay in a room?
+
+LOCATION:
+- How can I reach the hotel?
+- Where is Auri More?
+- Where can I get directions?
+
+FACILITIES:
+- Is parking available?
+- Is Wi-Fi available?
+- Does the property offer dining?
+
+Only answer questions when reliable information is available.
+
+If a fact is unavailable, explain that customers should contact hotel management.
+
+Use a clear answer format:
+
+Question as heading.
+
+Direct answer in the first sentence.
+
+Additional useful explanation.
+
+Relevant booking or contact link.
+
+Do not write unnecessarily long paragraphs.
+
+Make answers understandable independently, without needing surrounding context.
+
+Use visible HTML content.
+
+Do not hide all important answers inside JavaScript-only widgets, images or PDFs.
+
+Do not expect FAQ structured data to generate Google FAQ rich results for this hotel. Google's FAQ rich-result feature is restricted to certain authoritative government and health websites.
+
+==================================================
+PHASE 9 — GEO AND GENERATIVE ENGINE OPTIMIZATION
+==================================================
+
+Improve the website's eligibility to be discovered, understood and referenced by generative search systems.
+
+Focus on:
+
+- Accurate entity identification.
+- Original hotel information.
+- Verified property photographs.
+- Clear location.
+- Explicit facts.
+- Natural-language explanations.
+- Well-defined services.
+- Consistent business identity.
+- Useful local context.
+- Strong internal linking.
+- Credible external references.
+
+Implement answer-friendly sections explaining:
+
+WHO:
+Hotel Shri Ram International.
+
+WHERE:
+Auri More, Anpara, Sonbhadra, Uttar Pradesh, India.
+
+WHAT:
+Verified accommodation and hotel services.
+
+HOW:
+Direct contact and WhatsApp reservation enquiries.
+
+HOW TO REACH:
+Correct map location and directions.
+
+HOW TO BOOK:
+Clear step-by-step enquiry process.
+
+IMPORTANT:
+
+Do not generate generic SEO articles purely to target artificial AI citations.
+
+Create information that genuinely helps customers understand the hotel.
+
+Research actual local travel context.
+
+Only mention nearby landmarks, railway stations, industrial facilities, transport routes and attractions when their locations and relevance have been verified.
+
+Provide distances only after checking them.
+
+Do not make unsupported claims about being the closest, best or most popular hotel.
+
+==================================================
+PHASE 10 — LLMO AND AI CRAWLER ACCESSIBILITY
+==================================================
+
+Make the website accessible to legitimate AI search crawlers, subject to the owner's choices.
+
+Inspect:
+
+- robots.txt.
+- CDN restrictions.
+- Hosting firewall rules.
+- HTTP response behaviour.
+- JavaScript rendering.
+- Server-side HTML.
+- Image accessibility.
+- Internal links.
+- Crawler access.
+
+Check current official crawler documentation before making changes.
+
+For OpenAI:
+
+OAI-SearchBot:
+This is used for ChatGPT Search discovery. Allow it in robots.txt if the owner wants eligibility for ChatGPT search results.
+
+GPTBot:
+This is a separate crawler associated with potential foundation-model training use.
+
+Do not treat OAI-SearchBot and GPTBot as the same permission.
+
+Keep the decision about GPTBot separate and document the implications for the owner.
+
+ChatGPT-User is used for certain user-initiated actions and is not the automatic search crawler.
+
+For Bing:
+Ensure Bingbot can discover the website.
+
+For other AI search platforms:
+Check their current official crawler documentation before configuring access.
+
+Do not blindly allow every unknown bot.
+
+Do not block essential CSS, JavaScript, image assets or public hotel pages.
+
+Do not use a blanket Disallow rule.
+
+Do not block legitimate search bots through Vercel, CDN or firewall configurations.
+
+Create a clearly documented robots policy.
+
+==================================================
+PHASE 11 — ROBOTS.TXT, XML SITEMAP AND INDEXING
+==================================================
+
+Implement proper Next.js metadata routes.
+
+Create:
+
+app/robots.ts
+app/sitemap.ts
+
+The sitemap must include only canonical, indexable production URLs.
+
+Include:
+- Homepage.
+- About.
+- Accommodation.
+- Dining, if genuinely available.
+- Facilities.
+- Gallery.
+- Location.
+- Contact.
+- FAQ.
+
+Do not include:
+- Preview URLs.
+- Admin routes.
+- Private API endpoints.
+- Duplicate pages.
+- Test routes.
+- Non-canonical URLs.
+
+Add image information where appropriate.
+
+Use accurate lastModified dates.
+
+Do not modify lastModified every time the site is built if the content has not changed.
+
+Create appropriate robots directives without blocking valid search engines.
+
+Ensure:
+- Sitemap URL is discoverable.
+- Sitemap references the final production domain.
+- Robots rules are compatible with the sitemap.
+- Preview deployments use noindex.
+- Production pages remain indexable.
+
+==================================================
+PHASE 12 — INDEXNOW AND BING DISCOVERY
+==================================================
+
+Implement IndexNow if appropriate for the deployment.
+
+Use it to notify participating search engines when important public pages are added, materially updated or removed.
+
+Follow the official IndexNow protocol.
+
+Use a proper verification key.
+
+Do not expose private credentials.
+
+Do not repeatedly submit all URLs without changes.
+
+Provide a practical setup and monitoring guide.
+
+Register or prepare the website for Bing Webmaster Tools.
+
+==================================================
+PHASE 13 — CONTENT AND IMAGE SEO
+==================================================
+
+Inspect every property image.
+
+Use authentic, authorized hotel photographs.
+
+For each image:
+
+- Descriptive filename.
+- Accurate alt text.
+- Appropriate dimensions.
+- Compressed WebP/AVIF where suitable.
+- Responsive sizes.
+- Image captions where useful.
+- Contextual placement.
+- Relevant surrounding text.
+
+Avoid keyword-stuffed alt attributes.
+
+Example:
+
+Good:
+"Main entrance of Hotel Shri Ram International in Anpara, Sonbhadra."
+
+Bad:
+"Best luxury hotel Anpara cheap hotel top hotel rooms Sonbhadra."
+
+If official hotel videos are available:
+
+- Use descriptive titles.
+- Add captions or transcripts where useful.
+- Provide meaningful poster images.
+- Include relevant video metadata when eligible.
+- Implement lazy loading without hiding essential content.
+
+Never use unrelated stock photographs as the hotel's actual rooms.
+
+==================================================
+PHASE 14 — INTERNAL LINKING AND CONTENT ARCHITECTURE
+==================================================
+
+Build a logical internal linking system.
+
+Homepage should link naturally to:
+- About.
+- Accommodation.
+- Dining.
+- Facilities.
+- Gallery.
+- Location.
+- Contact.
+- FAQ.
+
+Accommodation pages should link to booking enquiries.
+
+Dining pages should link to relevant contact information.
+
+Location pages should link to Google Maps and directions.
+
+FAQ answers should link to the relevant page or booking action.
+
+Use descriptive anchor text.
+
+Avoid generic repeated "click here" links.
+
+Do not create artificial pages just to increase the number of indexed URLs.
+
+==================================================
+PHASE 15 — AUTHORITY AND OFF-PAGE SEO
+==================================================
+
+Prepare a legitimate external authority-building strategy.
+
+Investigate opportunities for:
+
+- Verified Google Business Profile.
+- Bing Places.
+- Apple Business Connect, where applicable.
+- Relevant local business directories.
+- Reputable hospitality listings.
+- Genuine local tourism resources.
+- Local news and editorial mentions.
+- Relevant business partnerships.
+- Official social profiles.
+
+Ensure consistent Name, Address and Phone (NAP) information.
+
+Use the actual hotel business name.
+
+Do not buy spam backlinks.
+
+Do not use mass directory submissions.
+
+Do not create fake social accounts.
+
+Do not fabricate hotel mentions or partnerships.
+
+Do not use link farms, fake press releases or private blog networks.
+
+Create a list of legitimate opportunities with source URLs and recommended actions.
+
+==================================================
+PHASE 16 — BILINGUAL SEARCH EXPERIENCE
+==================================================
+
+Consider an English and Hindi website experience.
+
+English:
+Primary customer-facing language.
+
+Hindi:
+Useful localized content for Hindi-speaking customers.
+
+If implementing Hindi pages:
+
+- Use actual translated content.
+- Create appropriate localized URLs.
+- Implement correct hreflang relationships.
+- Set correct language metadata.
+- Preserve the same verified hotel facts.
+- Avoid automatic poor-quality translations.
+- Maintain equivalent useful information across languages.
+
+Do not create duplicate pages without genuine language differentiation.
+
+==================================================
+PHASE 17 — SEARCH AND CONVERSION ANALYTICS
+==================================================
+
+Prepare the site for measurable organic growth.
+
+Support owner-controlled setup of:
+
+- Google Search Console.
+- Google Analytics 4, if approved.
+- Bing Webmaster Tools.
+- IndexNow monitoring.
+- Business Profile performance.
+
+Track relevant conversion events:
+
+- WhatsApp booking click.
+- Booking form submission.
+- Telephone click.
+- Get Directions click.
+- Email click.
+- Gallery engagement.
+
+Do not transmit sensitive customer booking details to analytics.
+
+Respect relevant privacy requirements and consent choices.
+
+Create a simple monthly reporting framework for:
+
+- Organic impressions.
+- Organic clicks.
+- Search queries.
+- Indexed pages.
+- Local traffic.
+- Search click-through rate.
+- WhatsApp enquiries.
+- Calls.
+- Directions clicks.
+- Organic booking enquiries.
+
+Track queries around Anpara and Sonbhadra separately where the data supports it.
+
+For AI search visibility, maintain a manual test set of relevant questions and check whether the hotel website is cited or referenced in available AI search tools.
+
+Do not claim citation or ranking improvement without measured evidence.
+
+==================================================
+PHASE 18 — SECURITY, TRUST AND CONTENT ACCURACY
+==================================================
+
+Maintain trustworthy website information.
+
+Create clear and useful:
+- Contact information.
+- Privacy policy.
+- Booking enquiry terms.
+- Reservation confirmation explanation.
+- Cancellation policy only if supplied by hotel management.
+- Payment policy only if supplied by management.
+
+Keep all information consistent.
+
+Do not publish fabricated:
+- Ratings.
+- Reviews.
+- Room rates.
+- Availability.
+- Services.
+- Certifications.
+- Star classifications.
+- Guest numbers.
+- Customer testimonials.
+
+==================================================
+PHASE 19 — IMPLEMENTATION IN THE ACTUAL NEXT.JS CODEBASE
+==================================================
+
+Do not return only a report.
+
+Actually implement:
+
+1. Complete technical SEO corrections.
+2. Metadata architecture.
+3. Central business entity configuration.
+4. Structured data.
+5. Robots.txt.
+6. Sitemap.xml.
+7. Canonical strategy.
+8. Open Graph.
+9. Image SEO.
+10. Internal linking.
+11. Local SEO content.
+12. AEO FAQ content.
+13. AI crawler policy.
+14. Performance optimizations.
+15. Analytics event preparation.
+16. Documentation and owner checklists.
+
+Use existing Next.js conventions.
+
+Avoid unnecessary dependencies.
+
+Keep the code modular, clean and maintainable.
+
+Do not compromise the existing premium hotel design.
+
+==================================================
+PHASE 20 — VALIDATION AND FINAL REPORT
+==================================================
+
+Run actual production build tests.
+
+Validate:
+
+- All canonical URLs.
+- Page titles.
+- Meta descriptions.
+- Heading hierarchy.
+- Robots.txt.
+- Sitemap.xml.
+- Structured data JSON-LD.
+- Broken links.
+- Duplicate metadata.
+- Image alt text.
+- Internal links.
+- Status codes.
+- Indexability.
+- Mobile usability.
+- Rendering of page content without relying solely on client-side JavaScript.
+
+Use appropriate available tools:
+
+- Google Rich Results Test.
+- Schema.org Validator.
+- Google Search Console URL Inspection.
+- PageSpeed Insights.
+- Lighthouse.
+- Bing Webmaster Tools.
+
+Do not claim that external Google or Bing accounts have been verified or configured unless actual access and successful verification are available.
+
+Create these documentation files:
+
+SEO_IMPLEMENTATION_REPORT.md
+BUSINESS_FACT_VERIFICATION.md
+LOCAL_SEO_ACTION_PLAN.md
+AI_CRAWLER_POLICY.md
+SEARCH_CONSOLE_SETUP.md
+CONTENT_AND_KEYWORD_MAP.md
+
+Provide the following final report:
+
+- Files modified.
+- Technical SEO issues fixed.
+- Structured data implemented.
+- Pages optimized.
+- Keyword clusters mapped.
+- Local SEO improvements.
+- AEO implementation.
+- GEO/LLMO improvements.
+- Crawl permissions.
+- Sitemap and robots status.
+- Performance and validation results.
+- Owner actions still required.
+- Items that could not be verified.
+
+==================================================
+NON-NEGOTIABLE STRATEGIC PRINCIPLES
+==================================================
+
+1. Prioritize users over search engine manipulation.
+2. Use accurate business information.
+3. Build genuine local authority.
+4. Keep content useful and original.
+5. Make important information easy for search engines and AI systems to understand.
+6. Use correct structured data, not fabricated markup.
+7. Never guarantee number-one rankings.
+8. Never manufacture reviews, backlinks, mentions or citations.
+9. Never create hundreds of thin AI-generated location pages.
+10. Do not claim indexing or AI citation success without evidence.
+
+IMPORTANT GOOGLE AI SEARCH GUIDANCE:
+
+Google's current guidance states that standard SEO fundamentals remain relevant to AI features and that there are no special technical requirements or dedicated GEO hacks.
+
+Do not waste time generating artificial content chunks, fake authority mentions or unnecessary AI markup.
+
+An llms.txt file may be created as an optional documentation convenience for services that support it, but do not present it as a Google ranking factor.
+
+Focus on crawlability, original useful information, strong technical foundations, factual clarity, good page experience and reliable external business information.
+
+==================================================
+FINAL OBJECTIVE
+==================================================
+
+I want Hotel Shri Ram International to become a highly discoverable, technically excellent and trustworthy local hotel entity across the web.
+
+My objective is to improve its visibility for relevant searches in:
+
+- Anpara.
+- Auri More.
+- Sonbhadra.
+- Relevant nearby areas supported by actual customer search demand.
+
+I also want the website to be eligible for discovery and citation across relevant AI-powered search experiences.
+
+The final deliverable must be a fully implemented Next.js website with professional SEO architecture, accurate hotel entity information, local search optimization, answer-friendly content, AI crawler readiness and measurable conversion tracking.
+
+DO NOT STOP AT ANALYSIS.
+
+IMPLEMENT, VALIDATE, DOCUMENT AND DELIVER THE ACTUAL CODEBASE.

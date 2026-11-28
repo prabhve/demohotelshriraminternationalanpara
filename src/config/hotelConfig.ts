@@ -505,30 +505,72 @@ export const HOTEL_CONFIG = {
     {
       q: 'Where is Hotel Shri Ram International located?',
       hindiQ: 'होटल श्री राम इंटरनेशनल कहाँ स्थित है?',
-      a: 'Hotel Shri Ram International is located at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225. It is approximately 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand.',
+      a: 'Hotel Shri Ram International is located at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225, India. It is approximately 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand.',
       hindiA:
         'होटल श्री राम इंटरनेशनल औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, जिला सोनभद्र, उत्तर प्रदेश 231225 में स्थित है। यह अनपरा रेलवे स्टेशन से लगभग 1 किमी की दूरी पर है।',
     },
     {
+      q: 'Is Hotel Shri Ram International in Anpara different from similarly named hotels in Varanasi?',
+      hindiQ: 'क्या अनपरा का होटल श्री राम इंटरनेशनल वाराणसी के इसी नाम के होटलों से अलग है?',
+      a: 'Yes. Hotel Shri Ram International (also cataloged in local directories as Hotel Sriram International) is an independent three-storey property in Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225), and is completely separate from any similarly named hotels in Varanasi or other cities.',
+      hindiA:
+        'हाँ, होटल श्री राम इंटरनेशनल (अनपरा, जिला सोनभद्र, पिन 231225) एक स्वतंत्र तीन मंजिला होटल है और वाराणसी या अन्य शहरों के समान नाम वाले होटलों से पूरी तरह अलग है।',
+    },
+    {
       q: 'How can I check room availability and current tariffs?',
       hindiQ: 'मैं कमरों की उपलब्धता और वर्तमान किराया कैसे जान सकता हूँ?',
-      a: 'Room tariffs vary based on dates, occupancy, and room availability. Simply submit your check-in and check-out dates through our booking enquiry form to connect directly with our reception desk on WhatsApp (+91 95986 14567) or call 05446 274049 for an immediate quotation.',
+      a: 'Room tariffs vary based on dates, occupancy, and room availability. Submit your check-in and check-out dates through our booking enquiry form to connect directly with our reception desk on WhatsApp (+91 95986 14567) or call 05446 274049 for an immediate front-desk quotation.',
       hindiA:
         'कमरों का किराया तिथियों और अतिथियों की संख्या के अनुसार होता है। हमारे बुकिंग फॉर्म के माध्यम से व्हाट्सएप (+91 95986 14567) पर पूछताछ भेजें या 05446 274049 पर कॉल करें।',
     },
     {
+      q: 'Does sending a WhatsApp message automatically confirm a room reservation?',
+      hindiQ: 'क्या व्हाट्सएप संदेश भेजने से कमरा स्वतः बुक हो जाता है?',
+      a: 'No. Submitting the website booking form prepares a structured WhatsApp enquiry message for our front desk. Your reservation is confirmed only after you send the message in WhatsApp and our Anpara reception desk verifies live room availability and confirms your booking.',
+      hindiA:
+        'नहीं। वेबसाइट फॉर्म आपके लिए व्हाट्सएप पूछताछ संदेश तैयार करता है। रिसेप्शन द्वारा उपलब्धता की पुष्टि करने के बाद ही बुकिंग कन्फर्म होती है।',
+    },
+    {
       q: 'What are the check-in and check-out timings?',
       hindiQ: 'होटल में चेक-इन और चेक-आउट का समय क्या है?',
-      a: 'Standard check-in is from 11:00 AM and check-out is until 11:30 AM. If you are arriving early by train at Anpara Railway Station or require a late check-out, please inform our front desk via WhatsApp in advance.',
+      a: 'Standard check-in is from 11:00 AM and standard check-out is until 11:30 AM. If you are arriving early by train at Anpara Railway Station or require a late check-out, please inform our front desk via WhatsApp or phone in advance.',
       hindiA:
         'मानक चेक-इन समय सुबह 11:00 बजे और चेक-आउट समय सुबह 11:30 बजे है। जल्दी आगमन या देर से चेक-आउट के लिए कृपया पहले से रिसेप्शन को सूचित करें।',
     },
     {
-      q: 'Does the hotel have on-site dining, a banquet hall, and parking?',
-      hindiQ: 'क्या होटल में रेस्तरां, बैंक्वेट हॉल और पार्किंग की सुविधा उपलब्ध है?',
-      a: 'Yes. The property features an in-house multicuisine restaurant, ground-floor Platinum Cafe entrance frontage, the on-site Hills Bar & Lounge, an indoor banquet and event hall, and on-site parking at Auri More.',
+      q: 'How many guest rooms does Hotel Shri Ram International have and what amenities are included?',
+      hindiQ: 'होटल श्री राम इंटरनेशनल में कितने कमरे हैं और उनमें क्या सुविधाएं उपलब्ध हैं?',
+      a: 'The hotel comprises 40 furnished air-conditioned guest rooms across 3 floors. Rooms include double beds, air conditioning, seasonal room heaters, wooden wardrobes, television, bedside intercom, attached bathrooms with hot and cold running water, Wi-Fi access, and room service.',
       hindiA:
-        'हाँ, होटल में इन-हाउस मल्टी-कुज़ीन रेस्तरां, प्लैटिनम कैफे प्रवेश, हिल्स बार एवं लाउंज, इनडोर बैंक्वेट हॉल और ऑन-साइट वाहन पार्किंग उपलब्ध है।',
+        'होटल की तीन मंजिलों में 40 सुसज्जित वातानुकूलित कमरे हैं, जिनमें डबल बेड, एसी, रूम हीटर, टीवी, अलमारी, वाई-फाई, रूम सर्विस और गर्म/ठंडे पानी के साथ अटैच बाथरूम उपलब्ध हैं।',
+    },
+    {
+      q: 'How far is the hotel from Anpara Railway Station and Anpara Thermal Power Station?',
+      hindiQ: 'यह होटल अनपरा रेलवे स्टेशन और अनपरा थर्मल पावर स्टेशन से कितनी दूर है?',
+      a: 'Hotel Shri Ram International is approximately 1.0 km (~3 minutes drive) from Anpara Railway Station, 2.0 km from Anpara Bus Stand, and 3.5 to 4.2 km (~8–10 minutes drive along NH-75) from Anpara Thermal Power Station and Hindalco Renusagar Power Plant.',
+      hindiA:
+        'होटल अनपरा रेलवे स्टेशन से लगभग 1.0 किमी (~3 मिनट), अनपरा बस स्टैंड से 2.0 किमी और अनपरा थर्मल पावर स्टेशन व रेनुसागर पावर प्लांट से 3.5–4.2 किमी की दूरी पर है।',
+    },
+    {
+      q: 'Does the hotel have an in-house restaurant, Platinum Cafe, and Hills Bar & Lounge?',
+      hindiQ: 'क्या होटल में इन-हाउस रेस्तरां, प्लैटिनम कैफे और हिल्स बार उपलब्ध है?',
+      a: 'Yes. The property features the ground-floor Platinum Cafe entrance frontage at Auri More, an in-house multicuisine restaurant serving freshly prepared North Indian vegetarian and non-vegetarian dishes and Chinese cuisine, room service, and the on-site Hills Bar & Lounge.',
+      hindiA:
+        'हाँ, होटल में ग्राउंड-फ्लोर प्लैटिनम कैफे प्रवेश, उत्तर भारतीय शाकाहारी/मांसाहारी और चाइनीज़ व्यंजन परोसने वाला इन-हाउस रेस्तरां, रूम सर्विस और हिल्स बार एवं लाउंज उपलब्ध है।',
+    },
+    {
+      q: 'Is there a banquet hall and on-site vehicle parking at the property?',
+      hindiQ: 'क्या होटल में बैंक्वेट हॉल और वाहन पार्किंग की सुविधा है?',
+      a: 'Yes. Hotel Shri Ram International has an air-conditioned indoor banquet and conference hall with a raised stage for corporate meetings, receptions, and family celebrations, as well as on-site forecourt vehicle parking at Auri More on NH-75.',
+      hindiA:
+        'हाँ, व्यावसायिक बैठकों और पारिवारिक समारोहों के लिए वातानुकूलित इनडोर बैंक्वेट हॉल और औड़ी मोड़ (एनएच-75) पर ऑन-साइट वाहन पार्किंग की सुविधा उपलब्ध है।',
+    },
+    {
+      q: 'Does the building have an elevator and power backup generator?',
+      hindiQ: 'क्या होटल भवन में लिफ्ट और पावर बैकअप जनरेटर की सुविधा है?',
+      a: 'Yes. The three-storey hotel building is equipped with a guest elevator connecting all floors, a power backup generator for uninterrupted electricity, laundry service, daily housekeeping, and front-desk luggage assistance.',
+      hindiA:
+        'हाँ, तीन मंजिला होटल भवन में सभी मंजिलों के लिए लिफ्ट, निर्बाध बिजली के लिए बैकअप जनरेटर, लॉन्ड्री और दैनिक हाउसकीपिंग की सुविधा है।',
     },
   ],
   stayPurposes: [
