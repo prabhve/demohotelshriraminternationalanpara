@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   BedDouble,
@@ -10,6 +10,7 @@ import {
   MessageSquare,
   X,
   Building2,
+  ArrowRight,
 } from 'lucide-react';
 import { HOTEL_CONFIG, RoomPreferenceOption } from '../config/hotelConfig';
 
@@ -31,6 +32,17 @@ export const RoomsShowcaseClient: React.FC = () => {
       : HOTEL_CONFIG.roomPreferences.filter(
           (room) => room.categoryTag === roomCategoryFilter
         );
+
+  useEffect(() => {
+    if (!activeRoomModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveRoomModal(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeRoomModal]);
 
   const handleSelectRoomForEnquiry = (prefId: string, purpose?: string) => {
     window.dispatchEvent(
@@ -61,7 +73,7 @@ export const RoomsShowcaseClient: React.FC = () => {
               Accommodation · 40 Guest Rooms Across 3 Floors
             </p>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+              className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
               style={{
                 fontFamily:
                   "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -106,17 +118,18 @@ export const RoomsShowcaseClient: React.FC = () => {
               return (
                 <article
                   key={room.id}
-                  className="bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] transition-colors rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs"
+                  className="group card-3d-hover bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs"
                 >
-                  <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] bg-[#292522] overflow-hidden">
+                  <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[350px] bg-[#292522] overflow-hidden">
                     <Image
                       src={room.imageSrc}
                       alt={room.imageAlt}
                       width={960}
                       height={660}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-103"
+                      className="img-zoom-subtle w-full h-full object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/75 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F6F1E8]">
@@ -193,10 +206,11 @@ export const RoomsShowcaseClient: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleSelectRoomForEnquiry(room.id)}
-                          className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
+                          className="group/btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-2xs"
                         >
                           <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
                           <span>Enquire for Stay</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#B8955E] transition-transform group-hover/btn:translate-x-0.5" />
                         </button>
                       </div>
                     </div>
@@ -215,7 +229,7 @@ export const RoomsShowcaseClient: React.FC = () => {
               .map((room) => (
                 <article
                   key={room.id}
-                  className="bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] transition-colors rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs"
+                  className="group card-3d-hover bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs"
                 >
                   <div>
                     <div className="relative h-60 bg-[#292522] overflow-hidden">
@@ -225,8 +239,9 @@ export const RoomsShowcaseClient: React.FC = () => {
                         width={960}
                         height={660}
                         loading="lazy"
+                        referrerPolicy="no-referrer"
                         sizes="(max-width: 1024px) 100vw, 48vw"
-                        className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-103"
+                        className="img-zoom-subtle h-full w-full object-cover object-center"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/80 via-transparent to-transparent" />
                       <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between text-xs text-[#F6F1E8]">
@@ -293,10 +308,11 @@ export const RoomsShowcaseClient: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleSelectRoomForEnquiry(room.id)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                      className="group/btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
                       <span>Enquire Now</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#B8955E] transition-transform group-hover/btn:translate-x-0.5" />
                     </button>
                   </div>
                 </article>
@@ -315,7 +331,7 @@ export const RoomsShowcaseClient: React.FC = () => {
           onClick={() => setActiveRoomModal(null)}
         >
           <div
-            className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl"
+            className="animate-modal-enter bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-4 bg-[#5B202B] text-[#F6F1E8] flex items-center justify-between">
@@ -350,6 +366,7 @@ export const RoomsShowcaseClient: React.FC = () => {
                   alt={activeRoomModal.imageAlt}
                   width={960}
                   height={660}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

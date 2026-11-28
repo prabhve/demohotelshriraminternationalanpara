@@ -17,6 +17,8 @@ import {
   Users,
   Wifi,
   Sparkles,
+  ThermometerSun,
+  Wine,
 } from 'lucide-react';
 import {
   HOTEL_CONFIG,
@@ -30,6 +32,29 @@ import { GuestExperiencesSection } from '../src/components/GuestExperiencesSecti
 import { LocationMapSection } from '../src/components/LocationMapSection';
 import { WhatsAppBookingSection } from '../src/components/WhatsAppBookingSection';
 import { FaqAccordionClient } from '../src/components/FaqAccordionClient';
+
+function renderFacilityIcon(facilityId: string) {
+  switch (facilityId) {
+    case 'ac-rooms':
+      return <ThermometerSun className="w-4 h-4 text-[#5B202B]" />;
+    case 'dining':
+      return <Utensils className="w-4 h-4 text-[#5B202B]" />;
+    case 'bar-lounge':
+      return <Wine className="w-4 h-4 text-[#5B202B]" />;
+    case 'banquet':
+      return <Users className="w-4 h-4 text-[#5B202B]" />;
+    case 'parking':
+      return <Car className="w-4 h-4 text-[#5B202B]" />;
+    case 'wifi':
+      return <Wifi className="w-4 h-4 text-[#5B202B]" />;
+    case 'laundry':
+      return <Sparkles className="w-4 h-4 text-[#5B202B]" />;
+    case 'elevator-backup':
+      return <Building2 className="w-4 h-4 text-[#5B202B]" />;
+    default:
+      return <ShieldCheck className="w-4 h-4 text-[#5B202B]" />;
+  }
+}
 
 export default function HomePage() {
   const quickWhatsAppUrl = buildWhatsAppClickToChatUrl(
@@ -48,7 +73,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#292522] pb-16 lg:pb-0">
       {/* Top Hospitality Bar (Server Rendered) */}
       <div className="bg-[#292522] text-[#F6F1E8] text-xs border-b border-[#B8955E]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#E8DDD0]">
               <MapPin className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
@@ -93,10 +118,10 @@ export default function HomePage() {
         {/* Property Facts Strip */}
         <section
           aria-label="Key Property Facts"
-          className="bg-[#FFFFFF] border-b border-[#E4D8C9] py-7"
+          className="bg-[#FFFFFF] border-b border-[#E4D8C9] py-6 sm:py-7"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
                   <Building2 className="w-5 h-5" />
@@ -165,16 +190,19 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Column: Authentic Exterior & Reception Entrance Photographs */}
               <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-                <div className="sm:col-span-7 rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex flex-col justify-between">
-                  <Image
-                    src="/assets/hotel/reception/platinum-cafe-tripadvisor.jpg"
-                    alt="Hotel Shri Ram International building fascia, arched windows, and Platinum Cafe entrance gate at Auri More, Anpara"
-                    width={768}
-                    height={868}
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 32vw"
-                    className="w-full h-80 sm:h-[430px] object-cover object-top"
-                  />
+                <div className="group card-3d-hover sm:col-span-7 rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex flex-col justify-between">
+                  <div className="overflow-hidden">
+                    <Image
+                      src="/assets/hotel/reception/platinum-cafe-tripadvisor.jpg"
+                      alt="Hotel Shri Ram International building fascia, arched windows, and Platinum Cafe entrance gate at Auri More, Anpara"
+                      width={768}
+                      height={868}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      sizes="(max-width: 768px) 100vw, 32vw"
+                      className="img-zoom-subtle w-full h-80 sm:h-[430px] object-cover object-top"
+                    />
+                  </div>
                   <div className="p-3.5 border-t border-[#E4D8C9] bg-[#FFFFFF]">
                     <p className="text-xs font-semibold text-[#292522]">
                       Hotel Shri Ram International &amp; Gated Forecourt
@@ -186,16 +214,19 @@ export default function HomePage() {
                 </div>
 
                 <div className="sm:col-span-5 flex flex-col justify-between gap-4">
-                  <div className="rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex-1 flex flex-col justify-between">
-                    <Image
-                      src="/assets/hotel/exterior/hotel-exterior-main.jpg"
-                      alt="Full three-storey building view of Hotel Shri Ram International at Auri More, Anpara"
-                      width={1536}
-                      height={2560}
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 22vw"
-                      className="w-full h-52 sm:h-60 object-cover object-top"
-                    />
+                  <div className="group card-3d-hover rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex-1 flex flex-col justify-between">
+                    <div className="overflow-hidden">
+                      <Image
+                        src="/assets/hotel/exterior/hotel-exterior-main.jpg"
+                        alt="Full three-storey building view of Hotel Shri Ram International at Auri More, Anpara"
+                        width={1536}
+                        height={2560}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        sizes="(max-width: 768px) 100vw, 22vw"
+                        className="img-zoom-subtle w-full h-52 sm:h-60 object-cover object-top"
+                      />
+                    </div>
                     <div className="p-3.5 border-t border-[#E4D8C9]">
                       <p className="text-xs font-semibold text-[#292522]">
                         Three-Storey Elevation
@@ -234,7 +265,7 @@ export default function HomePage() {
                   Welcome to Hotel Shri Ram International
                 </p>
                 <h2
-                  className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+                  className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
                   style={{
                     fontFamily:
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -342,7 +373,7 @@ export default function HomePage() {
                   Dining Experience · Restaurant, Cafe &amp; Lounge
                 </p>
                 <h2
-                  className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+                  className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
                   style={{
                     fontFamily:
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -377,7 +408,7 @@ export default function HomePage() {
             {/* Editorial Asymmetric Split Layout for Platinum Cafe & Hills Bar */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {/* Platinum Cafe & Multicuisine Restaurant Showcase */}
-              <article className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
+              <article className="group card-3d-hover lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
                   <div className="relative h-64 sm:h-80 bg-[#292522] overflow-hidden">
                     <Image
@@ -386,8 +417,9 @@ export default function HomePage() {
                       width={1536}
                       height={1080}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="w-full h-full object-cover"
+                      className="img-zoom-subtle w-full h-full object-cover"
                     />
                     <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
                       Ground-Floor Frontage · Auri More
@@ -450,7 +482,7 @@ export default function HomePage() {
               </article>
 
               {/* Hills Bar & Lounge Showcase */}
-              <article className="lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
+              <article className="group card-3d-hover lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
                   <div className="relative h-64 sm:h-80 bg-[#292522] overflow-hidden">
                     <Image
@@ -459,8 +491,9 @@ export default function HomePage() {
                       width={2000}
                       height={1325}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="w-full h-full object-cover"
+                      className="img-zoom-subtle w-full h-full object-cover"
                     />
                     <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-[#292522]/90 text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
                       On-Site Indoor Lounge
@@ -481,8 +514,9 @@ export default function HomePage() {
                       <strong className="text-[#292522]">
                         Hills Bar &amp; Lounge
                       </strong>{' '}
-                      features an illuminated beverage counter and air-conditioned
-                      indoor seating for guests looking to unwind in the evening.
+                      features an illuminated beverage counter and
+                      air-conditioned indoor seating for guests looking to
+                      unwind in the evening.
                     </p>
 
                     <div className="space-y-2.5 text-xs text-[#292522]">
@@ -532,7 +566,7 @@ export default function HomePage() {
                 Property Facilities &amp; Event Venue
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+                className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
                 style={{
                   fontFamily:
                     "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -549,16 +583,17 @@ export default function HomePage() {
             </div>
 
             {/* Indoor Banquet & Conference Hall Spotlight */}
-            <div className="mb-14 bg-[#F6F1E8] border border-[#E4D8C9] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
-              <div className="lg:col-span-6 bg-[#292522] min-h-[280px] sm:min-h-[360px]">
+            <div className="group card-3d-hover mb-14 bg-[#F6F1E8] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
+              <div className="lg:col-span-6 bg-[#292522] min-h-[260px] sm:min-h-[360px] overflow-hidden">
                 <Image
                   src="/assets/hotel/facilities/banquet-conference-hall.jpg"
                   alt="Indoor Banquet and Conference Hall at Hotel Shri Ram International, Anpara"
                   width={2560}
                   height={1536}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-full object-cover"
+                  className="img-zoom-subtle w-full h-full object-cover"
                 />
               </div>
               <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
@@ -629,13 +664,18 @@ export default function HomePage() {
               {HOTEL_CONFIG.verifiedFacilities.map((amenity, idx) => (
                 <div
                   key={amenity.id}
-                  className="p-6 border-r border-b border-[#E4D8C9] flex flex-col justify-between hover:bg-[#F6F1E8] transition-colors"
+                  className="group p-6 border-r border-b border-[#E4D8C9] flex flex-col justify-between hover:bg-[#F6F1E8] transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#73745F]">
-                        {amenity.category}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 h-8 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                          {renderFacilityIcon(amenity.id)}
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#73745F]">
+                          {amenity.category}
+                        </span>
+                      </div>
                       <span className="text-xs font-mono text-[#B8955E]">
                         0{idx + 1}
                       </span>
@@ -850,6 +890,7 @@ export default function HomePage() {
                   alt="Hotel Shri Ram International Monogram"
                   width={42}
                   height={42}
+                  referrerPolicy="no-referrer"
                   className="w-10.5 h-10.5 rounded-lg border border-[#B8955E]/50"
                 />
                 <div>

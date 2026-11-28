@@ -63,7 +63,7 @@ export const PhotoGalleryClient: React.FC = () => {
               Property Photo Gallery
             </p>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+              className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
               style={{
                 fontFamily:
                   "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -103,7 +103,6 @@ export const PhotoGalleryClient: React.FC = () => {
         {/* Editorial Asymmetric Masonry-Style Grid using next/image */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {filteredGallery.map((item, idx) => {
-            // Varied editorial column spans when viewing 'All'
             const colSpanClass =
               galleryCategory === 'All'
                 ? idx === 0
@@ -121,7 +120,7 @@ export const PhotoGalleryClient: React.FC = () => {
               <article
                 key={item.id}
                 onClick={() => setLightboxIndex(idx)}
-                className={`${colSpanClass} group bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs cursor-pointer transition-colors`}
+                className={`${colSpanClass} group card-3d-hover bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs cursor-pointer`}
               >
                 <div className="relative h-64 sm:h-72 bg-[#292522] overflow-hidden">
                   <Image
@@ -130,8 +129,9 @@ export const PhotoGalleryClient: React.FC = () => {
                     width={item.width}
                     height={item.height}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-104"
+                    className="img-zoom-subtle w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/75 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute top-3.5 left-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#F6F1E8] bg-[#5B202B]/90 border border-[#B8955E]/40 px-2.5 py-1 rounded">
@@ -180,7 +180,7 @@ export const PhotoGalleryClient: React.FC = () => {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="bg-[#292522] border border-[#B8955E]/45 rounded-xl max-w-5xl w-full overflow-hidden shadow-2xl"
+            className="animate-modal-enter bg-[#292522] border border-[#B8955E]/45 rounded-xl max-w-5xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-3.5 bg-[#5B202B] border-b border-[#B8955E]/30 flex items-center justify-between gap-4">
@@ -209,7 +209,7 @@ export const PhotoGalleryClient: React.FC = () => {
               </button>
             </div>
 
-            <div className="relative p-4 sm:p-6 bg-[#1C1917] flex items-center justify-center min-h-[320px] max-h-[72vh]">
+            <div className="relative p-4 sm:p-6 bg-[#1C1917] flex items-center justify-center min-h-[300px] max-h-[72vh]">
               {filteredGallery.length > 1 && (
                 <button
                   type="button"
@@ -231,6 +231,7 @@ export const PhotoGalleryClient: React.FC = () => {
                 alt={activeLightboxItem.title}
                 width={activeLightboxItem.width}
                 height={activeLightboxItem.height}
+                referrerPolicy="no-referrer"
                 className="max-h-[64vh] w-auto object-contain rounded-md"
               />
 

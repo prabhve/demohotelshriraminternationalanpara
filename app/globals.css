@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   background-color: var(--bg-ivory);
   color: var(--brand-charcoal);
 }
@@ -44,18 +45,86 @@ h1, h2, h3, .font-heading {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
 }
 
+/* Visible Keyboard Focus States for Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle Hero Ken Burns Zoom (4.5% over 7s) */
 @keyframes kenBurnsSubtle {
   0% {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.06);
+    transform: scale(1.045);
+  }
+}
+
+/* Soft Content Entrance Animation */
+@keyframes softFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle Modal Entrance */
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-ken-burns {
     animation: kenBurnsSubtle 7s ease-out forwards;
+    will-change: transform;
+  }
+
+  .animate-hero-enter {
+    animation: softFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-modal-enter {
+    animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Subtle 3D Card Elevation on Hover-Capable Devices Only */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-3d-hover {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease;
+    transform: perspective(1000px) translateY(0) rotateX(0deg);
+  }
+
+  .card-3d-hover:hover {
+    transform: perspective(1000px) translateY(-3px) rotateX(0.6deg);
+    box-shadow: 0 12px 28px -8px rgba(41, 37, 34, 0.1);
+  }
+
+  .img-zoom-subtle {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .img-zoom-subtle {
+    transform: scale(1.03);
   }
 }
 
@@ -63,8 +132,15 @@ h1, h2, h3, .font-heading {
   html {
     scroll-behavior: auto;
   }
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .animate-hero-enter,
+  .animate-modal-enter {
     animation: none !important;
-    transform: scale(1) !important;
+    transform: none !important;
+  }
+  .card-3d-hover,
+  .img-zoom-subtle {
+    transition: none !important;
+    transform: none !important;
   }
 }

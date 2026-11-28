@@ -347,8 +347,8 @@ export const HOTEL_CONFIG = {
         'Ideal accommodation for officials, engineers, and consultants visiting Anpara Thermal Power Station, Hindalco Renusagar, and NCL coal projects. Enjoy quick highway access at Auri More, laundry service, and prompt front-desk billing.',
       hindiDescription:
         'अनपरा थर्मल पावर स्टेशन, रेनुसागर और एनसीएल परियोजनाओं के दौरे पर आने वाले अधिकारियों और इंजीनियरों के लिए सुविधाजनक ठहराव।',
-      imageSrc: '/assets/hotel/rooms/guest-room-main.jpg',
-      imageAlt: 'Guest room accommodation at Hotel Shri Ram International, Anpara',
+      imageSrc: '/assets/hotel/exterior/hotel-facade-banner.jpg',
+      imageAlt: 'Hotel Shri Ram International exterior facade at Auri More on NH-75, Anpara',
       inclusions: [
         'Just 1.0 km (~3 mins) from Anpara Railway Station',
         'Direct Front-Desk Tariff Quotation & Billing Support',

@@ -4,11 +4,16 @@ import React, { useState } from 'react';
 import { Calendar, BedDouble, Users, ArrowRight } from 'lucide-react';
 import { HOTEL_CONFIG } from '../config/hotelConfig';
 
+function getNextDayStr(dateStr: string): string {
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().split('T')[0];
+}
+
 export const HeroQuickEnquiryClient: React.FC = () => {
   const todayStr = new Date().toISOString().split('T')[0];
-  const tomorrowDate = new Date();
-  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-  const tomorrowStr = tomorrowDate.toISOString().split('T')[0];
+  const tomorrowStr = getNextDayStr(todayStr);
 
   const [checkIn, setCheckIn] = useState<string>(todayStr);
   const [checkOut, setCheckOut] = useState<string>(tomorrowStr);
@@ -16,6 +21,13 @@ export const HeroQuickEnquiryClient: React.FC = () => {
     HOTEL_CONFIG.roomPreferences[0].id
   );
   const [adults, setAdults] = useState<number>(2);
+
+  const handleCheckInChange = (newCheckIn: string) => {
+    setCheckIn(newCheckIn);
+    if (checkOut <= newCheckIn) {
+      setCheckOut(getNextDayStr(newCheckIn));
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +52,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       aria-label="Quick Room Availability Enquiry"
-      className="bg-[#292522]/90 backdrop-blur-md border border-[#B8955E]/40 rounded-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 items-end shadow-xl"
+      className="bg-[#292522]/92 backdrop-blur-md border border-[#B8955E]/40 rounded-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 items-end shadow-xl"
     >
       <div>
         <label
@@ -57,8 +69,8 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           type="date"
           min={todayStr}
           value={checkIn}
-          onChange={(e) => setCheckIn(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/20 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
+          onChange={(e) => handleCheckInChange(e.target.value)}
+          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
           required
         />
       </div>
@@ -76,10 +88,10 @@ export const HeroQuickEnquiryClient: React.FC = () => {
         <input
           id="hero-checkout"
           type="date"
-          min={checkIn || todayStr}
+          min={getNextDayStr(checkIn || todayStr)}
           value={checkOut}
           onChange={(e) => setCheckOut(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/20 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
+          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
           required
         />
       </div>
@@ -98,7 +110,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           id="hero-room"
           value={roomId}
           onChange={(e) => setRoomId(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/20 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
+          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
         >
           {HOTEL_CONFIG.roomPreferences.map((rp) => (
             <option key={rp.id} value={rp.id}>
@@ -122,7 +134,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           id="hero-guests"
           value={adults}
           onChange={(e) => setAdults(parseInt(e.target.value, 10) || 2)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/20 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
+          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
         >
           {[1, 2, 3, 4, 5, 6].map((num) => (
             <option key={num} value={num}>
@@ -135,10 +147,10 @@ export const HeroQuickEnquiryClient: React.FC = () => {
       <div>
         <button
           type="submit"
-          className="w-full py-2.5 px-4 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer h-[40px] sm:h-[42px] whitespace-nowrap shadow-xs"
+          className="group w-full py-2.5 px-4 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer h-[40px] sm:h-[42px] whitespace-nowrap shadow-xs"
         >
           <span>Check Availability</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>
     </form>

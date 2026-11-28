@@ -489,9 +489,22 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     required
                     min={todayStr}
                     value={formValues.checkIn}
-                    onChange={(e) =>
-                      setFormValues({ ...formValues, checkIn: e.target.value })
-                    }
+                    onChange={(e) => {
+                      const nextCheckIn = e.target.value;
+                      let nextCheckOut = formValues.checkOut;
+                      if (nextCheckIn && nextCheckOut <= nextCheckIn) {
+                        const d = new Date(nextCheckIn);
+                        if (!Number.isNaN(d.getTime())) {
+                          d.setDate(d.getDate() + 1);
+                          nextCheckOut = d.toISOString().split('T')[0];
+                        }
+                      }
+                      setFormValues({
+                        ...formValues,
+                        checkIn: nextCheckIn,
+                        checkOut: nextCheckOut,
+                      });
+                    }}
                     className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
