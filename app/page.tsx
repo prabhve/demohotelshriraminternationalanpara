@@ -75,7 +75,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#292522] pb-16 lg:pb-0">
       {/* Top Hospitality Bar (Server Rendered) */}
       <div className="bg-[#292522] text-[#F6F1E8] text-xs border-b border-[#B8955E]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#E8DDD0]">
               <MapPin className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />

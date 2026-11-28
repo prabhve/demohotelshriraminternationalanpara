@@ -52,12 +52,12 @@ export const HeroQuickEnquiryClient: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       aria-label="Quick Room Availability Enquiry"
-      className="bg-[#292522]/92 backdrop-blur-md border border-[#B8955E]/40 rounded-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 items-end shadow-xl"
+      className="bg-[#292522]/92 backdrop-blur-md border border-[#B8955E]/40 rounded-lg p-3 sm:p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5 items-end shadow-xl"
     >
       <div>
         <label
           htmlFor="hero-checkin"
-          className="block text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1.5"
+          className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1"
         >
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
@@ -70,7 +70,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           min={todayStr}
           value={checkIn}
           onChange={(e) => handleCheckInChange(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
+          className="w-full h-[38px] px-3 py-1.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-[13px] text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
           required
         />
       </div>
@@ -78,7 +78,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
       <div>
         <label
           htmlFor="hero-checkout"
-          className="block text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1.5"
+          className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1"
         >
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
@@ -91,7 +91,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           min={getNextDayStr(checkIn || todayStr)}
           value={checkOut}
           onChange={(e) => setCheckOut(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
+          className="w-full h-[38px] px-3 py-1.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-[13px] text-[#F6F1E8] focus:outline-none focus:border-[#B8955E] tabular-nums"
           required
         />
       </div>
@@ -99,7 +99,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
       <div>
         <label
           htmlFor="hero-room"
-          className="block text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1.5"
+          className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1"
         >
           <span className="inline-flex items-center gap-1.5">
             <BedDouble className="w-3.5 h-3.5 text-[#B8955E]" />
@@ -110,7 +110,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           id="hero-room"
           value={roomId}
           onChange={(e) => setRoomId(e.target.value)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
+          className="w-full h-[38px] px-3 py-1.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-[13px] text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
         >
           {HOTEL_CONFIG.roomPreferences.map((rp) => (
             <option key={rp.id} value={rp.id}>
@@ -123,7 +123,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
       <div>
         <label
           htmlFor="hero-guests"
-          className="block text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1.5"
+          className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#E8DDD0] mb-1"
         >
           <span className="inline-flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5 text-[#B8955E]" />
@@ -134,7 +134,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
           id="hero-guests"
           value={adults}
           onChange={(e) => setAdults(parseInt(e.target.value, 10) || 2)}
-          className="w-full px-3 py-2.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-sm text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
+          className="w-full h-[38px] px-3 py-1.5 bg-[#1E1A18] border border-[#E4D8C9]/25 rounded-md text-xs sm:text-[13px] text-[#F6F1E8] focus:outline-none focus:border-[#B8955E]"
         >
           {[1, 2, 3, 4, 5, 6].map((num) => (
             <option key={num} value={num}>
@@ -147,7 +147,7 @@ export const HeroQuickEnquiryClient: React.FC = () => {
       <div>
         <button
           type="submit"
-          className="group w-full py-2.5 px-4 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer h-[40px] sm:h-[42px] whitespace-nowrap shadow-xs"
+          className="group w-full h-[38px] px-4 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] font-semibold text-xs sm:text-[13px] rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shadow-xs"
         >
           <span>Check Availability</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />

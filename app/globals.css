@@ -55,13 +55,23 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Subtle Hero Ken Burns Zoom (4.5% over 7s) */
+/* Subtle Hero Ken Burns Zoom */
 @keyframes kenBurnsSubtle {
   0% {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.045);
+    transform: scale(1.06);
+  }
+}
+
+/* Automatic Slide Progress Bar Fill */
+@keyframes heroProgressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
   }
 }
 
@@ -89,23 +99,25 @@ textarea:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .animate-ken-burns {
-    animation: kenBurnsSubtle 7s ease-out forwards;
-    will-change: transform;
-  }
+.animate-ken-burns {
+  animation: kenBurnsSubtle 5s ease-out forwards;
+  will-change: transform;
+}
 
-  .animate-hero-enter {
-    animation: softFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+.animate-hero-progress {
+  animation: heroProgressFill 4000ms linear forwards;
+}
 
-  .animate-modal-enter {
-    animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+.animate-hero-enter {
+  animation: softFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-enter {
+  animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Subtle 3D Card Elevation on Hover-Capable Devices Only */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) {
   .card-3d-hover {
     transition:
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -125,22 +137,5 @@ textarea:focus-visible {
 
   .group:hover .img-zoom-subtle {
     transform: scale(1.03);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-ken-burns,
-  .animate-hero-enter,
-  .animate-modal-enter {
-    animation: none !important;
-    transform: none !important;
-  }
-  .card-3d-hover,
-  .img-zoom-subtle {
-    transition: none !important;
-    transform: none !important;
   }
 }
