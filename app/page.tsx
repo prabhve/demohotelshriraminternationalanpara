@@ -72,14 +72,22 @@ export default function HomePage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#292522] pb-16 lg:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#F6F1E8] text-[#292522] pb-18 lg:pb-0">
+      {/* Keyboard Accessibility Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#5B202B] focus:text-[#F6F1E8] focus:text-xs focus:font-semibold focus:rounded-md focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Hospitality Bar (Server Rendered) */}
-      <div className="bg-[#292522] text-[#F6F1E8] text-xs border-b border-[#B8955E]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#E8DDD0]">
+      <div className="bg-[#292522] text-[#F6F1E8] text-[11px] sm:text-xs border-b border-[#B8955E]/30 safe-top">
+        <div className="sri-container py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#E8DDD0] min-w-0">
               <MapPin className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
-              <span>
+              <span className="truncate">
                 Auri More, Near Police Station, NH-75, Anpara, Sonbhadra –
                 231225
               </span>
@@ -90,18 +98,18 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 ml-auto">
+          <div className="flex items-center gap-3 sm:gap-4 ml-auto shrink-0">
             <a
               href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#B8955E] transition-colors font-semibold tabular-nums"
+              className="inline-flex items-center gap-1.5 hover:text-[#B8955E] transition-colors font-semibold tabular-nums py-0.5"
             >
-              <Phone className="w-3.5 h-3.5 text-[#B8955E]" />
+              <Phone className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
               <span>{HOTEL_CONFIG.contact.mobileDisplay}</span>
             </a>
             <span className="text-[#B8955E]/40 hidden sm:inline">|</span>
             <a
               href={`tel:${HOTEL_CONFIG.contact.landlineTel}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[#E8DDD0] hover:text-[#B8955E] transition-colors tabular-nums"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[#E8DDD0] hover:text-[#B8955E] transition-colors tabular-nums py-0.5"
             >
               <span>{HOTEL_CONFIG.contact.landlineDisplay}</span>
             </a>
@@ -109,26 +117,26 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Complete Redesigned Header (Client Component) */}
+      {/* Responsive Header (Client Component) */}
       <HeaderNavClient />
 
       {/* Main Content */}
       <main id="main-content" className="flex-1">
-        {/* HOMEPAGE HERO – FULL BACKGROUND IMAGE SLIDESHOW */}
+        {/* HOMEPAGE HERO – AUTOMATIC 4-SECOND BACKGROUND IMAGE SLIDESHOW */}
         <HeroSlideshowClient />
 
         {/* Property Facts Strip */}
         <section
           aria-label="Key Property Facts"
-          className="bg-[#FFFFFF] border-b border-[#E4D8C9] py-6 sm:py-7"
+          className="bg-[#FFFFFF] border-b border-[#E4D8C9] py-5 sm:py-7"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="sri-container">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
                     Property Scale
                   </p>
@@ -142,7 +150,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
                     Standard Timings
                   </p>
@@ -156,7 +164,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
                   <Utensils className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
                     In-House Hospitality
                   </p>
@@ -170,7 +178,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
                   <Train className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
                     Rail &amp; Highway Access
                   </p>
@@ -186,14 +194,14 @@ export default function HomePage() {
         {/* SECTION 1 – WELCOME / ABOUT (Editorial Hotel Introduction on Warm Ivory) */}
         <section
           id="about"
-          className="py-16 md:py-24 bg-[#F6F1E8] border-b border-[#E4D8C9]"
+          className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="sri-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column: Authentic Exterior & Reception Entrance Photographs */}
               <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
                 <div className="group card-3d-hover sm:col-span-7 rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex flex-col justify-between">
-                  <div className="overflow-hidden">
+                  <div className="relative aspect-4/3 sm:aspect-auto sm:flex-1 sm:min-h-[340px] overflow-hidden bg-[#292522]">
                     <Image
                       src="/assets/hotel/reception/platinum-cafe-tripadvisor.jpg"
                       alt="Hotel Shri Ram International building fascia, arched windows, and Platinum Cafe entrance gate at Auri More, Anpara"
@@ -201,8 +209,8 @@ export default function HomePage() {
                       height={868}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      sizes="(max-width: 768px) 100vw, 32vw"
-                      className="img-zoom-subtle w-full h-80 sm:h-[430px] object-cover object-top"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 32vw"
+                      className="img-zoom-subtle w-full h-full object-cover object-top"
                     />
                   </div>
                   <div className="p-3.5 border-t border-[#E4D8C9] bg-[#FFFFFF]">
@@ -217,7 +225,7 @@ export default function HomePage() {
 
                 <div className="sm:col-span-5 flex flex-col justify-between gap-4">
                   <div className="group card-3d-hover rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] shadow-xs flex-1 flex flex-col justify-between">
-                    <div className="overflow-hidden">
+                    <div className="relative aspect-16/10 sm:aspect-4/3 overflow-hidden bg-[#292522]">
                       <Image
                         src="/assets/hotel/exterior/hotel-exterior-main.jpg"
                         alt="Full three-storey building view of Hotel Shri Ram International at Auri More, Anpara"
@@ -225,8 +233,8 @@ export default function HomePage() {
                         height={2560}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        sizes="(max-width: 768px) 100vw, 22vw"
-                        className="img-zoom-subtle w-full h-52 sm:h-60 object-cover object-top"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 22vw"
+                        className="img-zoom-subtle w-full h-full object-cover object-top"
                       />
                     </div>
                     <div className="p-3.5 border-t border-[#E4D8C9]">
@@ -239,7 +247,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-[#5B202B] text-[#F6F1E8] border border-[#B8955E]/40 shadow-xs">
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#5B202B] text-[#F6F1E8] border border-[#B8955E]/40 shadow-xs">
                     <p className="text-[11px] text-[#B8955E] uppercase tracking-[0.14em] font-semibold">
                       Regional Hospitality
                     </p>
@@ -262,12 +270,12 @@ export default function HomePage() {
               </div>
 
               {/* Right Column: Editorial Hotel Introduction */}
-              <div className="lg:col-span-6 space-y-5">
+              <div className="lg:col-span-6 space-y-4 sm:space-y-5">
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase">
                   Welcome to Hotel Shri Ram International
                 </p>
                 <h2
-                  className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
+                  className="text-fluid-section font-semibold text-[#292522]"
                   style={{
                     fontFamily:
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -275,7 +283,7 @@ export default function HomePage() {
                 >
                   A Dependable Hospitality Address at Auri More, Anpara
                 </h2>
-                <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
+                <p className="text-fluid-body text-[#5C554E]">
                   <strong className="text-[#292522]">
                     Hotel Shri Ram International
                   </strong>{' '}
@@ -285,7 +293,7 @@ export default function HomePage() {
                   Station, along National Highway 75 in Anpara, Sonbhadra
                   district, Uttar Pradesh (PIN 231225).
                 </p>
-                <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
+                <p className="text-fluid-body text-[#5C554E]">
                   Designed with warm ivory architectural panels, maroon fascia
                   detailing, arched glass windows, and a gated driveway, the
                   property houses{' '}
@@ -366,16 +374,16 @@ export default function HomePage() {
         {/* SECTION 3 – DINING EXPERIENCE (Editorial Layout on Warm Ivory) */}
         <section
           id="dining"
-          className="py-16 md:py-24 bg-[#F6F1E8] border-b border-[#E4D8C9]"
+          className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="sri-container">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div className="max-w-3xl">
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
                   Dining Experience · Restaurant, Cafe &amp; Lounge
                 </p>
                 <h2
-                  className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
+                  className="text-fluid-section font-semibold text-[#292522]"
                   style={{
                     fontFamily:
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -383,7 +391,7 @@ export default function HomePage() {
                 >
                   Multicuisine Restaurant, Platinum Cafe &amp; Hills Bar
                 </h2>
-                <p className="text-sm sm:text-base text-[#5C554E] mt-3 leading-relaxed">
+                <p className="text-fluid-body text-[#5C554E] mt-3">
                   From morning tea and breakfast beneath the ground-floor{' '}
                   <strong className="text-[#292522]">Platinum Cafe</strong>{' '}
                   canopy to freshly prepared North Indian lunches, dinners, and
@@ -400,19 +408,19 @@ export default function HomePage() {
                 href={diningWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors self-start lg:self-auto shrink-0 shadow-2xs"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors self-start lg:self-auto shrink-0 shadow-2xs"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
                 <span>Dining &amp; Group Meal Enquiry</span>
               </a>
             </div>
 
             {/* Editorial Asymmetric Split Layout for Platinum Cafe & Hills Bar */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               {/* Platinum Cafe & Multicuisine Restaurant Showcase */}
               <article className="group card-3d-hover lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
-                  <div className="relative h-64 sm:h-80 bg-[#292522] overflow-hidden">
+                  <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
                     <Image
                       src="/assets/hotel/dining/platinum-cafe-entrance.jpg"
                       alt="Ground-floor Platinum Cafe entrance canopy at Hotel Shri Ram International, Anpara"
@@ -423,13 +431,13 @@ export default function HomePage() {
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       className="img-zoom-subtle w-full h-full object-cover"
                     />
-                    <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
+                    <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
                       Ground-Floor Frontage · Auri More
                     </div>
                   </div>
-                  <div className="p-6 sm:p-8">
+                  <div className="p-5 sm:p-8">
                     <h3
-                      className="text-2xl sm:text-3xl font-semibold text-[#292522] mb-3"
+                      className="text-fluid-card font-semibold text-[#292522] mb-2.5"
                       style={{
                         fontFamily:
                           "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -468,16 +476,16 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs text-[#73745F]">
                     Corporate lunch, dinner &amp; banquet catering inquiries
                     welcome
                   </span>
                   <a
                     href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline tabular-nums"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline tabular-nums py-1"
                   >
-                    <Phone className="w-3.5 h-3.5" />
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
                     <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
                   </a>
                 </div>
@@ -486,7 +494,7 @@ export default function HomePage() {
               {/* Hills Bar & Lounge Showcase */}
               <article className="group card-3d-hover lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
-                  <div className="relative h-64 sm:h-80 bg-[#292522] overflow-hidden">
+                  <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
                     <Image
                       src="/assets/hotel/dining/hills-bar-lounge.jpg"
                       alt="Hills Bar and Lounge counter inside Hotel Shri Ram International, Anpara"
@@ -497,13 +505,13 @@ export default function HomePage() {
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="img-zoom-subtle w-full h-full object-cover"
                     />
-                    <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-[#292522]/90 text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
+                    <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 px-3 py-1 rounded bg-[#292522]/90 text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
                       On-Site Indoor Lounge
                     </div>
                   </div>
-                  <div className="p-6 sm:p-8">
+                  <div className="p-5 sm:p-8">
                     <h3
-                      className="text-2xl sm:text-3xl font-semibold text-[#292522] mb-3"
+                      className="text-fluid-card font-semibold text-[#292522] mb-2.5"
                       style={{
                         fontFamily:
                           "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -540,15 +548,15 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs text-[#73745F]">
                     Inside Hotel Shri Ram International, Anpara
                   </span>
                   <a
                     href="#booking"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-1"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                     <span>Enquire with Front Desk</span>
                   </a>
                 </div>
@@ -560,15 +568,15 @@ export default function HomePage() {
         {/* SECTION 4 – FACILITIES & AMENITIES (Banquet Hall Spotlight + Structured Specification Matrix) */}
         <section
           id="facilities"
-          className="py-16 md:py-24 bg-[#FFFFFF] border-b border-[#E4D8C9]"
+          className="sri-section bg-[#FFFFFF] border-b border-[#E4D8C9]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-12">
+          <div className="sri-container">
+            <div className="max-w-3xl mb-10 sm:mb-12">
               <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
                 Property Facilities &amp; Event Venue
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#292522] leading-tight"
+                className="text-fluid-section font-semibold text-[#292522]"
                 style={{
                   fontFamily:
                     "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -576,7 +584,7 @@ export default function HomePage() {
               >
                 Indoor Banquet Hall &amp; Verified Guest Amenities
               </h2>
-              <p className="text-sm sm:text-base text-[#5C554E] mt-3 leading-relaxed">
+              <p className="text-fluid-body text-[#5C554E] mt-3">
                 From our spacious indoor banquet and conference hall to
                 essential everyday facilities including elevator access,
                 generator power backup, Wi-Fi, laundry, and on-site parking at
@@ -585,8 +593,8 @@ export default function HomePage() {
             </div>
 
             {/* Indoor Banquet & Conference Hall Spotlight */}
-            <div className="group card-3d-hover mb-14 bg-[#F6F1E8] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
-              <div className="lg:col-span-6 bg-[#292522] min-h-[260px] sm:min-h-[360px] overflow-hidden">
+            <div className="group card-3d-hover mb-12 sm:mb-14 bg-[#F6F1E8] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
+              <div className="lg:col-span-6 bg-[#292522] aspect-16/10 lg:aspect-auto lg:min-h-[360px] overflow-hidden">
                 <Image
                   src="/assets/hotel/facilities/banquet-conference-hall.jpg"
                   alt="Indoor Banquet and Conference Hall at Hotel Shri Ram International, Anpara"
@@ -598,13 +606,14 @@ export default function HomePage() {
                   className="img-zoom-subtle w-full h-full object-cover"
                 />
               </div>
-              <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+
+              <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   <span className="inline-block px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-xs font-semibold mb-3 border border-[#B8955E]/40">
                     Corporate Meetings · Receptions · Family Celebrations
                   </span>
                   <h3
-                    className="text-2xl sm:text-3xl font-semibold text-[#292522] mb-3"
+                    className="text-fluid-card font-semibold text-[#292522] mb-2.5"
                     style={{
                       fontFamily:
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -640,21 +649,21 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E4D8C9] flex flex-wrap items-center gap-3">
+                <div className="pt-4 border-t border-[#E4D8C9] flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-2.5 sm:gap-3">
                   <a
                     href={banquetWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer shadow-2xs"
+                    className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors cursor-pointer shadow-2xs"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
                     <span>Enquire About Banquet Hall</span>
                   </a>
                   <a
                     href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors tabular-nums"
+                    className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors tabular-nums"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
+                    <Phone className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
                     <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
                   </a>
                 </div>
@@ -662,23 +671,23 @@ export default function HomePage() {
             </div>
 
             {/* Structured Facilities Specification Matrix */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E4D8C9] rounded-xl overflow-hidden bg-[#F6F1E8]/50">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E4D8C9] rounded-xl overflow-hidden bg-[#F6F1E8]/50">
               {HOTEL_CONFIG.verifiedFacilities.map((amenity, idx) => (
                 <div
                   key={amenity.id}
-                  className="group p-6 border-r border-b border-[#E4D8C9] flex flex-col justify-between hover:bg-[#F6F1E8] transition-colors"
+                  className="group p-5 sm:p-6 border-r border-b border-[#E4D8C9] flex flex-col justify-between hover:bg-[#F6F1E8] transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-8 h-8 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <span className="w-8 h-8 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
                           {renderFacilityIcon(amenity.id)}
                         </span>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#73745F]">
                           {amenity.category}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-[#B8955E]">
+                      <span className="text-xs font-mono text-[#B8955E] shrink-0">
                         0{idx + 1}
                       </span>
                     </div>
@@ -716,10 +725,10 @@ export default function HomePage() {
         {/* SECTION 9 – CONTACT & FREQUENTLY ASKED QUESTIONS (Server Rendered + FAQ Client Island) */}
         <section
           id="contact"
-          className="py-16 md:py-24 bg-[#F6F1E8] border-b border-[#E4D8C9]"
+          className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="sri-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left 5 Columns: Direct Verified Contact Cards */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
@@ -727,7 +736,7 @@ export default function HomePage() {
                     Direct Reception Contact
                   </p>
                   <h2
-                    className="text-3xl sm:text-4xl font-semibold text-[#292522] leading-tight"
+                    className="text-fluid-section font-semibold text-[#292522]"
                     style={{
                       fontFamily:
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -735,20 +744,20 @@ export default function HomePage() {
                   >
                     Connect With Hotel Shri Ram International
                   </h2>
-                  <p className="text-sm text-[#5C554E] mt-2.5 leading-relaxed">
+                  <p className="text-fluid-body text-[#5C554E] mt-2.5">
                     Reach our front desk directly by phone, WhatsApp, or email
                     for room reservations, corporate project stays, or banquet
                     hall enquiries.
                   </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                   {/* Address Card */}
-                  <div className="p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-4 shadow-2xs">
+                  <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-3.5 shadow-2xs">
                     <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] text-[#5B202B] flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-[#292522]">
                         Property Address
                       </h3>
@@ -759,20 +768,20 @@ export default function HomePage() {
                         href={HOTEL_CONFIG.contact.googleMapsDirectionsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-0.5"
                       >
                         <span>Get Google Maps Directions</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     </div>
                   </div>
 
                   {/* Telephone Card */}
-                  <div className="p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-4 shadow-2xs">
+                  <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-3.5 shadow-2xs">
                     <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] text-[#5B202B] flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-[#292522]">
                         Reception Telephone
                       </h3>
@@ -798,11 +807,11 @@ export default function HomePage() {
                   </div>
 
                   {/* WhatsApp Desk Card */}
-                  <div className="p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-4 shadow-2xs">
+                  <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-3.5 shadow-2xs">
                     <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] text-[#5B202B] flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-[#292522]">
                         WhatsApp Reservation Desk
                       </h3>
@@ -817,16 +826,16 @@ export default function HomePage() {
                         href={quickWhatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-0.5"
                       >
                         <span>Start WhatsApp Chat</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     </div>
                   </div>
 
                   {/* Email Card */}
-                  <div className="p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-4 shadow-2xs">
+                  <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex items-start gap-3.5 shadow-2xs">
                     <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] text-[#5B202B] flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
@@ -858,7 +867,7 @@ export default function HomePage() {
                     Guest Information &amp; FAQs
                   </p>
                   <h2
-                    className="text-3xl sm:text-4xl font-semibold text-[#292522] leading-tight"
+                    className="text-fluid-section font-semibold text-[#292522]"
                     style={{
                       fontFamily:
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -866,7 +875,7 @@ export default function HomePage() {
                   >
                     Frequently Asked Questions
                   </h2>
-                  <p className="text-sm text-[#5C554E] mt-2 leading-relaxed">
+                  <p className="text-fluid-body text-[#5C554E] mt-2">
                     Answers to common questions about our location at Auri More,
                     Anpara Railway Station transit, check-in timings, and
                     on-site facilities.
@@ -882,10 +891,10 @@ export default function HomePage() {
 
       {/* SECTION 10 – RICH BURGUNDY / WARM CHARCOAL FOOTER (Server Rendered) */}
       <footer className="bg-[#292522] text-[#E8DDD0] border-t-2 border-[#B8955E]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-[#E4D8C9]/15">
+        <div className="sri-container py-12 sm:py-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-[#E4D8C9]/15">
             {/* Column 1: Hotel Identity */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="sm:col-span-2 lg:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
                 <Image
                   src="/assets/hotel/branding/sri-monogram.svg"
@@ -893,9 +902,9 @@ export default function HomePage() {
                   width={42}
                   height={42}
                   referrerPolicy="no-referrer"
-                  className="w-10.5 h-10.5 rounded-lg border border-[#B8955E]/50"
+                  className="w-10.5 h-10.5 rounded-lg border border-[#B8955E]/50 shrink-0"
                 />
-                <div>
+                <div className="min-w-0">
                   <p
                     className="text-xl font-semibold text-[#F6F1E8] leading-tight"
                     style={{
@@ -927,7 +936,7 @@ export default function HomePage() {
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[#B8955E]">
                 Navigation
               </h3>
-              <ul className="space-y-2 text-xs">
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2 text-xs">
                 {[
                   { id: 'home', label: 'Home' },
                   { id: 'about', label: 'About the Hotel' },
@@ -943,7 +952,7 @@ export default function HomePage() {
                   <li key={link.id}>
                     <a
                       href={`#${link.id}`}
-                      className="text-[#E8DDD0]/85 hover:text-[#B8955E] transition-colors"
+                      className="text-[#E8DDD0]/85 hover:text-[#B8955E] transition-colors inline-block py-0.5"
                     >
                       {link.label}
                     </a>
@@ -993,7 +1002,7 @@ export default function HomePage() {
             </div>
 
             {/* Column 4: Timings & Public Listings */}
-            <div className="lg:col-span-3 space-y-2.5">
+            <div className="sm:col-span-2 lg:col-span-3 space-y-2.5">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[#B8955E]">
                 Timings &amp; Public Listings
               </h3>
@@ -1006,34 +1015,34 @@ export default function HomePage() {
                   href={HOTEL_CONFIG.ratingsAndSources.googleMaps.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E]"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
                   <span>Google Business Profile (Anpara)</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
                   href={HOTEL_CONFIG.ratingsAndSources.justdial.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E]"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
                   <span>Justdial Anpara Directory</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
                   href={HOTEL_CONFIG.ratingsAndSources.tripadvisor.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E]"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
                   <span>Tripadvisor Anpara Listing</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8DDD0]/75">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8DDD0]/75 text-center sm:text-left">
             <p>
               © {new Date().getFullYear()} Hotel Shri Ram International, Anpara
               (Sonbhadra, Uttar Pradesh – 231225). All rights reserved.
@@ -1083,29 +1092,29 @@ export default function HomePage() {
         </a>
       </div>
 
-      {/* Mobile Sticky Bottom Action Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E8] border-t border-[#E4D8C9] shadow-lg px-3 py-2 grid grid-cols-3 gap-2">
+      {/* Mobile & Tablet Sticky Bottom Action Bar with Safe-Area Inset */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E8]/98 backdrop-blur-md border-t border-[#E4D8C9] shadow-lg px-2.5 pt-2 safe-bottom grid grid-cols-3 gap-2">
         <a
           href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] text-[#292522] text-xs font-semibold"
+          className="min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] text-[#292522] text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap"
         >
-          <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
+          <Phone className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
           <span>Call Hotel</span>
         </a>
         <a
           href={HOTEL_CONFIG.contact.googleMapsDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] text-[#292522] text-xs font-semibold"
+          className="min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] text-[#292522] text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap"
         >
-          <Navigation className="w-3.5 h-3.5 text-[#5B202B]" />
+          <Navigation className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
           <span>Directions</span>
         </a>
         <a
           href="#booking"
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-md bg-[#5B202B] text-[#F6F1E8] text-xs font-semibold"
+          className="min-h-[44px] flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-md bg-[#5B202B] text-[#F6F1E8] text-[11px] min-[375px]:text-xs font-semibold whitespace-nowrap"
         >
-          <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+          <MessageSquare className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
           <span>WhatsApp</span>
         </a>
       </div>

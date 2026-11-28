@@ -12,6 +12,14 @@
   --border-stone: #E4D8C9;
   --text-primary: #292522;
   --text-muted: #5C554E;
+
+  /* Fluid Responsive Typography & Spacing Tokens */
+  --fluid-hero-title: clamp(2rem, 3.8vw + 0.75rem, 3.65rem);
+  --fluid-section-title: clamp(1.7rem, 2.5vw + 0.65rem, 2.75rem);
+  --fluid-card-title: clamp(1.25rem, 1.3vw + 0.55rem, 1.75rem);
+  --fluid-body: clamp(0.925rem, 0.35vw + 0.82rem, 1.05rem);
+  --fluid-section-py: clamp(3.25rem, 6vw, 6rem);
+  --fluid-gutter: clamp(0.875rem, 3.5vw, 3rem);
 }
 
 @theme {
@@ -29,20 +37,74 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 76px;
   background-color: var(--bg-ivory);
   color: var(--brand-charcoal);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-ivory);
   color: var(--brand-charcoal);
   font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+  min-width: 320px;
 }
 
 h1, h2, h3, .font-heading {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Fluid Container & Section Layout System */
+.sri-container {
+  width: min(100% - 2 * var(--fluid-gutter), 84rem);
+  margin-inline: auto;
+}
+
+.sri-section {
+  padding-block: var(--fluid-section-py);
+}
+
+/* Fluid Typography Classes */
+.text-fluid-hero {
+  font-size: var(--fluid-hero-title);
+  line-height: 1.1;
+}
+
+.text-fluid-section {
+  font-size: var(--fluid-section-title);
+  line-height: 1.16;
+}
+
+.text-fluid-card {
+  font-size: var(--fluid-card-title);
+  line-height: 1.24;
+}
+
+.text-fluid-body {
+  font-size: var(--fluid-body);
+  line-height: 1.65;
+}
+
+/* Device Safe-Area Insets (iPhone Notch, Dynamic Island, Home Indicator) */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-x {
+  padding-left: max(var(--fluid-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--fluid-gutter), env(safe-area-inset-right, 0px));
 }
 
 /* Visible Keyboard Focus States for Accessibility */
@@ -61,7 +123,7 @@ textarea:focus-visible {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.06);
+    transform: scale(1.055);
   }
 }
 
@@ -116,7 +178,7 @@ textarea:focus-visible {
   animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Subtle 3D Card Elevation on Hover-Capable Devices Only */
+/* Subtle 3D Card Elevation on Hover-Capable Pointer Devices Only */
 @media (hover: hover) and (pointer: fine) {
   .card-3d-hover {
     transition:
@@ -127,7 +189,7 @@ textarea:focus-visible {
   }
 
   .card-3d-hover:hover {
-    transform: perspective(1000px) translateY(-3px) rotateX(0.6deg);
+    transform: perspective(1000px) translateY(-3px) rotateX(0.55deg);
     box-shadow: 0 12px 28px -8px rgba(41, 37, 34, 0.1);
   }
 
@@ -137,5 +199,19 @@ textarea:focus-visible {
 
   .group:hover .img-zoom-subtle {
     transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-enter,
+  .animate-modal-enter,
+  .card-3d-hover,
+  .img-zoom-subtle {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
 }

@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Calendar, Menu, X, Phone, ArrowRight } from 'lucide-react';
-import { HOTEL_CONFIG } from '../config/hotelConfig';
+import { Calendar, Menu, X, Phone, ArrowRight, MessageSquare } from 'lucide-react';
+import {
+  HOTEL_CONFIG,
+  buildWhatsAppClickToChatUrl,
+} from '../config/hotelConfig';
 
 export type NavSectionId =
   | 'home'
@@ -61,20 +64,43 @@ export const HeaderNavClient: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll and support Escape key / resize while mobile drawer is open
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
       }
     };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileMenuOpen]);
+
+  const quickWhatsAppUrl = buildWhatsAppClickToChatUrl(
+    `Hello Hotel Shri Ram International, Anpara!\n\nI would like to enquire about room availability and current tariff at your property (Auri More, Near Police Station, Anpara, Sonbhadra - 231225). Please share details.`
+  );
 
   return (
     <header className="sticky top-0 z-40 bg-[#F6F1E8]/96 backdrop-blur-md border-b border-[#E4D8C9] shadow-2xs transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 lg:h-[62px] flex items-center justify-between gap-3 sm:gap-5">
+      <div className="sri-container h-15 lg:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Authentic Monogram & Hotel Wordmark */}
         <a
           href="#home"
@@ -82,7 +108,7 @@ export const HeaderNavClient: React.FC = () => {
             setActiveNav('home');
             setMobileMenuOpen(false);
           }}
-          className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
+          className="flex items-center gap-2 sm:gap-3 min-w-0 group py-1"
         >
           <Image
             src="/assets/hotel/branding/sri-monogram.svg"
@@ -94,7 +120,7 @@ export const HeaderNavClient: React.FC = () => {
           />
           <div className="min-w-0">
             <span
-              className="block text-base sm:text-lg lg:text-[21px] font-semibold tracking-tight text-[#292522] group-hover:text-[#5B202B] transition-colors truncate leading-tight"
+              className="block text-[15px] min-[375px]:text-base sm:text-lg lg:text-[21px] font-semibold tracking-tight text-[#292522] group-hover:text-[#5B202B] transition-colors truncate leading-tight"
               style={{
                 fontFamily:
                   "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -102,16 +128,16 @@ export const HeaderNavClient: React.FC = () => {
             >
               {HOTEL_CONFIG.name}
             </span>
-            <span className="hidden sm:block text-[10px] uppercase tracking-[0.14em] text-[#73745F] font-medium leading-tight">
+            <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-[#73745F] font-medium leading-tight truncate">
               Auri More · Anpara, Sonbhadra
             </span>
           </div>
         </a>
 
-        {/* Center Navigation: Home, About, Accommodation, Dining, Facilities, Gallery, Reviews, Location, Contact */}
+        {/* Center Navigation (Desktop >= 1280px): All 9 Sections */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-5 text-[13px] font-medium text-[#292522]/85"
+          className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13px] font-medium text-[#292522]/85"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.id;
@@ -121,7 +147,7 @@ export const HeaderNavClient: React.FC = () => {
                 href={`#${item.id}`}
                 onClick={() => setActiveNav(item.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative py-2 transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#5B202B] font-semibold'
                     : 'hover:text-[#5B202B]'
@@ -129,33 +155,35 @@ export const HeaderNavClient: React.FC = () => {
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B8955E] rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#B8955E]" />
                 )}
               </a>
             );
           })}
         </nav>
 
-        {/* Right: Book Your Stay Button + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Right: Booking CTA (Always Accessible at All Widths) + Mobile/Tablet Menu Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <a
             href="#booking"
-            className="group hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#F6F1E8] bg-[#5B202B] hover:bg-[#45161F] border border-[#B8955E]/35 rounded-md transition-colors whitespace-nowrap shrink-0 shadow-2xs"
+            onClick={() => setMobileMenuOpen(false)}
+            className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-[#F6F1E8] bg-[#5B202B] hover:bg-[#45161F] border border-[#B8955E]/40 rounded-md transition-colors whitespace-nowrap shrink-0 shadow-2xs"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
-            <span>Book Your Stay</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#B8955E] transition-transform group-hover:translate-x-0.5" />
+            <Calendar className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
+            <span className="hidden min-[380px]:inline">Book Your Stay</span>
+            <span className="min-[380px]:hidden">Book</span>
+            <ArrowRight className="hidden sm:inline w-3.5 h-3.5 text-[#B8955E] transition-transform group-hover:translate-x-0.5" />
           </a>
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={
               mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
-            className="xl:hidden p-2 text-[#292522] hover:bg-[#E8DDD0] border border-[#E4D8C9] rounded-md transition-colors cursor-pointer"
+            className="xl:hidden min-w-[40px] min-h-[40px] p-2 text-[#292522] hover:bg-[#E8DDD0] border border-[#E4D8C9] rounded-md transition-colors cursor-pointer flex items-center justify-center"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5 text-[#5B202B]" />
@@ -166,57 +194,84 @@ export const HeaderNavClient: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile & Tablet Slide-Out Navigation Drawer */}
+      {/* Mobile & Tablet Slide-Out Navigation Drawer + Backdrop */}
       {mobileMenuOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="xl:hidden bg-[#F6F1E8] border-b border-[#E4D8C9] px-4 pt-3 pb-5 shadow-lg animate-modal-enter"
-        >
-          <nav
-            aria-label="Mobile Navigation"
-            className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs sm:text-sm font-medium text-[#292522]"
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="xl:hidden fixed inset-x-0 top-[60px] bottom-0 z-30 bg-[#292522]/45 backdrop-blur-[1px]"
+          />
+          <div
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site Navigation Menu"
+            className="xl:hidden relative z-40 bg-[#F6F1E8] border-b border-[#E4D8C9] shadow-xl animate-modal-enter max-h-[calc(100dvh-64px)] overflow-y-auto"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => {
-                    setActiveNav(item.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`px-3.5 py-2.5 rounded-md transition-colors border ${
-                    isActive
-                      ? 'bg-[#5B202B] text-[#F6F1E8] border-[#5B202B] font-semibold'
-                      : 'bg-white/80 border-[#E4D8C9] hover:bg-[#E8DDD0]'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
+            <div className="sri-container pt-3 pb-5">
+              <nav
+                aria-label="Mobile Navigation"
+                className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-medium text-[#292522]"
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeNav === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={() => {
+                        setActiveNav(item.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`min-h-[44px] px-3.5 py-2.5 rounded-md transition-colors border flex items-center justify-between ${
+                        isActive
+                          ? 'bg-[#5B202B] text-[#F6F1E8] border-[#5B202B] font-semibold'
+                          : 'bg-white/90 border-[#E4D8C9] hover:bg-[#E8DDD0]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className={`w-3.5 h-3.5 ${
+                          isActive ? 'text-[#B8955E]' : 'text-[#73745F]'
+                        }`}
+                      />
+                    </a>
+                  );
+                })}
+              </nav>
 
-          <div className="mt-4 pt-3 border-t border-[#E4D8C9] flex flex-col sm:flex-row gap-2.5">
-            <a
-              href="#booking"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 py-2.5 px-4 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-center text-xs font-semibold rounded-md shadow-2xs inline-flex items-center justify-center gap-2"
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
-              <span>Book Your Stay</span>
-            </a>
-            <a
-              href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-4 bg-white border border-[#E4D8C9] text-[#292522] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2 tabular-nums"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
-              <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
-            </a>
+              <div className="mt-4 pt-3.5 border-t border-[#E4D8C9] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <a
+                  href="#booking"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[44px] py-2.5 px-4 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-center text-xs font-semibold rounded-md shadow-2xs inline-flex items-center justify-center gap-2"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-[#B8955E]" />
+                  <span>Book Your Stay</span>
+                </a>
+                <a
+                  href={quickWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[44px] py-2.5 px-4 bg-[#292522] hover:bg-[#1E1A18] text-[#F6F1E8] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
+                  <span>WhatsApp Reception</span>
+                </a>
+                <a
+                  href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[44px] py-2.5 px-4 bg-white border border-[#E4D8C9] text-[#292522] text-center text-xs font-semibold rounded-md inline-flex items-center justify-center gap-2 tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
+                  <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

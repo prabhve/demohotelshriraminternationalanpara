@@ -316,14 +316,14 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
       className="bg-[#E8DDD0]/60 border-b border-[#E4D8C9]"
     >
       {/* Wide Heritage Burgundy Reservation Banner (Section 8) */}
-      <div className="bg-[#5B202B] text-[#F6F1E8] border-b border-[#B8955E]/35 py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-[#5B202B] text-[#F6F1E8] border-b border-[#B8955E]/35 py-10 sm:py-14">
+        <div className="sri-container flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.18em] text-[#B8955E] uppercase mb-2">
               Direct Reception Reservations · Anpara, Sonbhadra
             </p>
             <h2
-              className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#F6F1E8] leading-tight"
+              className="text-fluid-section font-semibold text-[#F6F1E8]"
               style={{
                 fontFamily:
                   "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -331,29 +331,29 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
             >
               Planning Your Stay in Anpara?
             </h2>
-            <p className="text-sm sm:text-base text-[#E8DDD0] mt-2.5 leading-relaxed">
+            <p className="text-fluid-body text-[#E8DDD0] mt-2.5">
               Connect with our team to enquire about accommodation and booking
               details. Use the reservation form below to prepare a structured
               WhatsApp message or reach our reception desk directly.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+          <div className="flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-3 shrink-0">
             <a
               href={directWhatsAppEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] text-xs sm:text-sm font-semibold rounded-md transition-colors shadow-md"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] text-xs sm:text-sm font-semibold rounded-md transition-colors shadow-md"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4 shrink-0" />
               <span>Enquire on WhatsApp</span>
             </a>
 
             <a
               href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#292522]/60 hover:bg-[#292522] text-[#F6F1E8] border border-[#E4D8C9]/30 text-xs sm:text-sm font-semibold rounded-md transition-colors tabular-nums"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#292522]/60 hover:bg-[#292522] text-[#F6F1E8] border border-[#E4D8C9]/30 text-xs sm:text-sm font-semibold rounded-md transition-colors tabular-nums"
             >
-              <Phone className="w-4 h-4 text-[#B8955E]" />
+              <Phone className="w-4 h-4 text-[#B8955E] shrink-0" />
               <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
             </a>
           </div>
@@ -361,11 +361,11 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
       </div>
 
       {/* Main Booking Enquiry Form Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="sri-container sri-section">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Booking Form */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-6 sm:p-8 shadow-xs">
-            <div className="border-b border-[#E4D8C9] pb-5 mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-5 sm:p-8 shadow-xs">
+            <div className="border-b border-[#E4D8C9] pb-5 mb-6 flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold tracking-wider text-[#5B202B] uppercase mb-1">
                   {lang === 'hi'
@@ -373,7 +373,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     : 'Custom Stay Enquiry · Direct Front-Desk Confirmation'}
                 </p>
                 <h3
-                  className="text-2xl sm:text-3xl font-semibold text-[#292522]"
+                  className="text-fluid-card font-semibold text-[#292522]"
                   style={{
                     fontFamily:
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -383,7 +383,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     ? 'व्हाट्सएप पर कमरे की उपलब्धता और किराया जानें'
                     : 'Prepare Your WhatsApp Reservation Enquiry'}
                 </h3>
-                <p className="text-sm text-[#5C554E] mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5C554E] mt-2 leading-relaxed">
                   {lang === 'hi'
                     ? 'अपनी यात्रा की तिथियां और आवश्यकताएं भरें। यह फॉर्म होटल श्री राम इंटरनेशनल (अनपरा) के रिसेप्शन के लिए आपका व्हाट्सएप संदेश तैयार करेगा।'
                     : 'Enter your check-in dates and guest details below to generate a pre-filled WhatsApp enquiry for Hotel Shri Ram International reception (+91 95986 14567).'}
@@ -397,15 +397,24 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
 
             {validationError && (
               <div
+                id="booking-form-error"
                 role="alert"
-                className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md flex items-start gap-3 text-red-900 text-sm"
+                aria-live="assertive"
+                className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md flex items-start gap-3 text-red-900 text-xs sm:text-sm"
               >
                 <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
                 <span>{validationError}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              aria-describedby={
+                validationError ? 'booking-form-error' : undefined
+              }
+              className="space-y-4 sm:space-y-5"
+              noValidate
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -418,13 +427,14 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     id="guestName"
                     type="text"
                     required
+                    autoComplete="name"
                     maxLength={100}
                     placeholder="e.g. Rajesh Kumar Verma"
                     value={formValues.guestName}
                     onChange={(e) =>
                       setFormValues({ ...formValues, guestName: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                   />
                 </div>
 
@@ -439,13 +449,14 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     id="mobile"
                     type="tel"
                     required
+                    autoComplete="tel"
                     maxLength={25}
                     placeholder="e.g. +91 98765 43210"
                     value={formValues.mobile}
                     onChange={(e) =>
                       setFormValues({ ...formValues, mobile: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
               </div>
@@ -463,13 +474,14 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                   <input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     maxLength={150}
                     placeholder="name@company.com"
                     value={formValues.email}
                     onChange={(e) =>
                       setFormValues({ ...formValues, email: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                   />
                 </div>
 
@@ -505,7 +517,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         checkOut: nextCheckOut,
                       });
                     }}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
 
@@ -528,12 +540,12 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     onChange={(e) =>
                       setFormValues({ ...formValues, checkOut: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-3.5 sm:gap-4">
                 <div>
                   <label
                     htmlFor="adults"
@@ -557,7 +569,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         adults: Math.max(1, parseInt(e.target.value, 10) || 1),
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
 
@@ -583,7 +595,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         ),
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
 
@@ -607,7 +619,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         rooms: Math.max(1, parseInt(e.target.value, 10) || 1),
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B] tabular-nums"
                   />
                 </div>
               </div>
@@ -629,7 +641,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         roomPreference: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                   >
                     {HOTEL_CONFIG.roomPreferences.map((rp) => (
                       <option key={rp.id} value={rp.id}>
@@ -657,7 +669,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         stayPurpose: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                   >
                     {HOTEL_CONFIG.stayPurposes.map((sp) => (
                       <option key={sp.id} value={sp.id}>
@@ -671,7 +683,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
               {/* Quick Corporate & Transit Assistance Toggles */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <label
-                  className={`flex items-center gap-2.5 p-3 rounded-md border text-xs cursor-pointer transition-colors ${
+                  className={`min-h-[44px] flex items-center gap-2.5 p-3 rounded-md border text-xs cursor-pointer transition-colors ${
                     requireGstInvoice
                       ? 'bg-[#5B202B]/5 border-[#5B202B] text-[#292522] font-semibold'
                       : 'bg-[#F6F1E8] border-[#E4D8C9] text-[#5C554E]'
@@ -681,7 +693,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     type="checkbox"
                     checked={requireGstInvoice}
                     onChange={(e) => setRequireGstInvoice(e.target.checked)}
-                    className="rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B]"
+                    className="w-4 h-4 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B] shrink-0"
                   />
                   <FileText className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
                   <span>
@@ -692,7 +704,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                 </label>
 
                 <label
-                  className={`flex items-center gap-2.5 p-3 rounded-md border text-xs cursor-pointer transition-colors ${
+                  className={`min-h-[44px] flex items-center gap-2.5 p-3 rounded-md border text-xs cursor-pointer transition-colors ${
                     requireStationTransfer
                       ? 'bg-[#5B202B]/5 border-[#5B202B] text-[#292522] font-semibold'
                       : 'bg-[#F6F1E8] border-[#E4D8C9] text-[#5C554E]'
@@ -704,7 +716,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                     onChange={(e) =>
                       setRequireStationTransfer(e.target.checked)
                     }
-                    className="rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B]"
+                    className="w-4 h-4 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B] shrink-0"
                   />
                   <Train className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
                   <span>
@@ -736,7 +748,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                       specialRequests: e.target.value,
                     })
                   }
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                 />
               </div>
 
@@ -751,7 +763,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                         privacyConsent: e.target.checked,
                       })
                     }
-                    className="mt-0.5 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B]"
+                    className="mt-0.5 w-4 h-4 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B] shrink-0"
                   />
                   <span>
                     {lang === 'hi'
@@ -764,9 +776,9 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] font-semibold text-sm rounded-md transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="w-full min-h-[46px] py-3.5 px-5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#B8955E]" />
+                  <MessageSquare className="w-4 h-4 text-[#B8955E] shrink-0" />
                   <span>
                     {lang === 'hi'
                       ? 'व्हाट्सएप पूछताछ संदेश तैयार करें'
@@ -778,7 +790,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
 
             {/* Post-Submission Confirmation & Click-to-Chat Deep Link Panel */}
             {whatsappUrl && (
-              <div className="mt-8 p-5 bg-[#F6F1E8] border border-[#B8955E] rounded-xl">
+              <div className="mt-8 p-4 sm:p-5 bg-[#F6F1E8] border border-[#B8955E] rounded-xl">
                 <div className="flex items-start gap-3 mb-3">
                   <CheckCircle2 className="w-5 h-5 text-[#5B202B] shrink-0 mt-0.5" />
                   <div>
@@ -795,28 +807,28 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                   </div>
                 </div>
 
-                <pre className="text-xs bg-[#FFFFFF] border border-[#E4D8C9] rounded-md p-3.5 text-[#292522] whitespace-pre-wrap font-mono mb-4 max-h-56 overflow-y-auto">
+                <pre className="text-xs bg-[#FFFFFF] border border-[#E4D8C9] rounded-md p-3.5 text-[#292522] whitespace-pre-wrap break-words font-mono mb-4 max-h-56 overflow-y-auto">
                   {generatedMessage}
                 </pre>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-2.5 sm:gap-3">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
+                    className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#B8955E]" />
+                    <MessageSquare className="w-4 h-4 text-[#B8955E] shrink-0" />
                     <span>
                       Open in WhatsApp ({HOTEL_CONFIG.contact.mobileDisplay})
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCopyMessage}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors cursor-pointer"
+                    className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors cursor-pointer"
                   >
                     {copiedMessage ? (
                       <>
@@ -837,7 +849,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
 
           {/* Right Column: Local Preserved Booking Drafts + Direct Reception Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-6 shadow-xs">
+            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-5 sm:p-6 shadow-xs">
               <div className="flex items-center gap-2.5 border-b border-[#E4D8C9] pb-4 mb-4">
                 <History className="w-4 h-4 text-[#5B202B] shrink-0" />
                 <div>
@@ -873,7 +885,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                       key={item.id}
                       className="p-3.5 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md text-xs"
                     >
-                      <div className="flex items-center justify-between gap-2 mb-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                         <span className="font-semibold text-[#292522] tabular-nums">
                           {item.checkIn} → {item.checkOut}
                         </span>
@@ -881,7 +893,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                           {item.createdAt}
                         </span>
                       </div>
-                      <p className="text-[#5C554E] mb-2">
+                      <p className="text-[#5C554E] mb-2 break-words">
                         {item.guestName} · {item.roomPreference} · {item.rooms}{' '}
                         Room(s)
                       </p>
@@ -892,17 +904,17 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#5B202B] font-semibold hover:underline"
+                          className="inline-flex items-center gap-1 text-[#5B202B] font-semibold hover:underline py-1"
                         >
-                          <MessageSquare className="w-3.5 h-3.5" />
+                          <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                           <span>Re-open in WhatsApp</span>
                         </a>
                         <button
                           type="button"
                           onClick={() => handleClearRecent(item.id)}
-                          className="inline-flex items-center gap-1 text-[#73745F] hover:text-red-700 cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[#73745F] hover:text-red-700 cursor-pointer py-1"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5 shrink-0" />
                           <span>Remove</span>
                         </button>
                       </div>
@@ -913,7 +925,7 @@ export const WhatsAppBookingSection: React.FC<WhatsAppBookingSectionProps> = ({
             </div>
 
             {/* Verified Booking Policy & Direct Reception Contacts */}
-            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-6 shadow-xs space-y-4">
+            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center gap-2 text-[#5B202B]">
                 <Clock className="w-4 h-4 shrink-0" />
                 <h3 className="text-sm font-semibold text-[#292522]">

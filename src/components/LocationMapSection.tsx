@@ -20,15 +20,15 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
   return (
     <section
       id="location"
-      className="py-16 md:py-24 bg-[#F6F1E8] border-b border-[#E4D8C9]"
+      className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-12">
+      <div className="sri-container">
+        <div className="max-w-3xl mb-10 sm:mb-12">
           <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
             {lang === 'hi' ? 'स्थान और दिशा-निर्देश' : 'Location & Connectivity'}
           </p>
           <h2
-            className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#292522] leading-tight"
+            className="text-fluid-section font-semibold text-[#292522]"
             style={{
               fontFamily:
                 "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
@@ -38,27 +38,27 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
               ? 'औड़ी मोड़, पुलिस स्टेशन के पास, अनपरा, सोनभद्र'
               : 'Find Us at Auri More, Near Anpara Police Station'}
           </h2>
-          <p className="text-sm sm:text-base text-[#5C554E] mt-3 leading-relaxed">
+          <p className="text-fluid-body text-[#5C554E] mt-3">
             {lang === 'hi'
               ? 'होटल श्री राम इंटरनेशनल राष्ट्रीय राजमार्ग-75 (औड़ी मोड़) पर अनपरा रेलवे स्टेशन से लगभग 1 किलोमीटर और अनपरा बस स्टैंड से 2 किलोमीटर की दूरी पर स्थित है।'
               : 'Conveniently located at Auri More along National Highway 75 adjacent to Anpara Police Station, Hotel Shri Ram International is just 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand (Coordinates: 24.2076875, 82.7676875).'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Interactive Google Maps Embed */}
-          <div className="lg:col-span-7 min-h-[420px] sm:min-h-[520px] rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] flex flex-col justify-between shadow-2xs">
-            <div className="w-full h-[380px] lg:flex-1 flex flex-col">
+          <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] flex flex-col justify-between shadow-2xs">
+            <div className="w-full aspect-16/11 sm:aspect-16/10 lg:aspect-auto lg:min-h-[380px] lg:flex-1 flex flex-col">
               <iframe
                 title="Hotel Shri Ram International Anpara Google Map"
                 src="https://www.google.com/maps?q=24.2076875,82.7676875&hl=en&z=16&output=embed"
-                className="w-full flex-1 border-0"
+                className="w-full h-full flex-1 border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
 
-            <div className="p-5 sm:p-6 bg-[#FFFFFF] border-t border-[#E4D8C9] space-y-3">
+            <div className="p-4 sm:p-6 bg-[#FFFFFF] border-t border-[#E4D8C9] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C554E]">
                 <span className="font-semibold text-[#292522] text-sm">
                   {HOTEL_CONFIG.name} · Plus Code: {HOTEL_CONFIG.address.plusCode}
@@ -67,10 +67,10 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
                   href={HOTEL_CONFIG.contact.googleMapsPlaceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#5B202B] font-semibold hover:underline inline-flex items-center gap-1"
+                  className="text-[#5B202B] font-semibold hover:underline inline-flex items-center gap-1 py-1"
                 >
                   <span>Open in Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
 
@@ -80,23 +80,23 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
                   : HOTEL_CONFIG.address.full}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1.5 flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-2.5 sm:gap-3">
                 <a
                   href={HOTEL_CONFIG.contact.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4.5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors whitespace-nowrap shadow-2xs"
+                  className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4.5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors whitespace-nowrap shadow-2xs"
                 >
-                  <Navigation className="w-3.5 h-3.5 text-[#B8955E]" />
+                  <Navigation className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
                   <span>
                     {lang === 'hi' ? 'दिशा-निर्देश प्राप्त करें' : 'Get Directions'}
                   </span>
                 </a>
                 <a
                   href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F6F1E8] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors whitespace-nowrap tabular-nums"
+                  className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F6F1E8] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors whitespace-nowrap tabular-nums"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
+                  <Phone className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
                   <span>{HOTEL_CONFIG.contact.mobileDisplay}</span>
                 </a>
               </div>
@@ -104,9 +104,9 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
           </div>
 
           {/* Nearby Landmarks & Distances */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-6 sm:p-7 shadow-2xs">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-5 sm:p-7 shadow-2xs">
             <div>
-              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E4D8C9]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E4D8C9]">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#5B202B] uppercase tracking-wider">
                   <Compass className="w-4 h-4 shrink-0" />
                   <span>
@@ -120,13 +120,13 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
                 {HOTEL_CONFIG.verifiedProximity.map((item, idx) => (
                   <div
                     key={idx}
                     className="p-3.5 bg-[#F6F1E8]/75 border border-[#E4D8C9] hover:border-[#B8955E] rounded-lg transition-colors flex items-start justify-between gap-3"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-md bg-[#FFFFFF] border border-[#E4D8C9] text-[#5B202B] flex items-center justify-center shrink-0 mt-0.5">
                         {item.category.includes('Rail') ? (
                           <Train className="w-4 h-4" />
@@ -136,7 +136,7 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
                           <Building2 className="w-4 h-4" />
                         )}
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-semibold text-[#292522]">
                           {lang === 'hi' ? item.hindiLandmark : item.landmark}
                         </p>

@@ -11,15 +11,20 @@ export const FaqAccordionClient: React.FC = () => {
     <div className="space-y-3.5">
       {HOTEL_CONFIG.verifiedFaqs.map((faq, idx) => {
         const isOpen = openFaqIndex === idx;
+        const panelId = `faq-panel-${idx}`;
+        const buttonId = `faq-button-${idx}`;
         return (
           <div
             key={idx}
             className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden transition-colors"
           >
             <button
+              id={buttonId}
               type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-              className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F6F1E8]/60 transition-colors"
+              className="w-full min-h-[54px] p-4 sm:p-5 text-left flex items-center justify-between gap-3.5 cursor-pointer hover:bg-[#F6F1E8]/60 transition-colors"
             >
               <span
                 className="text-base sm:text-lg font-semibold text-[#292522]"
@@ -39,7 +44,12 @@ export const FaqAccordionClient: React.FC = () => {
               </span>
             </button>
             {isOpen && (
-              <div className="px-5 pb-5 pt-2.5 text-xs sm:text-sm text-[#5C554E] leading-relaxed border-t border-[#E4D8C9]/70">
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2.5 text-xs sm:text-sm text-[#5C554E] leading-relaxed border-t border-[#E4D8C9]/70"
+              >
                 {faq.a}
               </div>
             )}
