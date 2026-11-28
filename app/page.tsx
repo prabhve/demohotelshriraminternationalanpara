@@ -2,8 +2,10 @@ import React from 'react';
 import Image from 'next/image';
 import {
   Phone,
+  PhoneCall,
   MapPin,
   MessageSquare,
+  MessageCircle,
   Navigation,
   Clock,
   Utensils,
@@ -1044,23 +1046,40 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* Floating Desktop Quick Action Dock */}
-      <div className="hidden lg:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-[#F6F1E8]/95 backdrop-blur-md border border-[#E4D8C9] shadow-lg rounded-lg p-2">
-        <a
-          href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-          className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-md bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold transition-colors tabular-nums"
-        >
-          <Phone className="w-3.5 h-3.5 text-[#5B202B]" />
-          <span>{HOTEL_CONFIG.contact.mobileDisplay}</span>
-        </a>
+      {/* Floating Desktop Quick Action Icon (PC / Desktop Mode) */}
+      <div className="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col items-center group">
+        {/* Expandable Circular Call & WhatsApp Icons on Hover / Focus */}
+        <div className="pb-3 flex flex-col items-center gap-2.5 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200">
+          <a
+            href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
+            aria-label={`Call Hotel Reception (${HOTEL_CONFIG.contact.mobileDisplay})`}
+            title={`Call ${HOTEL_CONFIG.contact.mobileDisplay}`}
+            className="w-12 h-12 rounded-full bg-[#F6F1E8] hover:bg-[#FFFFFF] text-[#5B202B] border-2 border-[#B8955E]/70 shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
+          >
+            <Phone className="w-5 h-5 text-[#5B202B]" />
+          </a>
+          <a
+            href={quickWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp Reception"
+            title="WhatsApp Reception"
+            className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-[#FFFFFF] border-2 border-[#FFFFFF]/90 shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105"
+          >
+            <MessageCircle className="w-5 h-5 text-[#FFFFFF]" />
+          </a>
+        </div>
+
+        {/* Primary Floating Circular Trigger Icon */}
         <a
           href={quickWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold transition-colors shadow-2xs"
+          aria-label="Quick Contact: Call or WhatsApp Reception"
+          title="Quick Contact: Call or WhatsApp Reception"
+          className="w-13 h-13 rounded-full bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] border-2 border-[#B8955E]/70 shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 focus:outline-none"
         >
-          <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
-          <span>WhatsApp Reception</span>
+          <PhoneCall className="w-5 h-5 text-[#B8955E]" />
         </a>
       </div>
 
