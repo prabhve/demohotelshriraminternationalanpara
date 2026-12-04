@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import Script from 'next/script';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { buildPageMetadata } from '../src/config/seo';
 import './globals.css';
 
@@ -63,6 +64,7 @@ export default function RootLayout({
           </>
         )}
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
