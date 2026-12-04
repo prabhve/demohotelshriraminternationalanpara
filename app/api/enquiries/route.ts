@@ -24,9 +24,27 @@ import {
 } from '../../../src/lib/enquiry-message';
 import { processEnquiryEmails } from '../../../src/lib/email-service';
 
+export const dynamic = 'force-dynamic';
+
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX_REQUESTS = 10;
+
+const NO_STORE_HEADERS: Record<string, string> = {
+  'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+  Pragma: 'no-cache',
+  Expires: '0',
+};
+
+function jsonNoStore(
+  body: EnquiryApiResponse,
+  status: number
+): NextResponse<EnquiryApiResponse> {
+  return NextResponse.json(body, {
+    status,
+    headers: NO_STORE_HEADERS,
+  });
+}
 
 const fallbackRateLimitMap = new Map<
   string,
@@ -51,6 +69,7 @@ async function checkRateLimit(clientKey: string): Promise<boolean> {
           ['INCR', redisKey],
           ['EXPIRE', redisKey, 90],
         ]),
+        cache: 'no-store',
       });
       if (res.ok) {
         const data = (await res.json()) as Array<{ result?: number }>;
@@ -98,12 +117,12 @@ export async function POST(
       contentLengthHeader &&
       parseInt(contentLengthHeader, 10) > MAX_BODY_BYTES
     ) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           ok: false,
           error: 'Request payload is too large (maximum 16 KB allowed).',
         },
-        { status: 413 }
+        413
       );
     }
 
@@ -111,25 +130,25 @@ export async function POST(
     const clientKey = getClientIdentifier(req);
     const allowed = await checkRateLimit(clientKey);
     if (!allowed) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           ok: false,
           error:
             'Too many enquiry submissions in a short period. Please wait a minute or contact reception directly via phone or WhatsApp.',
         },
-        { status: 429 }
+        429
       );
     }
 
     // 3. Parse JSON body safely with size limit
     const rawText = await req.text();
     if (rawText.length > MAX_BODY_BYTES) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           ok: false,
           error: 'Request payload exceeds the maximum allowed size.',
         },
-        { status: 413 }
+        413
       );
     }
 
@@ -137,12 +156,12 @@ export async function POST(
     try {
       rawJson = JSON.parse(rawText);
     } catch {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           ok: false,
           error: 'Malformed JSON request body.',
         },
-        { status: 400 }
+        400
       );
     }
 
@@ -151,7 +170,7 @@ export async function POST(
     const validation = validateEnquiryPayload(rawJson, enquiryReference);
 
     if (!validation.success || !validation.data) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           ok: false,
           error:
@@ -159,7 +178,7 @@ export async function POST(
             'Please verify your enquiry details and try again.',
           fieldErrors: validation.fieldErrors,
         },
-        { status: validation.isSpamHoneypot ? 400 : 422 }
+        validation.isSpamHoneypot ? 400 : 422
       );
     }
 
@@ -190,7 +209,7 @@ export async function POST(
       statusMessage = `Enquiry ${record.enquiryReference} prepared for WhatsApp. Automatic email acknowledgement could not be delivered right now, so please send your pre-filled WhatsApp message or call reception directly.`;
     }
 
-    return NextResponse.json(
+    return jsonNoStore(
       {
         ok: true,
         enquiryReference: record.enquiryReference,
@@ -202,16 +221,16 @@ export async function POST(
         statusMessage,
         ownerSetupPendingNote: emailOutcome.ownerSetupPendingNote,
       },
-      { status: 200 }
+      200
     );
   } catch {
-    return NextResponse.json(
+    return jsonNoStore(
       {
         ok: false,
         error:
           'An unexpected error occurred while processing your enquiry. Please call or WhatsApp our reception desk directly.',
       },
-      { status: 500 }
+      500
     );
   }
 }

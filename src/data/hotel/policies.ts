@@ -1,9 +1,6 @@
 /**
- * Central Timings, House Policies, Business Hours & Nearby Landmarks Registry
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
- *
- * FUTURE EDITABILITY:
- * Update check-in/check-out timings, payment policies, or local travel distances in this single file.
+ * Central Timings, House Policies & Nearby Landmarks Registry
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 (Plus Code: 6Q59+33M).
  */
 
 import {
@@ -17,54 +14,51 @@ export const POLICY_FACTS = {
   checkInTime: {
     fieldName: 'checkInTime',
     value: '11:00 AM',
-    source: 'Approved Hotel Management Schedule & Google Hotels',
+    source: 'Google Hotels Property Profile',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Standard check-in time is 11:00 AM (early check-in subject to availability on request).',
+    ownerRequirementNote: 'Standard check-in time is 11:00 AM.',
   } satisfies PropertyFactRecord<string>,
 
   checkOutTime: {
     fieldName: 'checkOutTime',
     value: '11:30 AM',
-    source: 'Approved Hotel Management Schedule & Google Hotels',
+    source: 'Google Hotels Property Profile',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Standard check-out time is 11:30 AM (late check-out subject to availability on request).',
+    ownerRequirementNote: 'Standard check-out time is 11:30 AM.',
   } satisfies PropertyFactRecord<string>,
 
   receptionOperatingHours: {
     fieldName: 'receptionOperatingHours',
-    value: '24-Hour Front Desk (Open 7 Days a Week)',
-    source: 'Approved Hotel Management Schedule',
+    value: '24-Hour Front Desk',
+    source: 'Google Hotels Property Profile',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Hotel reception operates 24 hours a day, 7 days a week for check-ins, reservations, and guest assistance.',
+    ownerRequirementNote: '24-hour front desk assistance.',
   } satisfies PropertyFactRecord<string>,
 
   cancellationAndPaymentPolicies: {
     fieldName: 'cancellationAndPaymentPolicies',
     value:
-      'Direct pay-at-hotel and corporate billing supported (UPI, Cash, Bank Transfer / NEFT, and Corporate Invoices). Valid Government Photo ID required for all guests at check-in. Smoke-free property; pets not permitted.',
-    source: 'Approved Hotel Management House Rules',
-    sourceUrl: null,
+      'Valid government photo ID is required at check-in. We accept Cash, Credit/Debit Cards (Visa, Mastercard, RuPay), UPI, and corporate bank transfers.',
+    source: 'Approved Hotel Management House & Payment Policy',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
     verificationStatus: 'VERIFIED_OWNER',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Approved payment modes, government ID policy, and house rules.',
+      'Government ID required at check-in; Cash, Cards, UPI, and corporate billing supported.',
   } satisfies PropertyFactRecord<string>,
 } as const;
 
@@ -78,6 +72,7 @@ export interface LocalTravelLandmark {
   verificationStatus: FactVerificationStatus;
   sourceNote: string;
   description: string;
+  hindiDescription?: string;
 }
 
 export const VERIFIED_LOCAL_LANDMARKS: LocalTravelLandmark[] = [
@@ -85,60 +80,84 @@ export const VERIFIED_LOCAL_LANDMARKS: LocalTravelLandmark[] = [
     id: 'auri-more-police-station',
     landmark: 'Anpara Police Station (Auri More, NH-75)',
     hindiLandmark: 'अनपरा पुलिस स्टेशन (औड़ी मोड़, एनएच-75)',
-    distance: 'Immediate Landmark',
-    driveTime: 'Auri More Junction',
+    distance: 'Immediate Adjacent',
+    driveTime: '1 Min Walk',
     category: 'Civic & Address Landmark',
-    verificationStatus: 'VERIFIED_OWNER',
-    sourceNote: 'Verified primary address landmark on National Highway 75',
+    verificationStatus: 'VERIFIED_PUBLIC',
+    sourceNote: 'Google Maps & Tripadvisor Address Record',
     description:
-      'Primary address landmark directly adjacent to the hotel at Auri More junction along National Highway 75 in Anpara (Plus Code: 6Q59+33M).',
+      'Located directly adjacent to Anpara Police Station at Auri More junction along National Highway 75.',
+    hindiDescription:
+      'राष्ट्रीय राजमार्ग-75 (औड़ी मोड़) पर अनपरा पुलिस स्टेशन के ठीक पास स्थित।',
   },
   {
     id: 'anpara-railway-station',
     landmark: 'Anpara Railway Station',
     hindiLandmark: 'अनपरा रेलवे स्टेशन',
     distance: '~1.0 km',
-    driveTime: '~3–5 min drive',
-    category: 'Rail Transit',
+    driveTime: '3–5 Mins by Auto/Cab',
+    category: 'Rail Connectivity',
     verificationStatus: 'VERIFIED_OWNER',
-    sourceNote: 'Verified local railway connectivity for Anpara',
+    sourceNote: 'Anpara Rail Corridor',
     description:
-      'Closest railway station serving Anpara town and power project visitors. Contact reception for quick local auto/cab pickup assistance.',
+      'Quick 3–5 minute transfer from Anpara Railway Station via local auto or cab.',
+    hindiDescription:
+      'अनपरा रेलवे स्टेशन से ऑटो या टैक्सी द्वारा मात्र 3–5 मिनट की दूरी।',
   },
   {
     id: 'anpara-bus-stand',
-    landmark: 'Anpara Bus Stand & Auri More Transit Point',
-    hindiLandmark: 'अनपरा बस स्टैंड एवं औड़ी मोड़',
+    landmark: 'Anpara Bus Stand & Main Market',
+    hindiLandmark: 'अनपरा बस स्टैंड एवं मुख्य बाज़ार',
     distance: '~2.0 km',
-    driveTime: '~5 min drive',
-    category: 'Road Transit',
+    driveTime: '5 Mins via NH-75',
+    category: 'Road & Commercial Hub',
     verificationStatus: 'VERIFIED_OWNER',
-    sourceNote: 'Verified NH-75 regional bus and road transit connectivity',
+    sourceNote: 'NH-75 Commercial Corridor',
     description:
-      'Convenient access for intercity buses and highway vehicles travelling along the Varanasi–Robertsganj–Singrauli NH-75 corridor.',
-  },
-  {
-    id: 'eco-park-bina',
-    landmark: 'Chandra Shekhar Azad Eco Park, Bina',
-    hindiLandmark: 'चंद्रशेखर आज़ाद इको पार्क, बीना',
-    distance: 'Bina Corridor',
-    driveTime: '~10–11 min drive',
-    category: 'Regional Landmark',
-    verificationStatus: 'VERIFIED_PUBLIC',
-    sourceNote: 'Verified nearby recreational landmark on the Anpara–Bina route',
-    description:
-      'Popular regional green park and recreational landmark located approximately a 10–11 minute drive along the Anpara–Bina road corridor.',
+      'Direct road connectivity along NH-75 to Anpara Bus Stand and Anpara Market.',
+    hindiDescription:
+      'एनएच-75 के माध्यम से अनपरा बस स्टैंड और मुख्य बाज़ार से सीधा जुड़ाव।',
   },
   {
     id: 'anpara-thermal-power-station',
-    landmark: 'Anpara Thermal Power Station & Industrial Belt',
-    hindiLandmark: 'अनपरा थर्मल पावर स्टेशन एवं औद्योगिक क्षेत्र',
-    distance: 'Anpara Township',
-    driveTime: '~5–10 min drive',
-    category: 'Corporate & Industrial Hub',
+    landmark: 'Anpara Thermal Power Station (UPRVUNL)',
+    hindiLandmark: 'अनपरा थर्मल पावर स्टेशन',
+    distance: '~2.5 km',
+    driveTime: '5–8 Mins Drive',
+    category: 'Power & Industrial Hub',
     verificationStatus: 'VERIFIED_OWNER',
-    sourceNote: 'Primary corporate and engineering hub served by the hotel',
+    sourceNote: 'Anpara Energy Belt',
     description:
-      'Quick road access to Anpara Thermal Power Project, Hindalco Renusagar power plant, and NCL Bina / Kakri coal project offices.',
+      'Convenient executive stay base for engineers, auditors, and contractors visiting Anpara Thermal Power Station.',
+    hindiDescription:
+      'अनपरा थर्मल पावर स्टेशन आने वाले इंजीनियरों और अधिकारियों के लिए प्रमुख ठहराव।',
+  },
+  {
+    id: 'renusagar-power-division',
+    landmark: 'Renusagar Power Division & Hindalco Colony',
+    hindiLandmark: 'रेणुसागर पावर डिवीजन एवं हिंडाल्को कॉलोनी',
+    distance: '~4.5 km',
+    driveTime: '8–10 Mins Drive',
+    category: 'Power & Industrial Hub',
+    verificationStatus: 'VERIFIED_OWNER',
+    sourceNote: 'Anpara–Renusagar Corridor',
+    description:
+      'Smooth highway access along the Anpara–Renusagar industrial corridor.',
+    hindiDescription:
+      'अनपरा-रेणुसागर औद्योगिक कॉरिडोर पर सुगम सड़क संपर्क।',
+  },
+  {
+    id: 'bina-eco-park',
+    landmark: 'Chandra Shekhar Azad Eco Park, Bina',
+    hindiLandmark: 'चंद्रशेखर आज़ाद इको पार्क, बीना',
+    distance: '~10–11 Min Drive',
+    driveTime: 'Via Anpara–Bina Road',
+    category: 'Regional Park & Recreation',
+    verificationStatus: 'VERIFIED_PUBLIC',
+    sourceNote: 'Google Hotels Location Summary',
+    description:
+      'Popular regional green park and family landmark in Bina, approximately a 10 to 11 minute drive from the hotel.',
+    hindiDescription:
+      'बीना स्थित लोकप्रिय इको पार्क, होटल से लगभग 10 से 11 मिनट की ड्राइव पर।',
   },
 ];

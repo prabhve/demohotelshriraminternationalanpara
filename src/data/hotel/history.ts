@@ -1,8 +1,6 @@
 /**
- * Establishment & Property History Registry
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
- *
- * Editable Single Source of Truth for Property Founding Year and Heritage.
+ * Establishment & Property Story Registry
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225.
  */
 
 import {
@@ -11,50 +9,22 @@ import {
   RESEARCH_DATE,
 } from './source-registry';
 
-/**
- * Approved by hotel management: Hotel Shri Ram International has been serving guests in Anpara since 2009.
- */
 export const IS_ESTABLISHMENT_YEAR_2009_CONFIRMED_BY_OWNER = true;
+export const APPROVED_ESTABLISHMENT_YEAR = 2009;
 
 export const HOTEL_HISTORY_FACTS = {
   directoryReportedEstablishmentYear: {
     fieldName: 'directoryReportedEstablishmentYear',
-    value: 2009,
-    source: 'Approved Hotel Management Configuration & Justdial Directory Record',
+    value: APPROVED_ESTABLISHMENT_YEAR,
+    source: 'Approved Hotel Management Property Record (Est. 2009)',
     sourceUrl: KNOWN_PROPERTY_SOURCES.justdial.url,
     verificationStatus: 'VERIFIED_OWNER',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Established in 2009 at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, serving corporate engineers, project visitors, and families across the Anpara–Singrauli energy belt.',
+      'Established in 2009 at Auri More, Near Police Station, NH-75, Anpara.',
   } satisfies PropertyFactRecord<number>,
-
-  conflictingAggregatorEstimateYear: {
-    fieldName: 'conflictingAggregatorEstimateYear',
-    value: 2009,
-    source: 'Approved Hotel Management Record (2009)',
-    sourceUrl: KNOWN_PROPERTY_SOURCES.justdial.url,
-    verificationStatus: 'VERIFIED_OWNER',
-    lastResearchedDate: RESEARCH_DATE,
-    canAppearPublicly: true,
-    ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Official establishment year is 2009.',
-  } satisfies PropertyFactRecord<number>,
-
-  constructionAndRenovationHistory: {
-    fieldName: 'constructionAndRenovationHistory',
-    value: 'Three-storey hospitality landmark serving Anpara and Sonbhadra since 2009.',
-    source: 'Approved Hotel Management Configuration',
-    sourceUrl: null,
-    verificationStatus: 'VERIFIED_OWNER',
-    lastResearchedDate: RESEARCH_DATE,
-    canAppearPublicly: true,
-    ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Three-storey property featuring 40 air-conditioned guest rooms, ground-floor Platinum Cafe, on-site restaurant, Hills Bar & Lounge, and indoor banquet & conference hall.',
-  } satisfies PropertyFactRecord<string>,
 } as const;
 
 export function getApprovedPublicHistoryStatement(): {
@@ -65,8 +35,10 @@ export function getApprovedPublicHistoryStatement(): {
 } {
   return {
     isYearConfirmed: true,
-    headline: 'Serving Guests in Anpara Since 2009',
-    body: 'Established in 2009 at Auri More near Anpara Police Station on National Highway 75, Hotel Shri Ram International has grown into a trusted three-storey, 40-room hospitality landmark for corporate travellers, power-sector engineers, project consultants, and families visiting Anpara and Sonbhadra district.',
-    directoryNote: 'Established in 2009 · Auri More, Near Police Station, NH-75, Anpara.',
+    headline:
+      'Trusted Hospitality on the NH-75 Corridor at Auri More, Anpara Since 2009',
+    body: 'Established in 2009 at Auri More near Anpara Police Station along National Highway 75, Hotel Shri Ram International (also indexed as Hotel Sriram International) combines 40 furnished air-conditioned guest rooms across three elevator-equipped floors with an in-house multicuisine restaurant, ground-floor Platinum Cafe, Hills Bar & Lounge, and an indoor air-conditioned banquet & conference hall.',
+    directoryNote:
+      'Operating continuously at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra – 231225 since 2009.',
   };
 }

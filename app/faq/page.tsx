@@ -6,6 +6,7 @@ import { buildPageMetadata } from '../../src/config/seo';
 import { SubpageLayout } from '../../src/components/SubpageLayout';
 import { FaqAccordionClient } from '../../src/components/FaqAccordionClient';
 
+export const dynamic = 'force-static';
 export const metadata: Metadata = buildPageMetadata('faq');
 
 export default function FaqPage() {
@@ -13,9 +14,9 @@ export default function FaqPage() {
     <SubpageLayout
       pageKey="faq"
       includeFaqSchema={true}
-      eyebrow="Answer-First Guest Information · Direct Property Guidance"
+      eyebrow="Guest Information · Direct Property Guidance"
       h1Title="Frequently Asked Questions — Hotel Shri Ram International, Anpara"
-      introSummary="Direct, verified answers to common guest questions about Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 — covering our 40 AC guest rooms, check-in timings (11:00 AM / 11:30 AM), railway station proximity (~1.0 km), multicuisine dining, Hills Bar & Lounge, banquet hall packages, and WhatsApp booking."
+      introSummary="Helpful answers to common guest questions about Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 — covering our location, check-in timings (11:00 AM / 11:30 AM), air-conditioned rooms, dining, Hills Bar & Lounge, banquet hall enquiries, and WhatsApp reservations."
     >
       <section className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]">
         <div className="sri-container max-w-4xl">
@@ -27,19 +28,20 @@ export default function FaqPage() {
                   "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
               }}
             >
-              Verified Property, Location &amp; Reservation Answers
+              Property, Location &amp; Reservation Answers
             </h2>
             <p className="text-fluid-body text-[#5C554E] mt-2">
-              All answers below reflect the verified property details for Hotel
-              Shri Ram International in Anpara, Sonbhadra (PIN 231225).
+              Find clear answers for your upcoming stay, meal, or function at
+              Hotel Shri Ram International in Anpara, Sonbhadra (PIN 231225).
             </p>
           </div>
 
-          <FaqAccordionClient />
+          <FaqAccordionClient lang="en" />
 
           <div className="mt-10 p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs sm:text-sm text-[#292522] font-medium">
-              Have a specific question about room availability or banquet hall dates?
+              Have a specific question about room availability or banquet hall
+              dates?
             </p>
             <Link
               href="/contact"

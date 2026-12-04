@@ -5,6 +5,10 @@ import Image from 'next/image';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HOTEL_CONFIG, GalleryPhotoItem } from '../config/hotelConfig';
 import { trackConversionEvent } from '../lib/analytics';
+import {
+  BRAND_DARK_BLUR_DATA_URL,
+  RESPONSIVE_IMAGE_SIZES,
+} from '../lib/imageLoader';
 
 const GALLERY_CATEGORIES = [
   'All',
@@ -15,7 +19,7 @@ const GALLERY_CATEGORIES = [
   'Facilities',
 ];
 
-export const PhotoGalleryClient: React.FC = () => {
+export const PhotoGalleryClient: React.FC<{ lang?: 'en' | 'hi' }> = () => {
   const [galleryCategory, setGalleryCategory] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStartXRef = useRef<number | null>(null);
@@ -193,8 +197,11 @@ export const PhotoGalleryClient: React.FC = () => {
                     width={item.width}
                     height={item.height}
                     loading="lazy"
-                    referrerPolicy="no-referrer"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
+                    decoding="async"
+                    quality={75}
+                    placeholder="blur"
+                    blurDataURL={BRAND_DARK_BLUR_DATA_URL}
+                    sizes={RESPONSIVE_IMAGE_SIZES.galleryThumbnail}
                     className="img-zoom-subtle w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/75 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
@@ -297,7 +304,11 @@ export const PhotoGalleryClient: React.FC = () => {
                 alt={activeLightboxItem.title}
                 width={activeLightboxItem.width}
                 height={activeLightboxItem.height}
-                referrerPolicy="no-referrer"
+                decoding="async"
+                quality={82}
+                placeholder="blur"
+                blurDataURL={BRAND_DARK_BLUR_DATA_URL}
+                sizes={RESPONSIVE_IMAGE_SIZES.lightboxFull}
                 className="max-h-[64dvh] w-auto max-w-full object-contain rounded-md"
               />
 

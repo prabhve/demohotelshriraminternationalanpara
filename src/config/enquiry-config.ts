@@ -1,12 +1,13 @@
 /**
  * Central Enquiry Categories, Operational Feature Flags, Room & Stay Purpose Definitions,
  * and Owner-Editable Tariff Configuration
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
- *
- * Wired directly to `APPROVED_ACCOMMODATION_UNITS` in `src/data/hotel/accommodation.ts`.
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225.
  */
 
-import { APPROVED_ACCOMMODATION_UNITS } from '../data/hotel';
+import {
+  APPROVED_ACCOMMODATION_UNITS,
+  APPROVED_TOTAL_ROOM_COUNT,
+} from '../data/hotel';
 
 export type EnquiryCategory =
   | 'ROOM_BOOKING'
@@ -44,8 +45,7 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     label: 'Room Stay Enquiry',
     hindiLabel: 'कमरा आरक्षण पूछताछ',
     shortLabel: 'Room Stay',
-    description:
-      'Enquire about room availability and current tariff across our 40 air-conditioned guest rooms at Auri More, Anpara.',
+    description: `Check room availability and current tariff across our ${APPROVED_TOTAL_ROOM_COUNT} air-conditioned guest rooms at Auri More, Anpara.`,
     enabled: HOTEL_SERVICE_FLAGS.roomBookingEnabled,
   },
   CORPORATE_STAY: {
@@ -54,16 +54,16 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'कॉर्पोरेट एवं प्रोजेक्ट ठहराव',
     shortLabel: 'Corporate Stay',
     description:
-      'Multi-room or extended-stay enquiry with company billing for officials and engineers visiting Anpara Thermal Power Station, Renusagar, and NCL projects.',
+      'Multi-room or extended-stay enquiry for engineers and visitors travelling to Anpara Thermal Power Station, Renusagar, Bina, and Singrauli.',
     enabled: HOTEL_SERVICE_FLAGS.corporateStayEnabled,
   },
   DINING_ENQUIRY: {
     id: 'DINING_ENQUIRY',
-    label: 'Dining, Cafe & Group Meal Enquiry',
+    label: 'Dining, Cafe & Lounge Enquiry',
     hindiLabel: 'डाइनिंग एवं समूह भोजन पूछताछ',
-    shortLabel: 'Dining & Cafe',
+    shortLabel: 'Dining & Lounge',
     description:
-      'Enquire regarding in-house multicuisine restaurant dining, Platinum Cafe refreshments, Hills Bar & Lounge, or group meal arrangements.',
+      'Enquire regarding our in-house multicuisine restaurant, ground-floor Platinum Cafe, Hills Bar & Lounge, or group meals.',
     enabled:
       HOTEL_SERVICE_FLAGS.diningEnabled &&
       HOTEL_SERVICE_FLAGS.diningReservationsEnabled,
@@ -73,8 +73,7 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     label: 'Platinum Cafe Enquiry',
     hindiLabel: 'प्लैटिनम कैफे पूछताछ',
     shortLabel: 'Platinum Cafe',
-    description:
-      'Enquire regarding ground-floor Platinum Cafe refreshment service and group beverage orders.',
+    description: 'Enquire regarding ground-floor Platinum Cafe refreshments.',
     enabled: HOTEL_SERVICE_FLAGS.cafeEnabled,
   },
   BANQUET_EVENT: {
@@ -83,18 +82,18 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'बैंक्वेट एवं समारोह हॉल पूछताछ',
     shortLabel: 'Banquet & Events',
     description:
-      'Request availability and a tailored package quotation for our indoor air-conditioned banquet & conference hall.',
+      'Request availability and a tailored quote for our indoor air-conditioned banquet and conference hall.',
     enabled:
       HOTEL_SERVICE_FLAGS.banquetEnabled &&
       HOTEL_SERVICE_FLAGS.eventEnquiriesEnabled,
   },
   GENERAL_CONTACT: {
     id: 'GENERAL_CONTACT',
-    label: 'General Reception Enquiry',
+    label: 'General Front Desk Enquiry',
     hindiLabel: 'सामान्य रिसेप्शन पूछताछ',
     shortLabel: 'General Contact',
     description:
-      'Send a general question, station pickup request, or callback message to our 24-hour front desk.',
+      'Send a general question or callback request to our 24-hour front desk.',
     enabled: HOTEL_SERVICE_FLAGS.generalContactEnabled,
   },
 };
@@ -130,27 +129,27 @@ export const STAY_PURPOSE_OPTIONS: StayPurposeOption[] = [
     id: 'Family Stay',
     label: 'Family Stay',
     hindiLabel: 'पारिवारिक ठहराव',
-    description: 'Family travel, local temple visits, or regional highway stay.',
+    description: 'Family travel or highway stopover along NH-75.',
   },
   {
     id: 'Business / Corporate Stay',
     label: 'Business / Corporate Stay',
     hindiLabel: 'व्यावसायिक / कॉर्पोरेट ठहराव',
     description:
-      'Official visit to Anpara Thermal Power Station, Renusagar, or NCL projects.',
+      'Official visit to Anpara Thermal Power Station, Renusagar, Bina, or Singrauli.',
   },
   {
     id: 'Group Stay',
     label: 'Group Stay',
     hindiLabel: 'समूह ठहराव (Multi-Room)',
-    description: 'Coordinated multiple air-conditioned rooms for travelling groups.',
+    description: 'Multiple air-conditioned rooms for travelling groups.',
   },
   {
     id: 'Event Stay',
     label: 'Event Stay',
     hindiLabel: 'समारोह / बैंक्वेट अतिथि ठहराव',
     description:
-      'Guest room blocks associated with a wedding, celebration, or banquet event.',
+      'Guest room blocks associated with a wedding, celebration, or banquet function.',
   },
 ];
 
@@ -172,10 +171,6 @@ export interface ServicePricingConfig {
   isVerifiedPricingAvailable: boolean;
 }
 
-/**
- * Automatically builds the pricing registry from `APPROVED_ACCOMMODATION_UNITS`
- * so updating `baseTariffInr` in `src/data/hotel/accommodation.ts` updates pricing everywhere.
- */
 export const SERVICE_PRICING_CONFIG: Record<string, ServicePricingConfig> = {
   ...Object.fromEntries(
     APPROVED_ACCOMMODATION_UNITS.map((unit) => [
@@ -247,7 +242,8 @@ export function calculateServiceTariffQuote(params: {
   ) {
     return {
       isConfigured: false,
-      displayBadge: matchedUnit?.tariffStatusLabel || 'Enquire for Current Tariff',
+      displayBadge:
+        matchedUnit?.tariffNote || 'Direct Reception Tariff · Best Rate on Enquiry',
       quotationRequestLine:
         'Tariff Quotation: Please share current room availability and applicable tariff rates.',
     };

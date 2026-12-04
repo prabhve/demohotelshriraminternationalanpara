@@ -9,6 +9,7 @@ import {
   Building2,
 } from 'lucide-react';
 import { HOTEL_CONFIG } from '../config/hotelConfig';
+import { DeferredMapEmbedClient } from './DeferredMapEmbedClient';
 
 interface LocationMapSectionProps {
   lang?: 'en' | 'hi';
@@ -46,17 +47,9 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Interactive Google Maps Embed */}
+          {/* Deferred Interactive Google Maps Embed (Zero third-party iframe payload on initial load) */}
           <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#E4D8C9] bg-[#FFFFFF] flex flex-col justify-between shadow-2xs">
-            <div className="w-full aspect-16/11 sm:aspect-16/10 lg:aspect-auto lg:min-h-[380px] lg:flex-1 flex flex-col">
-              <iframe
-                title="Hotel Shri Ram International Anpara Google Map"
-                src="https://www.google.com/maps?q=24.2076875,82.7676875&hl=en&z=16&output=embed"
-                className="w-full h-full flex-1 border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <DeferredMapEmbedClient />
 
             <div className="p-4 sm:p-6 bg-[#FFFFFF] border-t border-[#E4D8C9] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C554E]">

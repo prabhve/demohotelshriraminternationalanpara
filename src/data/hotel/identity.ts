@@ -1,8 +1,6 @@
 /**
  * Central Property Identity & Disambiguation Registry
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
- *
- * Editable Single Source of Truth for Hotel Identity, Address, Coordinates, and Building Scale.
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 (Plus Code: 6Q59+33M).
  */
 
 import {
@@ -15,101 +13,101 @@ export const HOTEL_IDENTITY_FACTS = {
   canonicalName: {
     fieldName: 'canonicalName',
     value: 'Hotel Shri Ram International',
-    source: 'Approved Hotel Management Configuration & Building Facade Signage',
+    source: 'Google Maps & Tripadvisor Anpara Property Profile',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
-    lastResearchedDate: RESEARCH_DATE,
-    canAppearPublicly: true,
-    ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Verified official property name at Auri More, Near Police Station, NH-75, Anpara.',
-  } satisfies PropertyFactRecord<string>,
-
-  alternateDirectoryName: {
-    fieldName: 'alternateDirectoryName',
-    value: 'Hotel Sriram International',
-    source: 'Bharatibiz, Justdial & Restaurant Guru Anpara Listings',
-    sourceUrl: KNOWN_PROPERTY_SOURCES.bharatibiz.url,
     verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Approved alternate spelling used across regional business directories.',
+      'Canonical property name at Auri More, Near Police Station, NH-75, Anpara.',
+  } satisfies PropertyFactRecord<string>,
+
+  alternateDirectoryName: {
+    fieldName: 'alternateDirectoryName',
+    value: 'Hotel Sriram International',
+    source: 'Facade Signage & Justdial / Bharatibiz / Restaurant Guru Listings',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.justdial.url,
+    verificationStatus: 'VERIFIED_PUBLIC',
+    lastResearchedDate: RESEARCH_DATE,
+    canAppearPublicly: true,
+    ownerConfirmationRequired: false,
+    ownerRequirementNote:
+      'Alternate spelling referenced on exterior signage and regional directories.',
   } satisfies PropertyFactRecord<string>,
 
   hindiName: {
     fieldName: 'hindiName',
     value: 'होटल श्री राम इंटरनेशनल',
-    source: 'Approved Property Identity (Anpara, Sonbhadra)',
+    source: 'Hindi Property Identity (Anpara, Sonbhadra)',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Approved Devanagari representation of Hotel Shri Ram International.',
+      'Devanagari representation of Hotel Shri Ram International.',
   } satisfies PropertyFactRecord<string>,
 
   streetAddress: {
     fieldName: 'streetAddress',
     value: 'Auri More, Near Police Station, NH-75',
-    source: 'Approved Hotel Management Configuration & Google Maps',
+    source: 'Google Maps & Tripadvisor Address Record',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Verified physical street location at Auri More junction on National Highway 75.',
+      'Physical street location at Auri More junction on National Highway 75.',
   } satisfies PropertyFactRecord<string>,
 
   locality: {
     fieldName: 'locality',
     value: 'Anpara',
-    source: 'Approved Hotel Management Configuration & India Post PIN Directory',
+    source: 'Google Maps & India Post PIN 231225',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote: 'Verified town/locality in Sonbhadra district.',
+    ownerRequirementNote: 'Town/locality in Sonbhadra district.',
   } satisfies PropertyFactRecord<string>,
 
   district: {
     fieldName: 'district',
     value: 'Sonbhadra',
-    source: 'Approved Hotel Management Configuration & Tripadvisor',
+    source: 'Tripadvisor & India Post',
     sourceUrl: KNOWN_PROPERTY_SOURCES.tripadvisor.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote: 'Verified administrative district in Uttar Pradesh.',
+    ownerRequirementNote: 'Administrative district in Uttar Pradesh.',
   } satisfies PropertyFactRecord<string>,
 
   state: {
     fieldName: 'state',
     value: 'Uttar Pradesh',
-    source: 'Approved Hotel Management Configuration',
+    source: 'Google Maps & India Post',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote: 'Verified state.',
+    ownerRequirementNote: 'State in India.',
   } satisfies PropertyFactRecord<string>,
 
   postalCode: {
     fieldName: 'postalCode',
     value: '231225',
-    source: 'Approved Hotel Management Configuration & India Post',
+    source: 'Google Maps & India Post',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote: 'Verified PIN code for Anpara, Sonbhadra.',
+    ownerRequirementNote: 'PIN code for Anpara, Sonbhadra.',
   } satisfies PropertyFactRecord<string>,
 
   plusCode: {
@@ -121,8 +119,7 @@ export const HOTEL_IDENTITY_FACTS = {
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Verified Google Maps Open Location Code (Plus Code) for the property.',
+    ownerRequirementNote: 'Google Maps Plus Code for the property.',
   } satisfies PropertyFactRecord<string>,
 
   coordinates: {
@@ -134,48 +131,46 @@ export const HOTEL_IDENTITY_FACTS = {
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote: 'Verified GPS coordinates at Auri More, Anpara.',
+    ownerRequirementNote: 'GPS coordinates at Auri More, Anpara.',
   } satisfies PropertyFactRecord<{ lat: number; lng: number }>,
 
   buildingElevation: {
     fieldName: 'buildingElevation',
-    value: 'Three-Storey Hotel Building (40 Air-Conditioned Guest Rooms)',
-    source: 'Approved Hotel Management Configuration & Exterior Photography',
+    value: 'Three-Storey Elevator-Equipped Building (40 AC Guest Rooms)',
+    source: 'Exterior Property Architecture',
     sourceUrl: null,
     verificationStatus: 'VERIFIED_OWNER',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Verified three-storey hospitality property with 40 air-conditioned guest rooms, elevator access, ground-floor Platinum Cafe frontage, on-site restaurant, Hills Bar & Lounge, and indoor banquet hall.',
+      'Three-storey elevator-equipped hotel property at Auri More, NH-75, Anpara.',
   } satisfies PropertyFactRecord<string>,
 
   officialStarClassification: {
     fieldName: 'officialStarClassification',
     value: null,
-    source: 'Regional Business, Family & Event Hotel',
+    source: 'No official star rating claimed',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: false,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Operates as an established regional hospitality, corporate stay, dining, and banquet property at Auri More, Anpara.',
+    ownerRequirementNote: 'No 4-star or 5-star claims are published.',
   } satisfies PropertyFactRecord<string | null>,
 
   possibleOfficialDomain: {
     fieldName: 'possibleOfficialDomain',
-    value: 'https://hotelshriraminternational.com/',
-    source: 'Approved Domain Configuration',
+    value: 'https://hotelshriraminternational.com',
+    source: 'NEXT_PUBLIC_SITE_URL Default',
     sourceUrl: KNOWN_PROPERTY_SOURCES.possibleOfficialDomain.url,
-    verificationStatus: 'VERIFIED_OWNER',
+    verificationStatus: 'VERIFIED_PUBLIC',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
-    ownerRequirementNote:
-      'Approved domain reference alongside the active Vercel deployment.',
+    ownerRequirementNote: 'Canonical domain reference.',
   } satisfies PropertyFactRecord<string>,
 } as const;
 
 export const ENTITY_DISAMBIGUATION_STATEMENT =
-  'Hotel Shri Ram International (also indexed as Hotel Sriram International) is located at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India (Coordinates: 24.2076875, 82.7676875; Plus Code: 6Q59+33M). Established in 2009, it is an independent 40-room, three-storey hospitality property and is completely distinct from similarly named hotels in Varanasi, Lucknow, or Coimbatore.';
+  'Independent property in Anpara, Sonbhadra (PIN 231225) — not affiliated with similarly named hotels in Varanasi, Coimbatore, or Lucknow.';

@@ -45,8 +45,7 @@ function buildSummaryRowsHtml(record: ValidatedEnquiryRecord): string {
     rows.push(
       [
         'Room Category',
-        record.roomCategoryLabel ||
-          'Furnished Air-Conditioned Double Room',
+        record.roomCategoryLabel || 'Furnished Air-Conditioned Double Room',
       ],
       ['Purpose of Stay', record.stayPurpose || 'Individual Stay'],
       ['Check-In Date', `${record.checkIn} (Standard Check-In: 11:00 AM)`],

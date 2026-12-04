@@ -1,6 +1,6 @@
 /**
- * Central Property Fact Registry Barrel Export (Phase 2)
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ * Central PropertyFactRegistry Barrel Export
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225.
  */
 
 export * from './source-registry';

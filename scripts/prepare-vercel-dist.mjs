@@ -6,8 +6,15 @@ const PUBLIC_DIR = path.resolve('public');
 const NEXT_STATIC_DIR = path.resolve('.next/static');
 const NEXT_APP_DIR = path.resolve('.next/server/app');
 
+// Exclude non-production backup originals and prompt attachment scratch folders from dist/
+const EXCLUDED_PUBLIC_SUBPATHS = new Set([
+  path.join(PUBLIC_DIR, 'assets', 'aistudio'),
+  path.join(PUBLIC_DIR, 'assets', 'hotel', 'originals'),
+]);
+
 function copyRecursiveSync(src, dest) {
   if (!fs.existsSync(src)) return;
+  if (EXCLUDED_PUBLIC_SUBPATHS.has(src)) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
     fs.mkdirSync(dest, { recursive: true });
@@ -20,14 +27,16 @@ function copyRecursiveSync(src, dest) {
   }
 }
 
-console.log('[prepare-vercel-dist] Populating dist/ from Next.js build output (.next) and public/...');
+console.log(
+  '[prepare-vercel-dist] Populating dist/ from Next.js build output (.next) and optimized public/ assets...'
+);
 
 if (fs.existsSync(DIST_DIR)) {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
-// 1. Copy public/ assets into dist/
+// 1. Copy optimized public/ assets into dist/
 copyRecursiveSync(PUBLIC_DIR, DIST_DIR);
 
 // 2. Copy .next/static/ into dist/_next/static/
@@ -85,4 +94,6 @@ if (fs.existsSync(sitemapBody)) {
   fs.copyFileSync(sitemapBody, path.join(DIST_DIR, 'sitemap.xml'));
 }
 
-console.log('[prepare-vercel-dist] Successfully generated dist/ directory for Vercel deployment compatibility.');
+console.log(
+  '[prepare-vercel-dist] Successfully generated dist/ while preserving native .next/ server & image optimization output.'
+);

@@ -14,9 +14,12 @@ export const viewport: Viewport = {
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700'],
   variable: '--font-cormorant',
   display: 'swap',
+  preload: true,
+  adjustFontFallback: true,
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 
 const manrope = Manrope({
@@ -24,6 +27,9 @@ const manrope = Manrope({
   weight: ['400', '500', '600', '700'],
   variable: '--font-manrope',
   display: 'swap',
+  preload: true,
+  adjustFontFallback: true,
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 export const metadata: Metadata = buildPageMetadata('home');
@@ -50,9 +56,9 @@ export default function RootLayout({
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="sri-ga4-init" strategy="afterInteractive">
+            <Script id="sri-ga4-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}

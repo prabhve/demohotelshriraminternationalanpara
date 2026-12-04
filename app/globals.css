@@ -14,11 +14,11 @@
   --text-muted: #5C554E;
 
   /* Fluid Responsive Typography & Spacing Tokens */
-  --fluid-hero-title: clamp(2rem, 3.8vw + 0.75rem, 3.65rem);
+  --fluid-hero-title: clamp(1.9rem, 3.4vw + 0.7rem, 3.45rem);
   --fluid-section-title: clamp(1.7rem, 2.5vw + 0.65rem, 2.75rem);
   --fluid-card-title: clamp(1.25rem, 1.3vw + 0.55rem, 1.75rem);
   --fluid-body: clamp(0.925rem, 0.35vw + 0.82rem, 1.05rem);
-  --fluid-section-py: clamp(3.25rem, 6vw, 6rem);
+  --fluid-section-py: clamp(3.25rem, 6vw, 5.5rem);
   --fluid-gutter: clamp(0.875rem, 3.5vw, 3rem);
 }
 
@@ -75,7 +75,7 @@ p {
 /* Fluid Typography Classes */
 .text-fluid-hero {
   font-size: var(--fluid-hero-title);
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .text-fluid-section {
@@ -93,7 +93,7 @@ p {
   line-height: 1.65;
 }
 
-/* Device Safe-Area Insets (iPhone Notch, Dynamic Island, Home Indicator) */
+/* Device Safe-Area Insets */
 .safe-top {
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -117,31 +117,31 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Subtle Hero Ken Burns Zoom */
+/* GPU-Composited Subtle Hero Ken Burns Zoom (Transform Only, Zero Layout Thrash) */
 @keyframes kenBurnsSubtle {
   0% {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.055);
+    transform: scale(1.035);
   }
 }
 
-/* Automatic Slide Progress Bar Fill */
+/* GPU-Composited Slide Progress Bar Fill (uses scaleX instead of layout-triggering width) */
 @keyframes heroProgressFill {
   0% {
-    width: 0%;
+    transform: scaleX(0);
   }
   100% {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
-/* Soft Content Entrance Animation */
+/* Soft Content Entrance Animation (Transform + Opacity Only) */
 @keyframes softFadeUp {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -162,43 +162,41 @@ textarea:focus-visible {
 }
 
 .animate-ken-burns {
-  animation: kenBurnsSubtle 5s ease-out forwards;
-  will-change: transform;
+  animation: kenBurnsSubtle 4.8s ease-out forwards;
 }
 
 .animate-hero-progress {
-  animation: heroProgressFill 4000ms linear forwards;
+  width: 100%;
+  transform-origin: left center;
+  animation: heroProgressFill 4500ms linear forwards;
 }
 
 .animate-hero-enter {
-  animation: softFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: softFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-modal-enter {
-  animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Subtle 3D Card Elevation on Hover-Capable Pointer Devices Only */
+/* Subtle Card Elevation on Hover-Capable Pointer Devices Only */
 @media (hover: hover) and (pointer: fine) {
   .card-3d-hover {
     transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.25s ease;
-    transform: perspective(1000px) translateY(0) rotateX(0deg);
   }
 
   .card-3d-hover:hover {
-    transform: perspective(1000px) translateY(-3px) rotateX(0.55deg);
-    box-shadow: 0 12px 28px -8px rgba(41, 37, 34, 0.1);
+    transform: translateY(-2px);
   }
 
   .img-zoom-subtle {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .group:hover .img-zoom-subtle {
-    transform: scale(1.03);
+    transform: scale(1.025);
   }
 }
 
@@ -206,6 +204,8 @@ textarea:focus-visible {
   html {
     scroll-behavior: auto;
   }
+  .animate-ken-burns,
+  .animate-hero-progress,
   .animate-hero-enter,
   .animate-modal-enter,
   .card-3d-hover,

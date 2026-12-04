@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { HOTEL_CONFIG } from '../config/hotelConfig';
 
-export const FaqAccordionClient: React.FC = () => {
+export const FaqAccordionClient: React.FC<{ lang?: 'en' | 'hi' }> = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
 
   return (

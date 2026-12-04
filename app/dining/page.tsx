@@ -1,39 +1,34 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import {
-  CheckCircle2,
-  Phone,
-  MessageSquare,
-  ArrowRight,
   Utensils,
-  Clock,
   Coffee,
   Wine,
+  CheckCircle2,
+  MessageSquare,
+  Clock,
 } from 'lucide-react';
 import { buildPageMetadata } from '../../src/config/seo';
-import {
-  HOTEL_CONFIG,
-  buildWhatsAppClickToChatUrl,
-} from '../../src/config/hotelConfig';
 import { SubpageLayout } from '../../src/components/SubpageLayout';
 import { WhatsAppBookingSection } from '../../src/components/WhatsAppBookingSection';
 import {
-  BAR_LOUNGE_FACTS,
-  BAR_LOUNGE_OPERATING_HOURS,
   DINING_FACTS,
   DINING_OPERATING_HOURS,
   VERIFIED_HOTEL_MENU_ITEMS,
+  BAR_LOUNGE_FACTS,
+  BAR_LOUNGE_OPERATING_HOURS,
 } from '../../src/data/hotel';
 
+import {
+  BRAND_DARK_BLUR_DATA_URL,
+  RESPONSIVE_IMAGE_SIZES,
+} from '../../src/lib/imageLoader';
+
+export const dynamic = 'force-static';
 export const metadata: Metadata = buildPageMetadata('dining');
 
 export default function DiningPage() {
-  const diningWhatsAppUrl = buildWhatsAppClickToChatUrl(
-    `Hello Hotel Shri Ram International, Anpara!\n\nI would like to enquire about dining / group meal arrangements at your in-house multicuisine restaurant and Platinum Cafe (Auri More, Anpara).`
-  );
-
   const menuCategories = Array.from(
     new Set(VERIFIED_HOTEL_MENU_ITEMS.map((item) => item.category))
   );
@@ -43,77 +38,43 @@ export default function DiningPage() {
       pageKey="dining"
       eyebrow="In-House Multicuisine Restaurant · Platinum Cafe · Hills Bar & Lounge"
       h1Title="Dining, Platinum Cafe & Hills Bar at Hotel Shri Ram International, Anpara"
-      introSummary="Experience freshly prepared North Indian, Tandoor, and Chinese vegetarian and non-vegetarian dining at our in-house multicuisine restaurant, ground-floor Platinum Cafe refreshments, in-room dining service, and the indoor Hills Bar & Lounge at Auri More, NH-75, Anpara."
+      introSummary="Enjoy freshly prepared vegetarian and non-vegetarian meals at our in-house multicuisine restaurant, ground-floor Platinum Cafe refreshments, in-room dining service, and our indoor Hills Bar & Lounge at Auri More, NH-75, Anpara."
     >
       <section className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]">
         <div className="sri-container space-y-10">
-          {/* Dining Operating Hours Bar (Driven by DINING_OPERATING_HOURS) */}
-          <div className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs shadow-2xs">
-            <div className="flex items-start gap-2.5">
-              <Coffee className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
+          {/* Top 2 Columns: Restaurant / Platinum Cafe + Hills Bar & Lounge */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            {/* In-House Restaurant & Ground-Floor Platinum Cafe */}
+            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
               <div>
-                <p className="font-semibold text-[#292522]">
-                  Morning Breakfast &amp; Cafe
-                </p>
-                <p className="text-[#5C554E] mt-0.5 tabular-nums">
-                  {DINING_OPERATING_HOURS.breakfast}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <Utensils className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-[#292522]">
-                  Lunch &amp; Dinner Service
-                </p>
-                <p className="text-[#5C554E] mt-0.5 tabular-nums">
-                  Lunch: {DINING_OPERATING_HOURS.lunch} · Dinner:{' '}
-                  {DINING_OPERATING_HOURS.dinner}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <Clock className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-[#292522]">
-                  Resident Room Service
-                </p>
-                <p className="text-[#5C554E] mt-0.5 tabular-nums">
-                  {DINING_OPERATING_HOURS.roomService}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <Wine className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-[#292522]">
-                  Hills Bar &amp; Lounge
-                </p>
-                <p className="text-[#5C554E] mt-0.5 tabular-nums">
-                  {BAR_LOUNGE_OPERATING_HOURS}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* 1. In-House Multicuisine Restaurant & Platinum Cafe */}
-            <article className="lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
-              <div>
-                <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
+                <div className="relative aspect-16/10 bg-[#292522]">
                   <Image
                     src="/assets/hotel/dining/platinum-cafe-entrance.jpg"
-                    alt="Ground-floor Platinum Cafe entrance canopy at Hotel Shri Ram International, Anpara"
-                    width={1536}
-                    height={1080}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    alt="Ground-floor Platinum Cafe canopy and hotel entrance at Hotel Shri Ram International, Anpara"
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    quality={76}
+                    placeholder="blur"
+                    blurDataURL={BRAND_DARK_BLUR_DATA_URL}
+                    sizes={RESPONSIVE_IMAGE_SIZES.twoColumnCard}
+                    className="object-cover"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
-                    Multicuisine Restaurant &amp; Platinum Cafe Frontage
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#292522]/85 text-[#F6F1E8] text-xs font-semibold">
+                    Restaurant &amp; Ground-Floor Platinum Cafe
                   </div>
                 </div>
-                <div className="p-5 sm:p-8 space-y-4">
+                <div className="p-5 sm:p-7 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[#5B202B] text-xs font-semibold uppercase tracking-wider">
+                      <Utensils className="w-4 h-4" />
+                      <span>In-House Multicuisine Dining &amp; Room Service</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#292522] bg-[#F6F1E8] px-2.5 py-1 rounded border border-[#E4D8C9]">
+                      <Clock className="w-3.5 h-3.5 text-[#5B202B]" />
+                      <span>07:30 AM – 10:30 PM</span>
+                    </span>
+                  </div>
                   <h2
                     className="text-fluid-card font-semibold text-[#292522]"
                     style={{
@@ -121,89 +82,81 @@ export default function DiningPage() {
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                     }}
                   >
-                    In-House Multicuisine Restaurant &amp; Platinum Cafe
+                    In-House Restaurant &amp; Ground-Floor Platinum Cafe
                   </h2>
-                  <p className="text-sm text-[#5C554E] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
                     {DINING_FACTS.restaurantFacility.ownerRequirementNote}{' '}
                     {DINING_FACTS.platinumCafeSignage.ownerRequirementNote}
                   </p>
-                  <div className="p-3.5 bg-[#F6F1E8] border border-[#E4D8C9] rounded-lg text-xs text-[#5C554E]">
-                    <strong className="text-[#292522]">
-                      Daily Meal &amp; Group Catering Service:
-                    </strong>{' '}
-                    {DINING_FACTS.breakfastAvailability.ownerRequirementNote}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#292522]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                  <ul className="space-y-2 text-xs text-[#292522] pt-1">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        North Indian, Tandoor &amp; Chinese Specialties
+                        <strong>In-House Restaurant:</strong> Breakfast{' '}
+                        {DINING_OPERATING_HOURS.breakfast} · Lunch{' '}
+                        {DINING_OPERATING_HOURS.lunch} · Dinner{' '}
+                        {DINING_OPERATING_HOURS.dinner}
                       </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Coffee className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        Ground-Floor Platinum Cafe Tea, Coffee &amp; Snacks
+                        <strong>Platinum Cafe (Ground Floor):</strong>{' '}
+                        {DINING_OPERATING_HOURS.platinumCafe}
                       </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        Fresh Vegetarian &amp; Non-Vegetarian Dishes
+                        <strong>Room Service:</strong>{' '}
+                        {DINING_OPERATING_HOURS.roomService}
                       </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                      <span>
-                        In-Room Dining &amp; Corporate Group Meal Plans
-                      </span>
-                    </div>
-                  </div>
+                    </li>
+                  </ul>
                 </div>
               </div>
-              <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 sm:px-7 pb-6 pt-2">
                 <a
                   href="#booking"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                  className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span>Reserve a Table / Group Meal</span>
-                </a>
-                <a
-                  href={diningWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
-                >
-                  <span>WhatsApp Dining Desk</span>
-                </a>
-                <a
-                  href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline tabular-nums"
-                >
-                  <Phone className="w-3.5 h-3.5 shrink-0" />
-                  <span>Call {HOTEL_CONFIG.contact.mobileDisplay}</span>
+                  <MessageSquare className="w-4 h-4 text-[#B8955E]" />
+                  <span>Submit Dining / Meal Enquiry</span>
                 </a>
               </div>
-            </article>
+            </div>
 
-            {/* 2. Hills Bar & Indoor Lounge */}
-            <article className="lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
+            {/* Hills Bar & Indoor Lounge */}
+            <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
               <div>
-                <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
+                <div className="relative aspect-16/10 bg-[#292522]">
                   <Image
                     src="/assets/hotel/dining/hills-bar-lounge.jpg"
-                    alt="Hills Bar and indoor lounge counter inside Hotel Shri Ram International, Anpara"
-                    width={2000}
-                    height={1325}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    alt="Hills Bar and indoor lounge area at Hotel Shri Ram International, Anpara"
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    quality={76}
+                    placeholder="blur"
+                    blurDataURL={BRAND_DARK_BLUR_DATA_URL}
+                    sizes={RESPONSIVE_IMAGE_SIZES.twoColumnCard}
+                    className="object-cover"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded bg-[#292522]/90 text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
-                    Hills Bar &amp; Indoor Lounge
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#292522]/85 text-[#F6F1E8] text-xs font-semibold">
+                    Indoor Hills Bar &amp; Lounge
                   </div>
                 </div>
-                <div className="p-5 sm:p-8 space-y-4">
+                <div className="p-5 sm:p-7 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[#5B202B] text-xs font-semibold uppercase tracking-wider">
+                      <Wine className="w-4 h-4" />
+                      <span>Indoor Bar &amp; Evening Lounge</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#292522] bg-[#F6F1E8] px-2.5 py-1 rounded border border-[#E4D8C9]">
+                      <Clock className="w-3.5 h-3.5 text-[#5B202B]" />
+                      <span>{BAR_LOUNGE_OPERATING_HOURS}</span>
+                    </span>
+                  </div>
                   <h2
                     className="text-fluid-card font-semibold text-[#292522]"
                     style={{
@@ -211,58 +164,49 @@ export default function DiningPage() {
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                     }}
                   >
-                    Hills Bar &amp; Indoor Lounge
+                    Hills Bar &amp; Indoor Lounge Area
                   </h2>
-                  <p className="text-sm text-[#5C554E] leading-relaxed">
-                    {BAR_LOUNGE_FACTS.directoryListedBarLounge.ownerRequirementNote}
-                  </p>
-                  <div className="p-3.5 bg-[#F6F1E8] border border-[#E4D8C9] rounded-lg text-xs text-[#5C554E]">
-                    <strong className="text-[#292522]">
-                      Lounge Atmosphere &amp; Service:
-                    </strong>{' '}
+                  <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
                     {BAR_LOUNGE_FACTS.hillsBarBrandAndOperation.ownerRequirementNote}
-                  </div>
-                  <div className="space-y-2.5 text-xs text-[#292522]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                  </p>
+                  <ul className="space-y-2 text-xs text-[#292522] pt-1">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        Illuminated Indoor Lounge Counter &amp; Seating
+                        Air-conditioned indoor bar counter and comfortable
+                        booth seating
                       </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        Paired with Tandoori &amp; Indo-Chinese Starters
+                        Ideal for evening relaxation for corporate and business
+                        travellers
                       </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
                       <span>
-                        Open {BAR_LOUNGE_OPERATING_HOURS}
+                        Direct service of appetizers and starters from our
+                        in-house kitchen
                       </span>
-                    </div>
-                  </div>
+                    </li>
+                  </ul>
                 </div>
               </div>
-              <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 sm:px-7 pb-6 pt-2">
                 <a
                   href="#booking"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                  className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
                 >
+                  <MessageSquare className="w-4 h-4 text-[#B8955E]" />
                   <span>Enquire with Reception</span>
                 </a>
-                <Link
-                  href="/facilities"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
-                >
-                  <span>Explore Banquet Catering</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
-            </article>
+            </div>
           </div>
 
-          {/* Data-Driven Restaurant & Platinum Cafe Menu Highlights (Editable in src/data/hotel/dining.ts) */}
+          {/* Restaurant & Platinum Cafe Menu Highlights */}
           <div className="p-5 sm:p-8 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl space-y-6 shadow-2xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4D8C9] pb-4">
               <div className="flex items-center gap-3">
@@ -270,24 +214,24 @@ export default function DiningPage() {
                   <Utensils className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2
+                  <h3
                     className="text-xl sm:text-2xl font-semibold text-[#292522]"
                     style={{
                       fontFamily:
                         "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                     }}
                   >
-                    Restaurant &amp; Platinum Cafe Culinary Highlights
-                  </h2>
-                  <p className="text-xs text-[#73745F]">
-                    Freshly Prepared North Indian, Tandoor, Chinese &amp;
-                    Refreshment Selections
+                    Restaurant &amp; Platinum Cafe Menu Highlights
+                  </h3>
+                  <p className="text-xs text-[#5C554E]">
+                    Popular vegetarian and non-vegetarian dishes prepared fresh
+                    at our in-house kitchen
                   </p>
                 </div>
               </div>
               <a
                 href="#booking"
-                className="min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors self-start sm:self-center"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors self-start sm:self-center"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
                 <span>Enquire for Group Meal / Buffet</span>
@@ -305,9 +249,9 @@ export default function DiningPage() {
                     className="p-4 sm:p-5 bg-[#F6F1E8]/75 border border-[#E4D8C9] rounded-xl flex flex-col justify-between space-y-3"
                   >
                     <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5B202B] pb-2 mb-3 border-b border-[#E4D8C9]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B202B] pb-2 mb-3 border-b border-[#E4D8C9]">
                         {cat}
-                      </h3>
+                      </h4>
                       <ul className="space-y-3">
                         {items.map((dish) => (
                           <li key={dish.id} className="space-y-0.5">
@@ -319,16 +263,16 @@ export default function DiningPage() {
                                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0 ${
                                   dish.dietaryType === 'VEG'
                                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                    : dish.dietaryType === 'NON_VEG'
-                                    ? 'bg-amber-50 text-amber-900 border border-amber-200'
-                                    : 'bg-[#FFFFFF] text-[#5B202B] border border-[#E4D8C9]'
+                                    : dish.dietaryType === 'CAFE'
+                                    ? 'bg-[#FFFFFF] text-[#5B202B] border border-[#E4D8C9]'
+                                    : 'bg-amber-50 text-amber-900 border border-amber-200'
                                 }`}
                               >
                                 {dish.dietaryType === 'VEG'
-                                  ? 'VEG'
-                                  : dish.dietaryType === 'NON_VEG'
-                                  ? 'NON-VEG'
-                                  : 'CAFE'}
+                                  ? 'Veg'
+                                  : dish.dietaryType === 'CAFE'
+                                  ? 'Cafe'
+                                  : 'Non-Veg'}
                               </span>
                             </div>
                             <p className="text-xs text-[#5C554E] leading-relaxed">

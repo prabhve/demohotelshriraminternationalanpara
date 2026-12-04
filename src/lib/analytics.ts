@@ -13,7 +13,8 @@ export type HotelConversionEventName =
   | 'directions_click'
   | 'get_directions_click'
   | 'email_click'
-  | 'gallery_engagement';
+  | 'gallery_engagement'
+  | 'room_category_select';
 
 export interface ConversionEventMeta {
   section?: string;
@@ -21,6 +22,8 @@ export interface ConversionEventMeta {
   phone_type?: string;
   room_category?: string;
   room_preference?: string;
+  room_id?: string;
+  room_label?: string;
   stay_purpose?: string;
   stay_nights?: number;
   nights_count?: number;

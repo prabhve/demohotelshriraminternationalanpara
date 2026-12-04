@@ -15,6 +15,7 @@ import {
 import { SubpageLayout } from '../../src/components/SubpageLayout';
 import { WhatsAppBookingSection } from '../../src/components/WhatsAppBookingSection';
 
+export const dynamic = 'force-static';
 export const metadata: Metadata = buildPageMetadata('contact');
 
 export default function ContactPage() {

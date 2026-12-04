@@ -857,7 +857,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         htmlFor="roomCategory"
                         className="block text-xs font-semibold text-[#292522] mb-1.5"
                       >
-                        Verified Room Category
+                        Room Category
                       </label>
                       <select
                         id="roomCategory"
@@ -1497,27 +1497,26 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
 
               <ul className="text-xs text-[#5C554E] space-y-2.5 leading-relaxed">
                 <li>
-                  1. <strong>Authentic Front-Desk Quotation:</strong> We never
-                  publish fabricated nightly tariffs or misleading discount
-                  timers. Live room rates and corporate or banquet quotes are
-                  shared directly by our Anpara reception team.
+                  1. <strong>Direct Front-Desk Quotation:</strong> Daily room
+                  rates and corporate or banquet quotes are shared directly by
+                  our Anpara reception desk based on your stay dates.
                 </li>
                 <li>
-                  2. <strong>Enquiry Acknowledgement vs. Confirmation:</strong>{' '}
+                  2. <strong>Enquiry Receipt &amp; Confirmation:</strong>{' '}
                   Submitting this form generates a unique enquiry reference and
-                  opens WhatsApp. A booking is confirmed only after reception
+                  opens WhatsApp. Reservations are confirmed once reception
                   verifies availability for your dates.
                 </li>
                 <li>
-                  3. <strong>Standard Check-In / Out Schedule:</strong>{' '}
+                  3. <strong>Check-In &amp; Check-Out Timings:</strong>{' '}
                   Standard Check-In is <strong>11:00 AM</strong> and Check-Out
-                  is <strong>11:30 AM</strong> (confirm early train arrivals
+                  is <strong>11:30 AM</strong> (early arrivals may be requested
                   with reception).
                 </li>
               </ul>
             </div>
 
-            {/* Verified Direct Reception Contact & Disambiguation Card */}
+            {/* Direct Reception Contact Card */}
             <div className="bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center gap-2 text-[#5B202B]">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -1557,18 +1556,6 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                     {HOTEL_CONFIG.contact.email}
                   </a>
                 </p>
-              </div>
-
-              <div className="p-3 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md text-[11px] text-[#5C554E] leading-relaxed">
-                <strong>Location Verification:</strong> Please ensure your
-                travel plans are for{' '}
-                <strong>
-                  Auri More, Near Police Station, NH-75, Anpara, Sonbhadra,
-                  Uttar Pradesh 231225
-                </strong>{' '}
-                (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M) —
-                independent of similarly named properties in Varanasi,
-                Coimbatore, or Lucknow.
               </div>
             </div>
           </div>

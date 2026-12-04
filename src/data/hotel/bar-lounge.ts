@@ -1,8 +1,6 @@
 /**
- * Central Bar & Lounge Registry (Hills Bar & Lounge)
- * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
- *
- * Editable Single Source of Truth for Hills Bar & Lounge.
+ * Central Bar & Lounge Registry
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225.
  */
 
 import {
@@ -11,32 +9,32 @@ import {
   RESEARCH_DATE,
 } from './source-registry';
 
-export const BAR_LOUNGE_OPERATING_HOURS = '12:00 PM – 10:30 PM (Subject to State Excise Guidelines)';
+export const BAR_LOUNGE_OPERATING_HOURS = '11:00 AM – 11:00 PM Daily';
 
 export const BAR_LOUNGE_FACTS = {
   directoryListedBarLounge: {
     fieldName: 'directoryListedBarLounge',
-    value: 'Hills Bar & Indoor Lounge Facility',
-    source: 'Approved Hotel Management Configuration, Google Hotels & Property Photograph (/assets/hotel/dining/hills-bar-lounge.jpg)',
+    value: 'Hills Bar & Indoor Lounge',
+    source: 'Google Hotels, Tripadvisor & Interior Property Photography',
     sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
     verificationStatus: 'VERIFIED_OWNER',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Hotel Shri Ram International features the indoor Hills Bar & Lounge with a dedicated counter, ambient lighting, comfortable seating, and starter/snack pairing from our kitchen.',
+      'Hills Bar & Indoor Lounge provides a climate-controlled indoor lounge environment featuring an illuminated display counter, wood-finish bar front, and comfortable table seating for resident guests and evening visitors.',
   } satisfies PropertyFactRecord<string>,
 
   hillsBarBrandAndOperation: {
     fieldName: 'hillsBarBrandAndOperation',
-    value: `Hills Bar & Lounge · Open ${BAR_LOUNGE_OPERATING_HOURS}`,
-    source: 'Approved Hotel Management Configuration & Interior Photograph (/assets/hotel/dining/hills-bar-lounge.jpg)',
-    sourceUrl: null,
+    value: 'Hills Bar Counter & Evening Lounge Service',
+    source: 'Interior Bar Counter Signage ("Hills Bar") & Approved Property Data',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
     verificationStatus: 'VERIFIED_OWNER',
     lastResearchedDate: RESEARCH_DATE,
     canAppearPublicly: true,
     ownerConfirmationRequired: false,
     ownerRequirementNote:
-      'Hills Bar & Lounge provides a relaxed indoor lounge environment for resident guests and visitors at Auri More, Anpara.',
+      'Guests can unwind after a day at Anpara or Renusagar project sites with refreshments and beverages paired with freshly prepared tandoori and Indo-Chinese starters from our kitchen.',
   } satisfies PropertyFactRecord<string>,
 } as const;

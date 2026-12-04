@@ -1,140 +1,232 @@
 {
-  "property": {
-    "name": "Hotel Shri Ram International",
-    "alternateName": "Hotel Sriram International",
-    "location": "Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India",
-    "coordinates": {
-      "lat": 24.2076875,
-      "lng": 82.7676875
-    }
+  "property": "Hotel Shri Ram International",
+  "location": "Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225",
+  "generatedAt": "2026-12-04T10:24:12.328Z",
+  "branding": {
+    "monogram": "/assets/hotel/branding/sri-monogram.svg",
+    "monogramBytes": 855
   },
-  "lastUpdated": "2026-11-27",
-  "authorizedLocalAssets": [
+  "totals": {
+    "imageCount": 7,
+    "duplicateImagesFound": 0,
+    "totalOriginalJpegBytes": 2400571,
+    "totalOptimizedJpegBytes": 918096,
+    "totalWebpBytes": 601724,
+    "totalAvifBytes": 628348,
+    "totalThumbBytes": 141990,
+    "totalJpegBytesSaved": 1482475,
+    "totalJpegReductionPercent": 61.8
+  },
+  "images": [
     {
-      "filename": "hotel-exterior-main.jpg",
-      "localPath": "/assets/hotel/exterior/hotel-exterior-main.jpg",
+      "id": "hotel-facade-banner",
+      "canonicalPath": "/assets/hotel/exterior/hotel-facade-banner.jpg",
       "category": "exterior",
-      "actualSubject": "Full three-storey exterior photograph of Hotel Shri Ram International at Auri More, Anpara showing HOTEL SRIRAM INTERNATIONAL top fascia, four arched glass windows, ground-floor PLATINUM CAFE entrance canopy, and forecourt gate",
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670824/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Overview.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "1536x2560"
+      "role": "Primary Hero LCP Image & About Exterior Showcase",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "f4482b866244d1ca41f8e8f8421fe37ab27c9043ee9540c013141e267e5a13e4",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1480
+      },
+      "optimizedDimensions": {
+        "width": 1440,
+        "height": 1388
+      },
+      "bytes": {
+        "originalJpeg": 425718,
+        "optimizedJpeg": 185163,
+        "webpDerivative": 113418,
+        "avifDerivative": 125972,
+        "thumbnailWebp480w": 21224,
+        "jpegBytesSaved": 240555,
+        "jpegReductionPercent": 56.5
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/hotel-facade-banner.webp",
+        "avif": "/assets/hotel/optimized/hotel-facade-banner.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/hotel-facade-banner-thumb.webp"
+      }
     },
     {
-      "filename": "hotel-facade-banner.jpg",
-      "localPath": "/assets/hotel/exterior/hotel-facade-banner.jpg",
+      "id": "hotel-exterior-main",
+      "canonicalPath": "/assets/hotel/exterior/hotel-exterior-main.jpg",
       "category": "exterior",
-      "actualSubject": "Framed architectural facade photograph showing HOTEL SRIRAM INTERNATIONAL 3D signage, arched windows, and PLATINUM CAFE entrance signage at Auri More, Anpara",
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670824/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Overview.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "1536x1480"
+      "role": "Gallery Full Three-Storey Highway Facade",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "57fbc97461b17d92ccbf3f128b44ae1157ecd66c5eaf8a1a5b739dfeafaf8f01",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 2560
+      },
+      "optimizedDimensions": {
+        "width": 1200,
+        "height": 2000
+      },
+      "bytes": {
+        "originalJpeg": 654285,
+        "optimizedJpeg": 199460,
+        "webpDerivative": 126994,
+        "avifDerivative": 132722,
+        "thumbnailWebp480w": 32770,
+        "jpegBytesSaved": 454825,
+        "jpegReductionPercent": 69.5
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/hotel-exterior-main.webp",
+        "avif": "/assets/hotel/optimized/hotel-exterior-main.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/hotel-exterior-main-thumb.webp"
+      }
     },
     {
-      "filename": "platinum-cafe-tripadvisor.jpg",
-      "localPath": "/assets/hotel/reception/platinum-cafe-tripadvisor.jpg",
-      "category": "reception",
-      "actualSubject": "Street-level photograph of Hotel Shri Ram International showing cream and maroon fascia, four arched glass windows, ground-floor PLATINUM CAFE canopy, and wrought-iron entrance gate at Auri More, Anpara",
-      "originalSourceUrl": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/27/d2/73/getlstd-property-photo.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "768x868"
-    },
-    {
-      "filename": "hotel-entrance-platinum-cafe.jpg",
-      "localPath": "/assets/hotel/gallery/hotel-entrance-platinum-cafe.jpg",
-      "category": "gallery",
-      "actualSubject": "Gallery photograph of Hotel Shri Ram International facade and Platinum Cafe entrance at Auri More, Anpara",
-      "originalSourceUrl": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/27/d2/73/getlstd-property-photo.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "768x868"
-    },
-    {
-      "filename": "platinum-cafe-entrance.jpg",
-      "localPath": "/assets/hotel/dining/platinum-cafe-entrance.jpg",
-      "category": "dining",
-      "actualSubject": "Ground-floor hotel entrance canopy displaying PLATINUM CAFE metal signage, red entrance pillar, main glass doors, and landscaped forecourt at Auri More, Anpara",
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670824/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Overview.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "1536x1080"
-    },
-    {
-      "filename": "guest-room-main.jpg",
-      "localPath": "/assets/hotel/rooms/guest-room-main.jpg",
+      "id": "guest-room-main",
+      "canonicalPath": "/assets/hotel/rooms/guest-room-main.jpg",
       "category": "rooms",
-      "actualSubject": "Actual guest room interior at Hotel Sriram International, Anpara featuring double bed, wooden window with security grilles, bedside intercom telephone, and television",
-      "originalSourceUrl": "https://ak-d.tripcdn.com/images/220n1b000001bdogiBEE8_R_960_660_R5_D.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "960x660"
+      "role": "Hero Slide 2 & Accommodation Room Showcase",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "707e5bfb91f729405841585b7685159afb6208e421051a184b31565d5e5fc900",
+      "originalDimensions": {
+        "width": 960,
+        "height": 660
+      },
+      "optimizedDimensions": {
+        "width": 960,
+        "height": 660
+      },
+      "bytes": {
+        "originalJpeg": 100066,
+        "optimizedJpeg": 91044,
+        "webpDerivative": 66884,
+        "avifDerivative": 65673,
+        "thumbnailWebp480w": 16946,
+        "jpegBytesSaved": 9022,
+        "jpegReductionPercent": 9
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/guest-room-main.webp",
+        "avif": "/assets/hotel/optimized/guest-room-main.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/guest-room-main-thumb.webp"
+      }
     },
     {
-      "filename": "hills-bar-lounge.jpg",
-      "localPath": "/assets/hotel/dining/hills-bar-lounge.jpg",
+      "id": "banquet-conference-hall",
+      "canonicalPath": "/assets/hotel/facilities/banquet-conference-hall.jpg",
+      "category": "banquet",
+      "role": "Hero Slide 3 & Indoor Banquet / Conference Hall Showcase",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "c60d19065f6e79c11c3c655ae1e33622efedc6cdbd757b041b666c71ce5ca0fd",
+      "originalDimensions": {
+        "width": 2560,
+        "height": 1536
+      },
+      "optimizedDimensions": {
+        "width": 1600,
+        "height": 960
+      },
+      "bytes": {
+        "originalJpeg": 573853,
+        "optimizedJpeg": 122587,
+        "webpDerivative": 77060,
+        "avifDerivative": 87454,
+        "thumbnailWebp480w": 12900,
+        "jpegBytesSaved": 451266,
+        "jpegReductionPercent": 78.6
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/banquet-conference-hall.webp",
+        "avif": "/assets/hotel/optimized/banquet-conference-hall.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/banquet-conference-hall-thumb.webp"
+      }
+    },
+    {
+      "id": "platinum-cafe-entrance",
+      "canonicalPath": "/assets/hotel/dining/platinum-cafe-entrance.jpg",
       "category": "dining",
-      "actualSubject": "Actual interior photograph of the on-site Hills Bar & Lounge counter and illuminated display shelves inside Hotel Shri Ram International, Anpara",
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670822/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Hills_bar.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "2000x1325"
+      "role": "Hero Slide 4 & In-House Restaurant / Platinum Cafe Showcase",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "781a82211dcaa4e93e6d2c205fb7156456729d63f7cd0171a4d3f56a75c3c733",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1080
+      },
+      "optimizedDimensions": {
+        "width": 1439,
+        "height": 1012
+      },
+      "bytes": {
+        "originalJpeg": 297746,
+        "optimizedJpeg": 122617,
+        "webpDerivative": 81018,
+        "avifDerivative": 82877,
+        "thumbnailWebp480w": 16476,
+        "jpegBytesSaved": 175129,
+        "jpegReductionPercent": 58.8
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/platinum-cafe-entrance.webp",
+        "avif": "/assets/hotel/optimized/platinum-cafe-entrance.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/platinum-cafe-entrance-thumb.webp"
+      }
     },
     {
-      "filename": "banquet-conference-hall.jpg",
-      "localPath": "/assets/hotel/facilities/banquet-conference-hall.jpg",
-      "category": "facilities",
-      "actualSubject": "Actual interior photograph of the indoor banquet and event hall inside Hotel Shri Ram International, Anpara",
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670828/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Banquet.jpg",
-      "permissionStatus": "VERIFIED_PROPERTY_CATALOG_PHOTO",
-      "dimensions": "2560x1536"
+      "id": "hills-bar-lounge",
+      "canonicalPath": "/assets/hotel/dining/hills-bar-lounge.jpg",
+      "category": "dining",
+      "role": "Hero Slide 5 & Hills Bar / Lounge Showcase",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "43345b8282ff3f5f1538415a766e949110b4d102d3f06b66fa61d97894657590",
+      "originalDimensions": {
+        "width": 2048,
+        "height": 1361
+      },
+      "optimizedDimensions": {
+        "width": 1440,
+        "height": 957
+      },
+      "bytes": {
+        "originalJpeg": 236190,
+        "optimizedJpeg": 111083,
+        "webpDerivative": 74378,
+        "avifDerivative": 75822,
+        "thumbnailWebp480w": 14718,
+        "jpegBytesSaved": 125107,
+        "jpegReductionPercent": 53
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/hills-bar-lounge.webp",
+        "avif": "/assets/hotel/optimized/hills-bar-lounge.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/hills-bar-lounge-thumb.webp"
+      }
     },
     {
-      "filename": "sri-monogram.svg",
-      "localPath": "/assets/hotel/branding/sri-monogram.svg",
-      "category": "branding",
-      "actualSubject": "Tasteful typographic monogram wordmark for Hotel Shri Ram International, Anpara",
-      "originalSourceUrl": "local-first-party-wordmark",
-      "permissionStatus": "AUTHORIZED_FIRST_PARTY",
-      "dimensions": "512x512"
-    }
-  ],
-  "rejectedUnverifiedCatalogAssets": [
-    {
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670823/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Executive_room.jpg",
-      "reason": "Excluded after visual inspection: generic Western hotel room photo that does not match actual Anpara building interior."
-    },
-    {
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670829/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Suite_room.jpg",
-      "reason": "Excluded after visual inspection: generic Western hotel suite photo."
-    },
-    {
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670827/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Platinum_suite.jpg",
-      "reason": "Excluded after visual inspection: shows US electrical outlets and Western radiator unit."
-    },
-    {
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670824/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/Orchid-banquet-hall.jpg",
-      "reason": "Excluded after visual inspection: generic ballroom photo that does not match the actual pillars in Banquet.jpg."
-    },
-    {
-      "originalSourceUrl": "https://imgcld.yatra.com/ytimages/image/upload/v1438670828/Domestic%20Hotels/Hotels_Anpara/Hotel%20Shri%20Ram%20International/parking.jpg",
-      "reason": "Excluded after visual inspection: returns Yatra 'No Image Found' placeholder."
-    }
-  ],
-  "pendingOwnerAuthorizationAssets": [
-    {
-      "targetLocalPath": "/assets/hotel/reception/hotel-reception-main.webp",
-      "sourceUrl": "https://www.justdial.com/Sonbhadra/Hotel-Sriram-International-Anpara/9999P5445-5445-170715150234-C5B4_BZDET/photos",
+      "id": "platinum-cafe-tripadvisor",
+      "canonicalPath": "/assets/hotel/reception/platinum-cafe-tripadvisor.jpg",
       "category": "reception",
-      "actualSubject": "Front desk reception counter and lobby fireplace area",
-      "permissionStatus": "PENDING_OWNER_APPROVAL_HTTP_403_PROTECTED"
-    },
-    {
-      "targetLocalPath": "/assets/hotel/rooms/additional-room-categories.webp",
-      "sourceUrl": "https://www.justdial.com/Sonbhadra/Hotel-Sriram-International-Anpara/9999P5445-5445-170715150234-C5B4_BZDET/photos",
-      "category": "rooms",
-      "actualSubject": "Additional room interior angles and attached bathroom photographs",
-      "permissionStatus": "PENDING_OWNER_APPROVAL_HTTP_403_PROTECTED"
-    },
-    {
-      "targetLocalPath": "/assets/hotel/food/multicuisine-dishes.webp",
-      "sourceUrl": "https://www.justdial.com/Sonbhadra/Hotel-Sriram-International-Anpara/9999P5445-5445-170715150234-C5B4_BZDET/photos",
-      "category": "food",
-      "actualSubject": "User and directory uploads of North Indian restaurant dishes on Justdial (~46 photos)",
-      "permissionStatus": "PENDING_OWNER_APPROVAL_THIRD_PARTY_UPLOADS"
+      "role": "Hero Slide 6 & Three-Storey Elevation / Forecourt Gate",
+      "duplicateStatus": "UNIQUE_CANONICAL_SOURCE",
+      "originalSha256": "590ce193bf2f5be7052a8203ba5804bf06af6cc7788c2fe981fb9e741df283c2",
+      "originalDimensions": {
+        "width": 768,
+        "height": 874
+      },
+      "optimizedDimensions": {
+        "width": 768,
+        "height": 874
+      },
+      "bytes": {
+        "originalJpeg": 112713,
+        "optimizedJpeg": 86142,
+        "webpDerivative": 61972,
+        "avifDerivative": 57828,
+        "thumbnailWebp480w": 26956,
+        "jpegBytesSaved": 26571,
+        "jpegReductionPercent": 23.6
+      },
+      "derivatives": {
+        "webp": "/assets/hotel/optimized/platinum-cafe-tripadvisor.webp",
+        "avif": "/assets/hotel/optimized/platinum-cafe-tripadvisor.avif",
+        "thumbnailWebp": "/assets/hotel/thumbnails/platinum-cafe-tripadvisor-thumb.webp"
+      }
     }
   ]
 }
