@@ -64,7 +64,7 @@ p {
 
 /* Fluid Container & Section Layout System */
 .sri-container {
-  width: min(100% - 2 * var(--fluid-gutter), 84rem);
+  width: min(100% - 2 * var(--fluid-gutter), 90rem);
   margin-inline: auto;
 }
 

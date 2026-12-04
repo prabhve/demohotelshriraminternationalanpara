@@ -87,27 +87,37 @@ export default function HomePage() {
       />
 
       {/* Top Hospitality Bar (--sri-topbar-h) */}
-      <div className="sri-first-screen-topbar bg-[#292522] text-[#F6F1E8] text-[11px] sm:text-xs border-b border-[#B8955E]/30 safe-top">
+      <div className="sri-first-screen-topbar bg-gradient-to-r from-[#3D121B] via-[#541C27] to-[#3D121B] text-[#FAF6F0] text-[11px] sm:text-xs border-b border-[#C8A66E]/45 safe-top">
         <div className="sri-container h-full py-1.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#E8DDD0] min-w-0">
-            <MapPin className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
-            <span className="truncate">
-              Auri More, Near Police Station, NH-75, Anpara, Sonbhadra – 231225
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF6F0]/95 min-w-0">
+              <MapPin className="w-3.5 h-3.5 text-[#E5C68E] shrink-0" />
+              <span className="truncate">
+                Auri More, Near Police Station, NH-75, Anpara, Sonbhadra – 231225
+              </span>
             </span>
-          </span>
+            <span className="hidden lg:inline text-[#E5C68E]/45">·</span>
+            <span className="hidden lg:inline text-[11px] text-[#E5C68E] font-semibold whitespace-nowrap">
+              Plus Code: 6Q59+33M
+            </span>
+          </div>
 
           <div className="flex items-center gap-3 sm:gap-4 ml-auto shrink-0">
+            <span className="hidden md:inline text-[10px] uppercase tracking-[0.16em] text-[#E5C68E] font-semibold">
+              24×7 Front Desk
+            </span>
+            <span className="text-[#E5C68E]/35 hidden md:inline">|</span>
             <a
               href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#B8955E] transition-colors font-semibold tabular-nums py-0.5"
+              className="inline-flex items-center gap-1.5 text-[#FAF6F0] hover:text-[#E5C68E] transition-colors font-semibold tabular-nums py-0.5"
             >
-              <Phone className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-[#E5C68E] shrink-0" />
               <span>{HOTEL_CONFIG.contact.mobileDisplay}</span>
             </a>
-            <span className="text-[#B8955E]/40 hidden sm:inline">|</span>
+            <span className="text-[#E5C68E]/35 hidden sm:inline">|</span>
             <a
               href={`tel:${HOTEL_CONFIG.contact.landlineTel}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[#E8DDD0] hover:text-[#B8955E] transition-colors tabular-nums py-0.5"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[#FAF6F0]/90 hover:text-[#E5C68E] transition-colors font-medium tabular-nums py-0.5"
             >
               <span>{HOTEL_CONFIG.contact.landlineDisplay}</span>
             </a>
