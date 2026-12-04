@@ -14,6 +14,7 @@ import {
   buildWhatsAppClickToChatUrl,
 } from '../../src/config/hotelConfig';
 import { SubpageLayout } from '../../src/components/SubpageLayout';
+import { WhatsAppBookingSection } from '../../src/components/WhatsAppBookingSection';
 
 export const metadata: Metadata = buildPageMetadata('facilities');
 
@@ -84,13 +85,19 @@ export default function FacilitiesPage() {
 
               <div className="pt-4 border-t border-[#E4D8C9] flex flex-wrap items-center gap-3">
                 <a
-                  href={banquetWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#booking"
                   className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] text-xs font-semibold rounded-md transition-colors"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-[#B8955E]" />
-                  <span>Enquire About Banquet Hall</span>
+                  <span>Enquire About Banquet</span>
+                </a>
+                <a
+                  href={banquetWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#5B202B] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors"
+                >
+                  <span>Request an Event Quotation</span>
                 </a>
                 <a
                   href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
@@ -140,16 +147,18 @@ export default function FacilitiesPage() {
             <p className="text-xs sm:text-sm text-[#292522] font-medium">
               Planning a corporate stay or family event at Auri More, Anpara?
             </p>
-            <Link
-              href="/contact"
+            <a
+              href="#booking"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
             >
-              <span>Proceed to Reservation &amp; Contact Desk</span>
+              <span>Request an Event Quotation Below</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
+
+      <WhatsAppBookingSection lang="en" initialEnquiryType="BANQUET_EVENT" />
     </SubpageLayout>
   );
 }

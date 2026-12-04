@@ -1,0 +1,965 @@
+# COMPLETE HOTEL WEBSITE TRANSFORMATION
+# FULL-STACK NEXT.JS DEVELOPMENT, EMAIL AUTOMATION, WHATSAPP ENQUIRIES, PREMIUM UI/UX, SEO, AEO, GEO AND LLMO
+
+PROJECT:
+Hotel Shri Ram International — Anpara, Sonbhadra, Uttar Pradesh.
+
+LIVE REFERENCE:
+https://demohotelshriraminternationalanpara.vercel.app/
+
+EXISTING PROJECT:
+An uploaded Next.js application codebase.
+
+YOU MUST WORK ON THE EXISTING PROJECT.
+
+This is a complete professional website improvement and functional backend implementation task.
+
+You are acting as:
+
+- Senior Next.js architect.
+- Full-stack software engineer.
+- Premium hospitality website designer.
+- UI/UX specialist.
+- Backend and API engineer.
+- Email automation engineer.
+- WhatsApp enquiry integration specialist.
+- Technical SEO architect.
+- Local SEO and AI search specialist.
+- Performance and security engineer.
+
+My goal is to turn the existing project into an outstanding, trustworthy, premium and fully functional digital platform for Hotel Shri Ram International.
+
+Do not merely generate suggestions or an audit report.
+
+Inspect the uploaded source code and make the actual changes throughout the existing application.
+
+==================================================
+PART 1 — STRICT PROJECT AND ARCHITECTURE REQUIREMENTS
+==================================================
+
+The existing project is built with Next.js App Router.
+
+Detected project stack includes:
+
+- Next.js 16.x.
+- React 19.x.
+- TypeScript.
+- Tailwind CSS 4.x.
+- Next.js Image.
+- Next.js Metadata API.
+
+Preserve the existing Next.js architecture.
+
+DO NOT:
+- Convert the project to Vite.
+- Create a separate React project.
+- Replace App Router unnecessarily.
+- Break existing routes.
+- Delete useful working components.
+- Create a parallel application.
+
+Inspect the actual current package versions before making dependency changes.
+
+Maintain:
+- Server Components by default.
+- Client Components only when interactivity is required.
+- Server-only API credentials.
+- Reusable UI components.
+- Centralized business configuration.
+- Strong TypeScript types.
+- Maintainable modular structure.
+- Vercel-compatible Next.js deployment.
+
+First inspect the entire existing codebase, identify all issues and then directly implement the improvements.
+
+==================================================
+PART 2 — FIX BUSINESS DATA AND SOURCE-OF-TRUTH ARCHITECTURE
+==================================================
+
+The project already contains:
+
+- src/config/hotelConfig.ts
+- src/config/business-facts.ts
+- src/config/hotel.ts
+- src/config/seo.ts
+
+Do not create conflicting copies of the same hotel information.
+
+Establish ONE central business configuration and one fact-verification system.
+
+The identity must remain:
+
+Hotel Shri Ram International
+Auri More, Near Police Station, NH-75,
+Anpara, Sonbhadra,
+Uttar Pradesh 231225, India.
+
+Coordinates:
+24.2076875, 82.7676875.
+
+Important identity restriction:
+
+Do not confuse this property with similarly named hotels in Varanasi or any other city.
+
+Use verification statuses:
+
+VERIFIED
+PENDING OWNER CONFIRMATION
+UNAVAILABLE
+
+Do not publish unconfirmed information as fact.
+
+The current verification registry identifies the primary mobile, WhatsApp, landline and reception email as pending owner confirmation.
+
+Confirm these with hotel management before activating production communication.
+
+Verify:
+- Actual active WhatsApp number.
+- Reception mobile.
+- Landline.
+- Monitored reception email.
+- Guest room count.
+- Actual room types.
+- Room occupancy limits.
+- Check-in and checkout times.
+- Air-conditioning and other amenities.
+- Wi-Fi and room service.
+- Current dining availability.
+- Whether Platinum Cafe is hotel-operated or an independent tenant.
+- Hills Bar & Lounge operational status.
+- Banquet facilities and capacities.
+- Dining hours.
+- Menu.
+- Current prices.
+- Station transfer availability.
+- Corporate billing support.
+
+If a value is still pending, do not manufacture it.
+
+Create an OWNER_CONFIRMATION_REQUIRED.md report.
+
+Ensure that the frontend, metadata, structured data, booking form and WhatsApp messages all use consistent verified information.
+
+==================================================
+PART 3 — REBUILD THE ENQUIRY AND BOOKING ARCHITECTURE
+==================================================
+
+THIS IS THE HIGHEST-PRIORITY FUNCTIONAL REQUIREMENT.
+
+The current project has a client-side WhatsApp form but no actual email-sending backend.
+
+Implement a proper, secure server-side enquiry system.
+
+Create:
+
+app/api/enquiries/route.ts
+
+Use the Next.js App Router POST Route Handler.
+
+The API should accept validated enquiry information and handle the email workflow securely.
+
+Keep the system lightweight.
+
+A database is not necessary for the initial enquiry workflow.
+
+Do not provision Firebase, Firestore, Cloud SQL or other unnecessary databases.
+
+Use a central typed enquiry schema.
+
+Support these enquiry categories:
+
+1. ROOM_BOOKING.
+2. DINING_ENQUIRY.
+3. CAFE_ENQUIRY, only if confirmed.
+4. BANQUET_EVENT.
+5. CORPORATE_STAY.
+6. GENERAL_CONTACT.
+
+All website enquiry forms must use the same central server-side processing architecture.
+
+The API must:
+- Validate all fields server-side.
+- Sanitize user input.
+- Reject malformed requests.
+- Limit request body size.
+- Validate the allowed enquiry type.
+- Generate a unique enquiry reference.
+- Protect against spam and abuse.
+- Avoid exposing server errors.
+- Avoid storing unnecessary personal data.
+- Return a clear and typed response.
+
+Use an established schema validation library such as Zod if required.
+
+==================================================
+PART 4 — OPTIONAL EMAIL AND AUTOMATIC ACKNOWLEDGEMENT
+==================================================
+
+This is a mandatory business requirement.
+
+The customer's email field must be OPTIONAL.
+
+Do not make email mandatory anywhere.
+
+If a customer provides a valid email address:
+
+1. Accept and validate the email.
+2. Submit the enquiry to the backend.
+3. Send a professional automatic acknowledgement email to the customer.
+4. Include a unique enquiry reference.
+5. Include the enquiry summary.
+6. Include the hotel name and verified contact information.
+7. Explain that the enquiry has been received.
+8. Explain that reception will separately verify availability and applicable tariffs.
+9. Include an appropriate WhatsApp/contact action.
+
+If the customer leaves email blank:
+
+- Do not ask them to enter an email.
+- Do not reject the form.
+- Do not attempt to send an acknowledgement email.
+- Continue the WhatsApp enquiry workflow normally.
+
+A hotel notification email should also be sent to the configured reception/management email when available.
+
+Keep guest acknowledgement and hotel notification as separate email operations.
+
+IMPORTANT:
+
+An acknowledgement email is NOT a confirmed reservation.
+
+Use wording such as:
+
+"Your enquiry has been received. Our reception team will review your request and contact you regarding availability and applicable rates."
+
+Never write:
+
+"Your room is confirmed."
+
+unless an actual inventory and reservation-confirmation system has been connected and the reservation has genuinely been confirmed.
+
+## Email service architecture
+
+Use a suitable production email provider such as Resend or a properly authenticated SMTP service.
+
+Prefer a server-side provider integration.
+
+Never:
+- Put email API keys in browser code.
+- Put secrets in NEXT_PUBLIC environment variables.
+- Expose SMTP passwords.
+- Use mailto as an automatic email solution.
+- Pretend a successful form submission means an email was sent.
+
+Suggested environment variables:
+
+RESEND_API_KEY=
+EMAIL_FROM=
+HOTEL_BOOKING_NOTIFICATION_EMAIL=
+
+EMAIL_FROM should use an email address on a domain that has been verified with the email provider.
+
+Configure required DNS authentication, including SPF and DKIM, as required by the provider.
+
+The hotel notification email must be separately confirmed by management.
+
+The current public-directory email must not automatically be assumed to be the verified reception inbox.
+
+If the provider is not configured:
+- The API must report emailStatus as NOT_CONFIGURED.
+- Do not falsely claim delivery.
+- Keep the WhatsApp workflow functional.
+- Explain which owner setup is pending.
+
+If sending the guest acknowledgement fails:
+- Do not lose the enquiry.
+- Do not block the WhatsApp journey.
+- Return an honest email status.
+- Provide a retry/contact fallback where appropriate.
+
+If the customer has not supplied an email:
+- Return emailStatus as SKIPPED_NO_CUSTOMER_EMAIL.
+
+Use branded, responsive HTML email templates.
+
+Create separate templates for:
+- Customer enquiry acknowledgement.
+- Hotel reception enquiry notification.
+
+The email design should use the hotel's ivory, burgundy, charcoal and antique-gold visual identity.
+
+==================================================
+PART 5 — SECURE ENVIRONMENT CONFIGURATION
+==================================================
+
+Use server-only environment variables.
+
+Example:
+
+RESEND_API_KEY=
+EMAIL_FROM=
+HOTEL_BOOKING_NOTIFICATION_EMAIL=
+
+NEXT_PUBLIC_HOTEL_WHATSAPP_NUMBER=
+NEXT_PUBLIC_SITE_URL=
+
+Do not put secret email provider credentials under NEXT_PUBLIC_.
+
+Update .env.example with blank placeholders and clear setup instructions.
+
+Do not hardcode real API keys.
+
+Do not commit production secrets.
+
+Update Vercel deployment documentation explaining exactly which environment variables are required.
+
+==================================================
+PART 6 — DIRECT WHATSAPP OPENING AFTER SUBMISSION
+==================================================
+
+The existing form currently prepares a WhatsApp message and requires the customer to click another button.
+
+Improve this behaviour.
+
+NEW REQUIRED USER JOURNEY:
+
+1. Customer fills the form.
+2. Customer clicks Submit Enquiry.
+3. Frontend validates all details.
+4. Backend receives and validates the enquiry.
+5. Enquiry reference is generated.
+6. Optional customer email acknowledgement is sent if email exists.
+7. Hotel notification is sent where configured.
+8. WhatsApp opens directly with a complete pre-filled message.
+
+Use the actual verified hotel WhatsApp number from the centralized configuration.
+
+The URL must use the WhatsApp Click-to-Chat format:
+
+https://wa.me/COUNTRY_CODE_NUMBER?text=ENCODED_MESSAGE
+
+Ensure correct encoding.
+
+Handle browser pop-up blocking carefully.
+
+Where needed:
+- Open a temporary tab synchronously within the customer's actual click event.
+- Complete the backend request.
+- Navigate the opened tab to the generated WhatsApp URL.
+- If the popup is blocked, show a visible fallback Open in WhatsApp button.
+- Do not lose the form values or message.
+
+Do not claim that wa.me sends the message automatically.
+
+The customer must still press Send inside WhatsApp.
+
+Explain this clearly in the interface.
+
+IMPORTANT:
+
+If email delivery fails, WhatsApp should still open.
+
+Email failure must never silently destroy a valid customer enquiry.
+
+==================================================
+PART 7 — PROFESSIONAL WHATSAPP MESSAGE GENERATION
+==================================================
+
+Create separate message templates for each enquiry category.
+
+Each message must be readable by the hotel reception team.
+
+Do not send an unstructured paragraph or excessive technical data.
+
+Every message should contain:
+
+HOTEL SHRI RAM INTERNATIONAL — NEW WEBSITE ENQUIRY
+
+Enquiry Reference:
+[Unique ID]
+
+Enquiry Type:
+[Room / Dining / Cafe / Banquet / Corporate / General]
+
+Customer Name:
+[Full Name]
+
+Contact Number:
+[Phone]
+
+Customer Email:
+[Email, only when provided]
+
+Then add relevant enquiry details.
+
+### Room booking message
+
+- Selected room category.
+- Check-in date.
+- Check-out date.
+- Number of nights.
+- Adults.
+- Children.
+- Number of rooms.
+- Stay purpose.
+- Additional requests.
+- Tariff request or configured quote.
+
+### Dining / Cafe message
+
+Only provide dining/table booking functionality supported by management.
+
+Include:
+- Customer name.
+- Phone.
+- Date.
+- Requested time.
+- Number of guests.
+- Dining enquiry or table preference.
+- Special dietary requests.
+
+Do not invent menus, cuisine or restaurant operating timings.
+
+### Banquet / Event message
+
+Include:
+- Event type.
+- Event date.
+- Expected guest count.
+- Preferred venue.
+- Requested duration.
+- Catering requirement, if offered.
+- Decoration requirement, if offered.
+- Budget range, if optional.
+- Additional requirements.
+
+Only activate venue and service choices confirmed by management.
+
+### Corporate enquiry
+
+Include:
+- Company name, if applicable.
+- Contact person.
+- Phone.
+- Email, optional.
+- Stay dates.
+- Expected rooms.
+- Expected guests.
+- Billing requirements.
+- GST invoice requirement, if supported.
+- Special arrangements.
+
+### General contact
+
+Include:
+- Customer identity.
+- Phone.
+- Optional email.
+- Message.
+- Requested follow-up.
+
+Every category must produce a properly tailored message.
+
+==================================================
+PART 8 — REAL PRICES AND TARIFF CONFIGURATION
+==================================================
+
+The existing project correctly avoids inventing room tariffs.
+
+Preserve this principle.
+
+There is currently no verified public tariff table.
+
+Create a central optional pricing configuration for future owner updates.
+
+Potential data structure:
+
+- Service ID.
+- Service name.
+- Room/venue category.
+- Amount.
+- Currency.
+- Pricing unit.
+- Per room/per night or other pricing basis.
+- Taxes included or excluded.
+- Additional fees.
+- Valid from.
+- Valid until.
+- Availability rules, only if a real inventory integration exists.
+
+Use INR.
+
+Do not hardcode made-up tariffs.
+
+If official prices are unavailable:
+- Do not display fake price cards.
+- Show "Enquire for Current Tariff".
+- WhatsApp message must ask reception to provide the current quotation.
+
+If actual approved pricing is entered later:
+- Show the correct unit price.
+- Calculate totals correctly.
+- Include applicable taxes only as confirmed.
+- Display the quotation validity.
+- Include the calculation in the WhatsApp and email summaries.
+
+Do not invent GST-inclusive totals or additional fees.
+
+==================================================
+PART 9 — ROOM-LEVEL ENQUIRY EXPERIENCE
+==================================================
+
+The existing accommodation section contains three room preference cards.
+
+Correct its business meaning.
+
+"Corporate & Power-Project Visit Stay" and "Family & Multi-Room Group Stay" are stay purposes, NOT actual room categories.
+
+Do not display them as different physical room types.
+
+Use the actual verified guest room category.
+
+Where only one actual room category is known, display one accurately named room type.
+
+Add separate enquiry-purpose selections:
+
+- Individual Stay.
+- Family Stay.
+- Business / Corporate Stay.
+- Group Stay.
+- Event Stay.
+
+If a customer clicks a room card:
+
+1. Preserve the selected room category.
+2. Open the appropriate enquiry form.
+3. Automatically prefill the selected room.
+4. Preserve the customer's selected dates and guest count.
+5. Generate the correct WhatsApp message.
+
+Do not use exterior building photographs as room interior images.
+
+Use actual room photographs only.
+
+==================================================
+PART 10 — CAFE, DINING AND BANQUET CUSTOMER EXPERIENCE
+==================================================
+
+The business has property references to Platinum Cafe, Hills Bar & Lounge, multicuisine dining and a banquet hall.
+
+But current operation, ownership and service terms need management confirmation.
+
+Create configuration flags and owner-managed service data.
+
+For example:
+- diningEnabled.
+- cafeEnabled.
+- barLoungeEnabled.
+- banquetEnabled.
+- diningReservationsEnabled.
+- eventEnquiriesEnabled.
+
+Only expose features that are confirmed operational and approved for publication.
+
+Where appropriate, provide separate CTA options:
+
+Explore Dining
+Send Dining Enquiry
+Enquire About Banquet
+Request an Event Quotation
+
+Do not invent:
+- Menu.
+- Food prices.
+- Dining schedule.
+- Alcohol service.
+- Table availability.
+- Banquet capacity.
+- Event packages.
+
+Keep the user interface visually consistent with the entire hotel brand.
+
+==================================================
+PART 11 — REMOVE PRIVACY AND DATA STORAGE ISSUES
+==================================================
+
+The existing WhatsApp booking form stores guest names, phone numbers, email addresses, dates and personal enquiry information in localStorage.
+
+Remove this unnecessary permanent personal-data storage.
+
+Do not store customer personal details in:
+- localStorage.
+- sessionStorage.
+- Analytics parameters.
+- Browser logs.
+
+Use temporary component state for the active enquiry.
+
+If the system later requires enquiry history or an owner dashboard, implement a proper secure backend and database with explicit owner approval and a retention policy.
+
+Do not add a database merely for sending two emails and opening WhatsApp.
+
+Add:
+- Privacy policy.
+- Clear consent.
+- Purpose-specific data collection.
+- Secure server processing.
+- Appropriate data retention rules.
+- Clear error states.
+
+Do not log sensitive enquiry payloads in Vercel production logs.
+
+Use a honeypot and server-side validation.
+
+Implement rate limiting through a suitable persistent service or an explicitly configured anti-spam provider.
+
+Do not rely solely on in-memory rate limiting in a serverless deployment.
+
+==================================================
+PART 12 — PHONE AND DATE VALIDATION
+==================================================
+
+Improve existing validation.
+
+Phone:
+- Support Indian numbers.
+- Support international numbers when appropriate.
+- Normalize phone input.
+- Use a proper phone validation library if necessary.
+- Do not accept invalid strings merely because they contain digits.
+
+Email:
+- Optional.
+- Validate format only when provided.
+- Never require it.
+
+Dates:
+- Use correct India-local date handling.
+- Avoid UTC date-shift bugs caused by toISOString().
+- Check-in cannot be in the past.
+- Check-out must be after check-in.
+- Calculate nights correctly.
+- Use Asia/Kolkata as the property's business timezone.
+
+Numeric fields:
+- Validate adults, children and rooms.
+- Do not allow invalid negative values.
+- Provide accessible input error messages.
+
+==================================================
+PART 13 — PREMIUM VISUAL AND UI/UX REFINEMENT
+==================================================
+
+Preserve the hotel's approved visual identity.
+
+Colour palette:
+
+Warm Ivory: #F6F1E8
+Heritage Burgundy: #5B202B
+Antique Gold: #B8955E
+Warm Charcoal: #292522
+Soft Champagne: #E8DDD0
+Muted Olive: #73745F
+
+Fonts:
+
+Cormorant Garamond for headings.
+Manrope for body text and navigation.
+
+Improve the complete design:
+
+- Header.
+- Hero slideshow.
+- About.
+- Accommodation.
+- Dining.
+- Facilities.
+- Gallery.
+- Reviews.
+- Location.
+- Booking.
+- Contact.
+- Footer.
+
+Use elegant visual hierarchy.
+
+Keep premium spacing and real hotel photography.
+
+Add subtle:
+- Crossfade image animation.
+- Scroll reveals.
+- Card hover transitions.
+- Gallery transitions.
+- Button feedback.
+- Small depth effects.
+
+Avoid heavy WebGL or unnecessary 3D libraries.
+
+Respect reduced motion.
+
+Maintain excellent mobile responsiveness.
+
+==================================================
+PART 14 — SEO, AEO, GEO AND LLMO
+==================================================
+
+The project already has substantial SEO groundwork.
+
+Preserve and improve:
+
+- src/config/seo.ts.
+- app/robots.ts.
+- app/sitemap.ts.
+- public/llms.txt.
+- Hotel JSON-LD.
+- Canonical strategy.
+- Metadata.
+- Open Graph.
+- Local SEO.
+- Internal linking.
+- FAQ answers.
+
+Improve the existing implementation rather than duplicating it.
+
+Ensure all facts in visible pages and JSON-LD follow the central verification registry.
+
+Do not expose unverified phone, room count, venue ownership or amenities as verified information.
+
+Avoid misleading guest review snippets.
+
+Make important business information available in crawlable HTML.
+
+Create a useful local search strategy for:
+
+- Hotel in Anpara.
+- Hotel in Anpara Sonbhadra.
+- Hotel near Auri More.
+- Hotel Shri Ram International Anpara.
+- Accommodation in Anpara.
+- Hotel near Anpara Railway Station.
+
+Create useful answer-oriented content for natural customer questions.
+
+Do not mass-generate thin AI pages.
+
+Keep real business content original and accurate.
+
+Do not promise guaranteed Google or AI rankings.
+
+==================================================
+PART 15 — CODEBASE AND DEPLOYMENT CLEANUP
+==================================================
+
+Inspect these existing files carefully:
+
+next.config.mjs
+src/lib/imageLoader.ts
+scripts/prepare-vercel-dist.mjs
+package.json
+tsconfig.json
+eslint.config.mjs
+server.ts
+firestore.rules
+DRAFT_firestore.rules
+firebase-applet-config.json
+firebase-blueprint.json
+
+Known areas requiring attention:
+
+A. IMAGE OPTIMIZATION
+
+The existing custom image loader only appends width and quality query parameters.
+
+It does not itself resize or convert images.
+
+Use Next.js built-in image optimization or implement a genuine supported image service.
+
+B. VERCEL BUILD
+
+Inspect the custom prepare-vercel-dist script.
+
+Do not let a static dist packaging step omit dynamic Next.js API route handlers or server functionality.
+
+Prefer standard native Next.js Vercel deployment unless a genuine requirement supports a custom output.
+
+Verify the actual Vercel Output Directory configuration.
+
+C. LEGACY FILES
+
+Investigate whether old Express/Vite `server.ts` and Firebase files are actually used.
+
+Remove or archive obsolete code only after verifying that it is not required.
+
+Do not keep multiple contradictory backend architectures.
+
+D. PROJECT SCRIPTS
+
+Correct package name and scripts.
+
+Provide separate:
+- build.
+- typecheck.
+- lint.
+- test.
+
+A TypeScript check must not be described as full ESLint linting.
+
+Add only dependencies actually required by the implementation.
+
+E. DOCUMENTATION
+
+Update the actual Next.js documentation.
+
+Remove obsolete Vite and React-template references.
+
+==================================================
+PART 16 — EMAIL AND WHATSAPP TESTING
+==================================================
+
+Test the complete workflows.
+
+ROOM ENQUIRY:
+- With email.
+- Without email.
+- Invalid email.
+- Invalid phone.
+- Missing room.
+- Invalid dates.
+- Multiple guests.
+- Special requests.
+
+EMAIL:
+- Customer acknowledgement is sent only when email is provided.
+- Hotel notification is sent when configured.
+- Email sender is verified.
+- No client secrets.
+- Email failure does not lose enquiry.
+- Email success is not misrepresented as booking confirmation.
+
+WHATSAPP:
+- Correct phone number.
+- Correct enquiry ID.
+- Correct customer name and contact.
+- Correct selected service.
+- Correct room.
+- Correct dates.
+- Correct guest counts.
+- Correct tariff wording.
+- Correct special requests.
+- Correct URL encoding.
+- Mobile app opening.
+- WhatsApp Web fallback.
+- Popup blocker fallback.
+
+CAFE / DINING:
+- Correct enquiry category.
+- Correct dates and time.
+- Guest number.
+- Relevant special requirements.
+
+BANQUET:
+- Correct event type.
+- Date.
+- Guest count.
+- Venue enquiry.
+- Relevant requirements.
+
+Do not claim tests passed unless they have actually been run.
+
+==================================================
+PART 17 — FINAL DELIVERABLES
+==================================================
+
+Modify the existing source code and create:
+
+1. Working central enquiry API.
+2. Optional automatic customer email acknowledgement.
+3. Hotel notification email integration.
+4. Direct WhatsApp opening after successful form submission.
+5. Structured WhatsApp message templates.
+6. Room-specific enquiry preselection.
+7. Dining/Cafe enquiry where confirmed.
+8. Banquet enquiry where confirmed.
+9. Proper validation.
+10. Privacy improvements.
+11. Updated central business configuration.
+12. Corrected room architecture.
+13. Improved customer-facing UI/UX.
+14. Updated SEO and structured data.
+15. Updated environment example.
+16. Email service setup documentation.
+17. Owner verification checklist.
+18. Updated README.
+19. Actual production test report.
+
+Suggested additional files:
+
+app/api/enquiries/route.ts
+
+src/lib/enquiry-schema.ts
+
+src/lib/enquiry-message.ts
+
+src/lib/email-service.ts
+
+src/lib/enquiry-validation.ts
+
+src/components/EnquiryForm.tsx
+
+src/emails/customer-enquiry-acknowledgement.tsx
+
+src/emails/hotel-enquiry-notification.tsx
+
+src/config/enquiry-config.ts
+
+Use equivalent modular structures if they fit the existing application better.
+
+==================================================
+PART 18 — FINAL QUALITY ACCEPTANCE
+==================================================
+
+[ ] Existing Next.js architecture preserved.
+[ ] All existing routes working.
+[ ] Central fact verification consistent.
+[ ] Real room category displayed correctly.
+[ ] No misleading room categories.
+[ ] No fake prices.
+[ ] No fake reviews.
+[ ] Optional email field retained.
+[ ] Customer acknowledgement email implemented.
+[ ] Guest email skipped when not provided.
+[ ] Hotel notification email configured where possible.
+[ ] Server-side validation implemented.
+[ ] Enquiry reference generated.
+[ ] WhatsApp opens after successful form submission.
+[ ] WhatsApp message contains all relevant information.
+[ ] Room-card enquiries prefill the correct room.
+[ ] Dining and banquet enquiries work where enabled.
+[ ] localStorage personal-data history removed.
+[ ] Phone and date validation improved.
+[ ] Privacy policy and consent updated.
+[ ] No exposed email provider secret.
+[ ] SEO and structured data remain accurate.
+[ ] Native Next.js Vercel deployment works.
+[ ] Production build passes.
+[ ] Enquiry workflow tested.
+
+FINAL EXECUTION RULES:
+
+Do not merely describe the proposed changes.
+
+Do not generate another audit dashboard.
+
+Do not stop after creating the email configuration file.
+
+Implement the actual frontend and server-side backend.
+
+Where owner credentials, domain verification, service permission or business confirmation are missing, create the correct integration and configuration placeholders, document the exact owner action, and never falsely claim the external service is live.
+
+Do not invent hotel information.
+
+Do not confirm a reservation automatically.
+
+The final website should be a professional, trustworthy, premium hospitality business platform with a genuinely working enquiry, email and WhatsApp communication workflow.
+
+START IMPLEMENTING IN THE EXISTING NEXT.JS CODEBASE NOW.

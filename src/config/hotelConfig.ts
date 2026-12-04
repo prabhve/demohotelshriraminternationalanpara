@@ -306,79 +306,33 @@ export const HOTEL_CONFIG = {
   ],
   roomPreferences: [
     {
-      id: 'Furnished AC Double Room',
+      id: 'ac-double-room',
       categoryTag: 'Guest Rooms',
-      label: 'Furnished AC Double Room',
-      hindiLabel: 'सुसज्जित एसी डबल रूम (AC Double Room)',
-      subtitle: 'Comfortable Stay for Solo & Double Occupancy',
-      hindiSubtitle: 'एकल और युगल ठहराव के लिए आरामदायक कमरा',
-      occupancy: '1–2 Adults (Extra Bed on Request)',
+      label: 'Furnished Air-Conditioned Double Room',
+      hindiLabel: 'सुसज्जित वातानुकूलित डबल रूम (Furnished AC Double Room)',
+      subtitle:
+        'Verified Guest Room Category Across Three Floors · Suitable for Individual, Family & Corporate Stays',
+      hindiSubtitle:
+        'व्यक्तिगत, पारिवारिक और व्यावसायिक ठहराव के लिए आरामदायक वातानुकूलित कमरा',
+      occupancy: '1–2 Adults (Extra Bedding Requestable with Reception)',
       bedding: 'Double Bed with Fresh Linens',
-      climateControl: 'Air Conditioning & Room Heater',
+      climateControl: 'Air Conditioning & Seasonal Room Heater',
       verifiedFeatures:
-        'Air Conditioning · Attached Bathroom · Wardrobe · Television · Room Service',
+        'Air Conditioning · Attached Bathroom · Wooden Wardrobe · Television · Bedside Intercom · Room Service',
       description:
-        'Well-furnished guest room featuring a comfortable double bed, air conditioning, seasonal room heater, wooden wardrobe, television, bedside telephone, bottled drinking water, and an attached bathroom with hot and cold water.',
+        'Well-furnished air-conditioned guest room featuring a double bed, seasonal room heater, wooden wardrobe, television, bedside intercom telephone, and an attached bathroom with hot and cold running water. Suitable for individual travellers, families, and corporate officials visiting the Anpara–Renusagar power corridor.',
       hindiDescription:
         'आरामदायक डबल बेड, एयर कंडीशनिंग, रूम हीटर, अलमारी, टेलीविज़न, इंटरकॉम और गर्म/ठंडे पानी के साथ अटैच बाथरूम से सुसज्जित कमरा।',
       imageSrc: '/assets/hotel/rooms/guest-room-main.jpg',
-      imageAlt: 'Furnished guest room interior at Hotel Shri Ram International, Anpara',
+      imageAlt:
+        'Furnished air-conditioned double room interior at Hotel Shri Ram International, Anpara',
       inclusions: [
         'Air Conditioner & Seasonal Room Heater',
-        'Attached Bathroom with Hot & Cold Water & Toiletries',
-        'Double Bed, Wardrobe & In-Room Television',
-        'Free Internet Access & Room Service Support',
-        'On-Site Vehicle Parking at Auri More',
-      ],
-    },
-    {
-      id: 'Corporate & Power-Project Visit Stay',
-      categoryTag: 'Business & Corporate',
-      label: 'Corporate & Power-Project Visit Stay',
-      hindiLabel: 'कॉर्पोरेट एवं प्रोजेक्ट विज़िट आवास',
-      subtitle: 'Tailored for Engineers, Executives & Official Travel',
-      hindiSubtitle: 'इंजीनियरों और व्यावसायिक यात्रियों के लिए उपयुक्त',
-      occupancy: '1–2 Corporate Guests',
-      bedding: 'Double Bed Configuration',
-      climateControl: 'Air Conditioning & Room Heater',
-      verifiedFeatures:
-        '1 km to Anpara Station · NH-75 Access · Laundry · Direct Billing Support',
-      description:
-        'Ideal accommodation for officials, engineers, and consultants visiting Anpara Thermal Power Station, Hindalco Renusagar, and NCL coal projects. Enjoy quick highway access at Auri More, laundry service, and prompt front-desk billing.',
-      hindiDescription:
-        'अनपरा थर्मल पावर स्टेशन, रेनुसागर और एनसीएल परियोजनाओं के दौरे पर आने वाले अधिकारियों और इंजीनियरों के लिए सुविधाजनक ठहराव।',
-      imageSrc: '/assets/hotel/exterior/hotel-facade-banner.jpg',
-      imageAlt: 'Hotel Shri Ram International exterior facade at Auri More on NH-75, Anpara',
-      inclusions: [
-        'Just 1.0 km (~3 mins) from Anpara Railway Station',
-        'Direct Front-Desk Tariff Quotation & Billing Support',
-        'Complimentary Wi-Fi, Laundry & Room Service',
-        'Backup Generator & Elevator Access Across 3 Floors',
-      ],
-    },
-    {
-      id: 'Family & Multi-Room Group Stay',
-      categoryTag: 'Family & Group',
-      label: 'Family & Multi-Room Group Stay',
-      hindiLabel: 'पारिवारिक एवं समूह ठहराव (Family & Group Stay)',
-      subtitle: 'Multi-Guest & Event Accommodation at Auri More',
-      hindiSubtitle: 'परिवार और सामूहिक यात्रा के लिए आवास',
-      occupancy: '2–4 Guests or Multiple Rooms',
-      bedding: 'Double Bed + Extra Bedding / Multi-Room Setup',
-      climateControl: 'Air Conditioning & Room Heater',
-      verifiedFeatures:
-        'Near Police Station · In-House Restaurant · Banquet Hall · Free Parking',
-      description:
-        'Convenient stay for families travelling across Sonbhadra, visiting local temples, or attending family celebrations in our in-house banquet hall. Coordinate single or multiple rooms directly with our reception desk.',
-      hindiDescription:
-        'सोनभद्र यात्रा, स्थानीय मंदिर दर्शन या पारिवारिक समारोहों के लिए एक या अधिक कमरों की सुविधा।',
-      imageSrc: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
-      imageAlt: 'Hotel Shri Ram International building exterior and entrance at Auri More, Anpara',
-      inclusions: [
-        'Safe Auri More Location Adjacent to Anpara Police Station',
-        'In-House Multicuisine Restaurant for Family Dining',
-        'On-Site Banquet Hall for Celebrations & Gatherings',
-        'Forecourt Parking & Luggage Storage Assistance',
+        'Attached Bathroom with Hot & Cold Running Water',
+        'Double Bed, Wooden Wardrobe & In-Room Television',
+        'Bedside Intercom & Room Service Support',
+        'Passenger Elevator Access & Power Backup Generator',
+        'On-Site Forecourt Vehicle Parking at Auri More (NH-75)',
       ],
     },
   ] as RoomPreferenceOption[],
@@ -574,10 +528,11 @@ export const HOTEL_CONFIG = {
     },
   ],
   stayPurposes: [
-    { id: 'Room Reservation Enquiry', label: 'Room Reservation Enquiry' },
-    { id: 'Business / Power Project Visit', label: 'Business / Power Project Visit' },
+    { id: 'Individual Stay', label: 'Individual Stay' },
     { id: 'Family Stay', label: 'Family Stay' },
-    { id: 'Group / Banquet Event Enquiry', label: 'Group / Banquet Event Enquiry' },
+    { id: 'Business / Corporate Stay', label: 'Business / Corporate Stay' },
+    { id: 'Group Stay', label: 'Group Stay' },
+    { id: 'Event Stay', label: 'Event Stay' },
   ],
 };
 

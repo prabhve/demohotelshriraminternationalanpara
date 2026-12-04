@@ -9,6 +9,7 @@ import {
   buildWhatsAppClickToChatUrl,
 } from '../../src/config/hotelConfig';
 import { SubpageLayout } from '../../src/components/SubpageLayout';
+import { WhatsAppBookingSection } from '../../src/components/WhatsAppBookingSection';
 
 export const metadata: Metadata = buildPageMetadata('dining');
 
@@ -75,13 +76,19 @@ export default function DiningPage() {
               </div>
               <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
                 <a
+                  href="#booking"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                  <span>Send Dining Enquiry</span>
+                </a>
+                <a
                   href={diningWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span>Enquire About Group Meals on WhatsApp</span>
+                  <span>Quick WhatsApp Group Meal Chat</span>
                 </a>
                 <a
                   href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
@@ -136,6 +143,12 @@ export default function DiningPage() {
                 </div>
               </div>
               <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href="#booking"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
+                >
+                  <span>Send Dining Enquiry</span>
+                </a>
                 <Link
                   href="/facilities"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline"
@@ -148,6 +161,8 @@ export default function DiningPage() {
           </div>
         </div>
       </section>
+
+      <WhatsAppBookingSection lang="en" initialEnquiryType="DINING_ENQUIRY" />
     </SubpageLayout>
   );
 }

@@ -1,23 +1,32 @@
-# Hotel Shri Ram International (Anpara, Sonbhadra) — Full Website Rebuild Report
+# Full-Stack Verification & Testing Report — Hotel Shri Ram International (Anpara)
 
-## 1. Files Modified & Components Updated
-- `/src/App.tsx`: Rebuilt with complete 8-link sticky desktop/mobile header (`Home`, `About`, `Rooms`, `Dining`, `Facilities`, `Gallery`, `Location`, `Contact` + `Book Your Stay` CTA), authentic building exterior & Platinum Cafe entrance hero, About section, Rooms & Accommodation showcase, Restaurant / Platinum Cafe / Hills Bar dining section, Indoor Banquet Hall & 9 Facilities section, interactive 6-photo Gallery with Next/Prev Lightbox, FAQs, Contact section, and full-width hospitality Footer. Removed all public-facing architectural elevation drawings, audit panels, and internal research labels.
-- `/src/config/hotelConfig.ts`: Centralized all verified property details, local authentic photograph paths, check-in/out timings (`11:00 AM` / `11:30 AM`), nearby landmarks, room options, dining highlights, and WhatsApp message builder.
-- `/src/components/GuestExperiencesSection.tsx`: Updated with clean, hospitality-native guest feedback highlights and properly attributed external review links to Google Maps (`~3.7/5`), Justdial (`~3.6/5`), and Tripadvisor.
-- `/src/components/LocationMapSection.tsx`: Updated with interactive Google Maps embed (`24.2076875, 82.7676875`), Get Directions CTA, and verified distances to Anpara Police Station, Anpara Railway Station (`1.0 km`), Anpara Bus Stand (`2.0 km`), Anpara Market (`3.0 km`), and nearby power plants.
-- `/src/components/WhatsAppBookingSection.tsx`: Client-side validated WhatsApp booking enquiry form (`+91 95986 14567`).
-- `/public/assets/hotel/asset-manifest.json` & `/scripts/verify-hotel-assets.mjs`: Updated with all 6 locally stored authentic property photographs, rejected generic portal photos, and pending owner authorization records.
-- `/index.html` & `/src/index.css`: Added OpenGraph/Twitter preview image tags and smooth anchor scrolling.
+## 1. Automated Enquiry, WhatsApp & Email Test Suite (`npm test`)
+Executed via `node scripts/test-enquiries.mjs` covering all 14 required test scenarios:
+1. **Valid Room Enquiry Without Email**: Passes validation, computes stay nights in `Asia/Kolkata`, normalizes Indian mobile to `+91...`, formats `"Email: Not provided"` in WhatsApp message.
+2. **Valid Room Enquiry With Email**: Passes validation, normalizes lowercase email, includes email in WhatsApp message.
+3. **Invalid Email When Entered**: Rejects malformed email address when non-empty with field-level error on `email`.
+4. **Invalid Phone Number**: Rejects short/malformed phone numbers with field-level error on `phoneNumber`.
+5. **Check-out Before or Equal to Check-in**: Rejects invalid date range with field-level error on `checkOutDate`.
+6. **Past Check-in Date**: Rejects dates prior to today in `Asia/Kolkata` timezone with field-level error on `checkInDate`.
+7. **Special Requests Included vs Omitted**: Includes sanitized special requests when provided; outputs `"None specified"` when blank.
+8. **Dining Enquiry (`DINING_ENQUIRY`)**: Validates preferred date, time slot, guest count, and dining preference (`Vegetarian`, `Non-Vegetarian`, `Both Vegetarian & Non-Vegetarian`, `Group Meal / Corporate Lunch`).
+9. **Banquet / Event Enquiry (`BANQUET_EVENT`)**: Validates event type, event date, expected guests (`1–1000`), catering preference, and room block requirement.
+10. **Corporate / Long-Stay Enquiry (`CORPORATE_STAY`)**: Validates company/organisation name, check-in/out dates, rooms, guests, and GST billing preference.
+11. **General Contact Enquiry (`GENERAL_CONTACT`)**: Validates subject and enquiry message length (`5–1000` characters).
+12. **WhatsApp URL Encoding Integrity**: Verifies `https://wa.me/919598614567?text=...` URL encoding and exact round-trip decoding.
+13. **Blank Customer Email Status**: Verifies `processEnquiryEmails` returns `customerEmailStatus: "SKIPPED_NO_CUSTOMER_EMAIL"` when customer email is blank.
+14. **Unconfigured Provider Honest Status**: Verifies `processEnquiryEmails` returns `customerEmailStatus: "NOT_CONFIGURED"` when customer email is provided but `RESEND_API_KEY` / `EMAIL_FROM` are not set.
 
-## 2. Authentic Property Assets Downloaded & Verified Locally
-1. `/public/assets/hotel/exterior/hotel-exterior-main.jpg` (`1536x2560`, 654 KB) — Full three-storey exterior photograph showing **HOTEL SRIRAM INTERNATIONAL** top fascia, arched windows, **PLATINUM CAFE** entrance porch, and forecourt gate at Auri More, Anpara.
-2. `/public/assets/hotel/exterior/hotel-facade-banner.jpg` (`1536x1480`, 416 KB) — Framed exterior banner showing **HOTEL SRIRAM INTERNATIONAL** and **PLATINUM CAFE** signage.
-3. `/public/assets/hotel/dining/platinum-cafe-entrance.jpg` (`1536x1080`, 291 KB) — Ground-floor **PLATINUM CAFE** entrance canopy and main porch at Auri More.
-4. `/public/assets/hotel/rooms/guest-room-main.jpg` (`960x660`, 103 KB) — Actual furnished guest room interior at Hotel Sriram International, Anpara.
-5. `/public/assets/hotel/dining/hills-bar-lounge.jpg` (`2000x1325`, 236 KB) — Actual interior photograph of the on-site Hills Bar & Lounge counter.
-6. `/public/assets/hotel/facilities/banquet-conference-hall.jpg` (`2560x1536`, 573 KB) — Actual interior photograph of the indoor banquet and function hall.
-7. `/public/assets/hotel/branding/sri-monogram.svg` (`512x512`) — Tasteful typographic monogram badge.
+---
 
-## 3. Excluded Unverified Images & Assets Awaiting Direct Owner Authorization
-- **Excluded after visual inspection**: 4 generic Western room/ballroom photos (`Executive_room.jpg`, `Suite_room.jpg`, `Platinum_suite.jpg`, `Orchid-banquet-hall.jpg`) and 1 `"No Image Found"` placeholder (`parking.jpg`) from legacy portal uploads were inspected and deleted so zero unrelated stock photos appear on the website.
-- **Awaiting owner release**: Additional room category angles, reception desk photos, and individual restaurant dish photographs from Justdial (`~46 photos`, HTTP 403 protected) remain recorded in `/public/assets/hotel/asset-manifest.json`.
+## 2. Route & API Endpoint Verification
+- `GET /` — Homepage (Hero 4-second slideshow, verified 40-room property facts, single verified physical room category + 5 Stay Purpose cards, Dining & Banquet enquiry CTAs, multi-category enquiry form) -> **HTTP 200**
+- `GET /about` — Property Overview & Varanasi Disambiguation -> **HTTP 200**
+- `GET /accommodation` — Verified Furnished AC Double Room & Stay Purpose Selector -> **HTTP 200**
+- `GET /dining` — Multicuisine Restaurant, Platinum Cafe & Hills Bar + Embedded Dining Enquiry Form -> **HTTP 200**
+- `GET /facilities` — Indoor Banquet & Conference Hall + Embedded Banquet Enquiry Form -> **HTTP 200**
+- `GET /gallery` — Categorized Property Photo Gallery -> **HTTP 200**
+- `GET /location` — Exact Coordinates (`24.2076875, 82.7676875`), NH-75 & Anpara Railway Station Directions -> **HTTP 200**
+- `GET /faq` — Verified Property FAQs -> **HTTP 200**
+- `GET /contact` — Direct Reception Desk & Multi-Category Enquiry Form -> **HTTP 200**
+- `POST /api/enquiries` — Central Server-Side Enquiry & Optional Email Automation Endpoint -> **HTTP 200** (valid payloads) / **HTTP 400** (invalid payloads)
