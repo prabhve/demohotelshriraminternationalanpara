@@ -73,7 +73,7 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-[#E8DDD0]/80">
               <Train className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
-              <span>1.0 km from Anpara Railway Station</span>
+              <span>Plus Code: 6Q59+33M · NH-75 Corridor</span>
             </span>
           </div>
 
@@ -168,10 +168,12 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
                 </div>
               </div>
               <p className="text-xs text-[#E8DDD0]/85 leading-relaxed">
-                Established three-storey hotel with 40 air-conditioned guest
-                rooms, ground-floor Platinum Cafe, in-house multicuisine
-                restaurant, Hills Bar &amp; Lounge, and indoor banquet hall at
-                Auri More, NH-75, Anpara, Sonbhadra, Uttar Pradesh – 231225.
+                Three-storey hospitality property (Est. {HOTEL_CONFIG.establishedYear}) offering{' '}
+                {HOTEL_CONFIG.totalRooms} furnished air-conditioned guest rooms,
+                in-house multicuisine restaurant, ground-floor Platinum Cafe,
+                Hills Bar &amp; Lounge, and an indoor banquet &amp; conference
+                hall at Auri More, Near Police Station, NH-75, Anpara,
+                Sonbhadra, Uttar Pradesh – 231225.
               </p>
             </div>
 
@@ -247,14 +249,23 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
                 Check-In: {HOTEL_CONFIG.timings.checkIn} · Check-Out:{' '}
                 {HOTEL_CONFIG.timings.checkOut}
               </p>
-              <div className="pt-2 space-y-2 text-xs">
+              <div className="pt-2 space-y-1.5 text-xs">
                 <a
                   href={HOTEL_CONFIG.ratingsAndSources.googleMaps.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
-                  <span>Google Business Profile (Anpara)</span>
+                  <span>Google Maps (~3.7/5)</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.googleMaps.googleHotelsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Google Hotels Entity Profile</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
@@ -263,7 +274,7 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
-                  <span>Justdial Anpara Directory</span>
+                  <span>Justdial Sonbhadra (3.7/5 · 851 Ratings)</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
@@ -273,6 +284,24 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
                   <span>Tripadvisor Anpara Listing</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.bharatibiz.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Bharatibiz Directory Record</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.restaurantGuru.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Restaurant Guru Anpara</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </div>
@@ -285,8 +314,9 @@ export const SubpageLayout: React.FC<SubpageLayoutProps> = ({
               (Sonbhadra, Uttar Pradesh – 231225). All rights reserved.
             </p>
             <p className="text-[11px] text-[#B8955E]">
-              Located at Auri More, Anpara, Sonbhadra (231225) — independent of
-              similarly named properties in Varanasi.
+              Located at Auri More, Near Police Station, NH-75, Anpara,
+              Sonbhadra (231225) — independent of similarly named properties in
+              Varanasi, Coimbatore, or Lucknow.
             </p>
           </div>
         </div>

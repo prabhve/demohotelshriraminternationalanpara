@@ -14,6 +14,7 @@ import {
   Users,
   Briefcase,
   Calendar,
+  ShieldCheck,
 } from 'lucide-react';
 import { HOTEL_CONFIG, RoomPreferenceOption } from '../config/hotelConfig';
 import {
@@ -21,8 +22,16 @@ import {
   StayPurposeId,
   calculateServiceTariffQuote,
 } from '../config/enquiry-config';
+import {
+  APPROVED_TOTAL_FLOORS,
+  APPROVED_TOTAL_ROOM_COUNT,
+  POLICY_FACTS,
+} from '../data/hotel';
 
 export const RoomsShowcaseClient: React.FC = () => {
+  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<
+    'ALL' | 'Guest Rooms' | 'Business & Corporate' | 'Family & Group'
+  >('ALL');
   const [selectedStayPurpose, setSelectedStayPurpose] = useState<StayPurposeId>(
     STAY_PURPOSE_OPTIONS[0].id
   );
@@ -32,6 +41,10 @@ export const RoomsShowcaseClient: React.FC = () => {
     useState<RoomPreferenceOption | null>(null);
 
   const verifiedRooms = HOTEL_CONFIG.roomPreferences;
+  const filteredRooms =
+    selectedCategoryFilter === 'ALL'
+      ? verifiedRooms
+      : verifiedRooms.filter((r) => r.categoryTag === selectedCategoryFilter);
 
   useEffect(() => {
     if (!activeRoomModal) {
@@ -58,7 +71,8 @@ export const RoomsShowcaseClient: React.FC = () => {
   ) => {
     const chosenPurpose = purposeOverride || selectedStayPurpose;
     const enquiryType =
-      chosenPurpose === 'Business / Corporate Stay'
+      chosenPurpose === 'Business / Corporate Stay' ||
+      roomId === 'corporate-transit-room'
         ? 'CORPORATE_STAY'
         : 'ROOM_BOOKING';
 
@@ -89,38 +103,77 @@ export const RoomsShowcaseClient: React.FC = () => {
       className="sri-section bg-[#E8DDD0]/55 border-b border-[#E4D8C9]"
     >
       <div className="sri-container">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10">
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
-            Verified Guest Room Category · 3-Storey Property at Auri More
-          </p>
-          <h2
-            className="text-fluid-section font-semibold text-[#292522]"
-            style={{
-              fontFamily:
-                "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-            }}
+        {/* Section Header + Category Filter Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
+              {APPROVED_TOTAL_ROOM_COUNT} Air-Conditioned Guest Rooms ·{' '}
+              {APPROVED_TOTAL_FLOORS}-Storey Property with Elevator &amp; Power
+              Backup
+            </p>
+            <h2
+              className="text-fluid-section font-semibold text-[#292522]"
+              style={{
+                fontFamily:
+                  "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+              }}
+            >
+              Air-Conditioned Guest Rooms &amp; Stay Configurations
+            </h2>
+            <p className="text-fluid-body text-[#5C554E] mt-3">
+              Hotel Shri Ram International offers{' '}
+              <strong>
+                {APPROVED_TOTAL_ROOM_COUNT} furnished air-conditioned guest
+                rooms
+              </strong>{' '}
+              arranged across {APPROVED_TOTAL_FLOORS} elevator-equipped floors
+              at Auri More, Near Police Station, NH-75, Anpara. Select your stay
+              purpose and room configuration below to request immediate
+              availability and current tariffs from our 24-hour reception desk.
+            </p>
+          </div>
+
+          <div
+            className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FFFFFF] border border-[#E4D8C9] rounded-md self-start lg:self-auto"
+            role="tablist"
+            aria-label="Filter room categories"
           >
-            Furnished Air-Conditioned Guest Rooms in Anpara
-          </h2>
-          <p className="text-fluid-body text-[#5C554E] mt-3">
-            We present only authentic room photography from our Auri More
-            property. Select your purpose of stay and room count below, then
-            click <strong>Enquire for Room Stay</strong> to prefill your
-            reservation request with our reception desk.
-          </p>
+            {(
+              [
+                { id: 'ALL', label: 'All Room Options (3)' },
+                { id: 'Guest Rooms', label: 'AC Double Room' },
+                { id: 'Business & Corporate', label: 'Corporate Stay' },
+                { id: 'Family & Group', label: 'Family & Group' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategoryFilter === tab.id}
+                onClick={() => setSelectedCategoryFilter(tab.id)}
+                className={`min-h-[38px] px-3 py-2 text-xs font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedCategoryFilter === tab.id
+                    ? 'bg-[#5B202B] text-[#F6F1E8] shadow-2xs'
+                    : 'text-[#5C554E] hover:text-[#292522]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Interactive Stay Purpose & Quick Guest Selector Bar (Part 9) */}
+        {/* Interactive Stay Purpose & Quick Guest Selector Bar */}
         <div className="mb-8 p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl shadow-2xs space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[#5B202B] block">
-                1. Choose Your Purpose of Stay
+                1. Choose Your Purpose of Stay &amp; Room Quantity
               </span>
               <p className="text-xs text-[#5C554E] mt-0.5">
-                Your selection automatically tailors the enquiry form and
-                WhatsApp message for reception:
+                Standard Check-In: {POLICY_FACTS.checkInTime.value} · Standard
+                Check-Out: {POLICY_FACTS.checkOutTime.value} · 24-Hour Front Desk
               </p>
             </div>
 
@@ -137,7 +190,7 @@ export const RoomsShowcaseClient: React.FC = () => {
                   }
                   className="bg-transparent font-semibold text-[#292522] focus:outline-none tabular-nums"
                 >
-                  {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => (
+                  {[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((n) => (
                     <option key={n} value={n}>
                       {n} {n === 1 ? 'Room' : 'Rooms'}
                     </option>
@@ -157,7 +210,7 @@ export const RoomsShowcaseClient: React.FC = () => {
                   }
                   className="bg-transparent font-semibold text-[#292522] focus:outline-none tabular-nums"
                 >
-                  {[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((n) => (
+                  {[1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30].map((n) => (
                     <option key={n} value={n}>
                       {n} {n === 1 ? 'Adult' : 'Adults'}
                     </option>
@@ -203,9 +256,9 @@ export const RoomsShowcaseClient: React.FC = () => {
           </div>
         </div>
 
-        {/* Verified Physical Guest Room Category Card (Authentic Interior Photography Only) */}
-        <div className="space-y-8">
-          {verifiedRooms.map((room) => {
+        {/* Approved Room & Stay Configuration Cards */}
+        <div className="space-y-7">
+          {filteredRooms.map((room) => {
             const tariffQuote = calculateServiceTariffQuote({
               serviceId: room.id,
               rooms: selectedRoomsCount,
@@ -217,7 +270,7 @@ export const RoomsShowcaseClient: React.FC = () => {
                 key={room.id}
                 className="group card-3d-hover bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs"
               >
-                <div className="lg:col-span-6 relative aspect-16/11 sm:aspect-16/10 lg:aspect-auto lg:min-h-[380px] bg-[#292522] overflow-hidden">
+                <div className="lg:col-span-5 relative aspect-16/11 sm:aspect-16/10 lg:aspect-auto lg:min-h-[360px] bg-[#292522] overflow-hidden">
                   <Image
                     src={room.imageSrc}
                     alt={room.imageAlt}
@@ -225,13 +278,21 @@ export const RoomsShowcaseClient: React.FC = () => {
                     height={660}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
                     className="img-zoom-subtle w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#292522]/85 via-transparent to-transparent" />
+                  <div className="absolute top-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded bg-[#292522]/90 border border-[#B8955E]/50 text-[11px] font-semibold text-[#F6F1E8]">
+                      {room.categoryTag}
+                    </span>
+                    <span className="px-2.5 py-1 rounded bg-[#5B202B] text-[11px] font-semibold text-[#F6F1E8]">
+                      {tariffQuote.displayBadge}
+                    </span>
+                  </div>
                   <div className="absolute bottom-3.5 left-4 right-4 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F6F1E8]">
                     <span className="font-semibold text-[#F6F1E8]">
-                      Authentic Guest Room Interior · Auri More, Anpara
+                      40 AC Rooms · 3 Elevator-Equipped Floors
                     </span>
                     <span className="font-medium text-[#E8DDD0]">
                       {room.occupancy}
@@ -239,12 +300,12 @@ export const RoomsShowcaseClient: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#73745F] mb-2">
                       <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#5B202B]">
                         <Building2 className="w-3.5 h-3.5 text-[#5B202B]" />
-                        <span>Verified Room Category</span>
+                        <span>{room.categoryTag}</span>
                       </span>
                       <span className="font-semibold text-[#292522] tabular-nums">
                         Tariff: {tariffQuote.displayBadge}
@@ -279,20 +340,25 @@ export const RoomsShowcaseClient: React.FC = () => {
                       {room.description}
                     </p>
 
-                    <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {room.inclusions.map((inc, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2 text-xs text-[#292522]"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#5B202B] shrink-0 mt-0.5" />
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B202B] mb-2">
+                        Approved Room Amenities &amp; Inclusions
+                      </p>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {room.inclusions.map((inc, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-xs text-[#292522]"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#5B202B] shrink-0 mt-0.5" />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-[#E4D8C9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="mt-6 pt-4 border-t border-[#E4D8C9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="text-xs text-[#5C554E]">
                       Selected Purpose:{' '}
                       <strong className="text-[#292522]">
@@ -333,8 +399,8 @@ export const RoomsShowcaseClient: React.FC = () => {
           })}
         </div>
 
-        {/* Dedicated Quick Purpose Shortcuts (Part 9: Individual, Family, Corporate, Group, Event) */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Dedicated Quick Purpose Shortcuts */}
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold text-[#5B202B] mb-1.5">
@@ -343,15 +409,16 @@ export const RoomsShowcaseClient: React.FC = () => {
               </div>
               <p className="text-xs text-[#5C554E] leading-relaxed">
                 Visiting Anpara Thermal Power Station, Hindalco Renusagar, or
-                NCL projects? Prefill a Corporate Stay enquiry with company
-                billing and station transfer notes.
+                NCL coal projects? Prefill a Corporate Stay enquiry with company
+                invoice billing and Anpara Railway Station (~1.0 km) transfer
+                coordination.
               </p>
             </div>
             <button
               type="button"
               onClick={() =>
                 handleSelectRoomForEnquiry(
-                  verifiedRooms[0].id,
+                  'corporate-transit-room',
                   'Business / Corporate Stay'
                 )
               }
@@ -369,15 +436,18 @@ export const RoomsShowcaseClient: React.FC = () => {
                 <span>Family &amp; Multi-Room Group Stays</span>
               </div>
               <p className="text-xs text-[#5C554E] leading-relaxed">
-                Travelling with family or coordinating multiple rooms at Auri
-                More? Prefill a Family or Group Stay enquiry for direct
-                front-desk coordination.
+                Travelling with family or coordinating multiple air-conditioned
+                rooms on the same floor? Prefill a Family or Group Stay enquiry
+                for direct front-desk allocation.
               </p>
             </div>
             <button
               type="button"
               onClick={() =>
-                handleSelectRoomForEnquiry(verifiedRooms[0].id, 'Family Stay')
+                handleSelectRoomForEnquiry(
+                  'family-group-stay-room',
+                  'Family Stay'
+                )
               }
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline cursor-pointer self-start"
             >
@@ -390,17 +460,21 @@ export const RoomsShowcaseClient: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold text-[#5B202B] mb-1.5">
                 <Calendar className="w-4 h-4" />
-                <span>Event &amp; Banquet Guest Blocks</span>
+                <span>Event &amp; Banquet Guest Room Blocks</span>
               </div>
               <p className="text-xs text-[#5C554E] leading-relaxed">
-                Attending or hosting an event in our indoor banquet hall?
-                Request coordinated guest rooms alongside your event dates.
+                Hosting or attending a wedding, engagement, or celebration in
+                our indoor banquet hall? Request coordinated guest room blocks
+                across our 40-room property.
               </p>
             </div>
             <button
               type="button"
               onClick={() =>
-                handleSelectRoomForEnquiry(verifiedRooms[0].id, 'Event Stay')
+                handleSelectRoomForEnquiry(
+                  'family-group-stay-room',
+                  'Event Stay'
+                )
               }
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline cursor-pointer self-start"
             >
@@ -427,7 +501,8 @@ export const RoomsShowcaseClient: React.FC = () => {
             <div className="px-5 sm:px-6 py-4 bg-[#5B202B] text-[#F6F1E8] flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <span className="text-xs text-[#E8DDD0] font-medium block">
-                  Verified Room Category · Hotel Shri Ram International, Anpara
+                  {activeRoomModal.categoryTag} · Hotel Shri Ram International,
+                  Anpara
                 </span>
                 <h3
                   className="text-lg sm:text-xl font-semibold truncate"
@@ -477,7 +552,7 @@ export const RoomsShowcaseClient: React.FC = () => {
                 <div className="p-3 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md">
                   <span className="text-[#5C554E] block">Tariff Basis</span>
                   <strong className="text-[#292522] mt-0.5 block">
-                    Enquire for Current Tariff
+                    {activeRoomModal.tariffDisplay}
                   </strong>
                 </div>
               </div>
@@ -486,9 +561,14 @@ export const RoomsShowcaseClient: React.FC = () => {
                 {activeRoomModal.description}
               </p>
 
+              <div className="p-3.5 bg-[#F6F1E8] border border-[#E4D8C9] rounded-md text-xs text-[#5C554E] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
+                <span>{activeRoomModal.sourceNote}</span>
+              </div>
+
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B202B] mb-2.5">
-                  Room Amenities &amp; Property Inclusions
+                  Room Amenities &amp; Inclusions
                 </h4>
                 <ul className="space-y-2">
                   {activeRoomModal.inclusions.map((inc, i) => (

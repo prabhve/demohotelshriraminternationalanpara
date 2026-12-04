@@ -45,7 +45,8 @@ function buildSummaryRowsHtml(record: ValidatedEnquiryRecord): string {
     rows.push(
       [
         'Room Category',
-        record.roomCategoryLabel || 'Furnished Air-Conditioned Double Room',
+        record.roomCategoryLabel ||
+          'Furnished Air-Conditioned Double Room',
       ],
       ['Purpose of Stay', record.stayPurpose || 'Individual Stay'],
       ['Check-In Date', `${record.checkIn} (Standard Check-In: 11:00 AM)`],
@@ -88,6 +89,10 @@ function buildSummaryRowsHtml(record: ValidatedEnquiryRecord): string {
       ['Event Type', record.eventType || ''],
       ['Preferred Event Date', record.eventDate || ''],
       ['Expected Guests', `${record.expectedGuests} Guests`],
+      [
+        'Seating Arrangement',
+        record.seatingArrangement || 'Custom Layout (Discuss with Reception)',
+      ],
       [
         'Venue',
         record.preferredVenue ||
@@ -216,10 +221,10 @@ export function renderCustomerEnquiryAcknowledgementEmail(params: {
                 Hotel Shri Ram International (Hotel Sriram International)
               </p>
               <p style="margin: 0 0 4px 0;">
-                Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India (1.0 km from Anpara Railway Station)
+                Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India (Plus Code: 6Q59+33M)
               </p>
               <p style="margin: 0;">
-                Note: Independent hospitality property in Anpara, Sonbhadra (PIN 231225) — not affiliated with similarly named properties in Varanasi.
+                Note: Independent hospitality property in Anpara, Sonbhadra (PIN 231225) — not affiliated with similarly named properties in Varanasi, Coimbatore, or Lucknow.
               </p>
             </td>
           </tr>

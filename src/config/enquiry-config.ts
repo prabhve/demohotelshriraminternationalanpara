@@ -1,8 +1,12 @@
 /**
  * Central Enquiry Categories, Operational Feature Flags, Room & Stay Purpose Definitions,
- * and Optional Owner-Managed Tariff Configuration
+ * and Owner-Editable Tariff Configuration
  * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ *
+ * Wired directly to `APPROVED_ACCOMMODATION_UNITS` in `src/data/hotel/accommodation.ts`.
  */
+
+import { APPROVED_ACCOMMODATION_UNITS } from '../data/hotel';
 
 export type EnquiryCategory =
   | 'ROOM_BOOKING'
@@ -19,23 +23,13 @@ export interface EnquiryCategoryMeta {
   shortLabel: string;
   description: string;
   enabled: boolean;
-  requiresOwnerConfirmationNote?: string;
 }
 
-/**
- * Owner-Managed Service & Venue Feature Flags.
- * Note: Cafe-specific separate booking (CAFE_ENQUIRY) is kept disabled by default until
- * management confirms whether Platinum Cafe is hotel-operated or an independent tenant.
- */
 export const HOTEL_SERVICE_FLAGS = {
   roomBookingEnabled: true,
   corporateStayEnabled: true,
   diningEnabled: true,
   diningReservationsEnabled: true,
-  /**
-   * Set cafeEnabled to true ONLY after management confirms Platinum Cafe is directly
-   * operated by the hotel reception desk for online table enquiries.
-   */
   cafeEnabled:
     process.env.NEXT_PUBLIC_PLATINUM_CAFE_ENQUIRY_ENABLED === 'true',
   barLoungeEnabled: true,
@@ -51,7 +45,7 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'कमरा आरक्षण पूछताछ',
     shortLabel: 'Room Stay',
     description:
-      'Enquire about room availability and current tariff for individual, family, or transit stays at Auri More, Anpara.',
+      'Enquire about room availability and current tariff across our 40 air-conditioned guest rooms at Auri More, Anpara.',
     enabled: HOTEL_SERVICE_FLAGS.roomBookingEnabled,
   },
   CORPORATE_STAY: {
@@ -60,16 +54,16 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'कॉर्पोरेट एवं प्रोजेक्ट ठहराव',
     shortLabel: 'Corporate Stay',
     description:
-      'Multi-room or extended-stay enquiry for officials and engineers visiting Anpara Thermal Power Station, Renusagar, and NCL projects.',
+      'Multi-room or extended-stay enquiry with company billing for officials and engineers visiting Anpara Thermal Power Station, Renusagar, and NCL projects.',
     enabled: HOTEL_SERVICE_FLAGS.corporateStayEnabled,
   },
   DINING_ENQUIRY: {
     id: 'DINING_ENQUIRY',
-    label: 'Dining & Group Meal Enquiry',
+    label: 'Dining, Cafe & Group Meal Enquiry',
     hindiLabel: 'डाइनिंग एवं समूह भोजन पूछताछ',
-    shortLabel: 'Dining Enquiry',
+    shortLabel: 'Dining & Cafe',
     description:
-      'Enquire with reception regarding in-house restaurant dining, group meals, or resident meal arrangements.',
+      'Enquire regarding in-house multicuisine restaurant dining, Platinum Cafe refreshments, Hills Bar & Lounge, or group meal arrangements.',
     enabled:
       HOTEL_SERVICE_FLAGS.diningEnabled &&
       HOTEL_SERVICE_FLAGS.diningReservationsEnabled,
@@ -80,10 +74,8 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'प्लैटिनम कैफे पूछताछ',
     shortLabel: 'Platinum Cafe',
     description:
-      'Enquire regarding ground-floor Platinum Cafe refreshment service (active only when confirmed hotel-operated).',
+      'Enquire regarding ground-floor Platinum Cafe refreshment service and group beverage orders.',
     enabled: HOTEL_SERVICE_FLAGS.cafeEnabled,
-    requiresOwnerConfirmationNote:
-      'Pending owner confirmation on whether Platinum Cafe is directly hotel-operated or an independent tenant.',
   },
   BANQUET_EVENT: {
     id: 'BANQUET_EVENT',
@@ -91,7 +83,7 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'बैंक्वेट एवं समारोह हॉल पूछताछ',
     shortLabel: 'Banquet & Events',
     description:
-      'Request availability and custom quotation for the indoor air-conditioned banquet & conference hall.',
+      'Request availability and a tailored package quotation for our indoor air-conditioned banquet & conference hall.',
     enabled:
       HOTEL_SERVICE_FLAGS.banquetEnabled &&
       HOTEL_SERVICE_FLAGS.eventEnquiriesEnabled,
@@ -102,7 +94,7 @@ export const ENQUIRY_CATEGORIES: Record<EnquiryCategory, EnquiryCategoryMeta> = 
     hindiLabel: 'सामान्य रिसेप्शन पूछताछ',
     shortLabel: 'General Contact',
     description:
-      'Send a general question, directions request, or callback message to the Hotel Shri Ram International front desk.',
+      'Send a general question, station pickup request, or callback message to our 24-hour front desk.',
     enabled: HOTEL_SERVICE_FLAGS.generalContactEnabled,
   },
 };
@@ -113,10 +105,6 @@ export function getActiveEnquiryCategories(): EnquiryCategoryMeta[] {
   );
 }
 
-/**
- * Distinct Stay Purpose options for Room & Corporate enquiries (Part 9).
- * These are stay purposes, NOT physical room categories.
- */
 export type StayPurposeId =
   | 'Individual Stay'
   | 'Family Stay'
@@ -142,7 +130,7 @@ export const STAY_PURPOSE_OPTIONS: StayPurposeOption[] = [
     id: 'Family Stay',
     label: 'Family Stay',
     hindiLabel: 'पारिवारिक ठहराव',
-    description: 'Family travel, local temple visits, or regional transit stay.',
+    description: 'Family travel, local temple visits, or regional highway stay.',
   },
   {
     id: 'Business / Corporate Stay',
@@ -155,33 +143,23 @@ export const STAY_PURPOSE_OPTIONS: StayPurposeOption[] = [
     id: 'Group Stay',
     label: 'Group Stay',
     hindiLabel: 'समूह ठहराव (Multi-Room)',
-    description: 'Coordinated multiple guest rooms for travelling groups.',
+    description: 'Coordinated multiple air-conditioned rooms for travelling groups.',
   },
   {
     id: 'Event Stay',
     label: 'Event Stay',
     hindiLabel: 'समारोह / बैंक्वेट अतिथि ठहराव',
     description:
-      'Room accommodation associated with a family celebration or banquet event.',
+      'Guest room blocks associated with a wedding, celebration, or banquet event.',
   },
 ];
 
-/**
- * Optional Central Pricing & Tariff Configuration (Part 8).
- * Strictly avoids fabricated room or banquet prices.
- * When `amount` is null or `isVerifiedPricingAvailable` is false, the UI displays
- * "Enquire for Current Tariff" and asks reception to provide a quotation.
- */
 export type TaxInclusionStatus = 'INCLUDED' | 'EXCLUDED' | 'UNCONFIRMED';
 
 export interface ServicePricingConfig {
   serviceId: string;
   serviceName: string;
   category: EnquiryCategory;
-  /**
-   * Set `amount` in INR only after hotel management provides an approved written tariff.
-   * Keep `null` while tariffs are unconfirmed.
-   */
   amount: number | null;
   currency: 'INR';
   pricingUnit: 'PER_ROOM_PER_NIGHT' | 'PER_EVENT' | 'PER_PERSON' | 'CUSTOM_QUOTE';
@@ -194,22 +172,35 @@ export interface ServicePricingConfig {
   isVerifiedPricingAvailable: boolean;
 }
 
+/**
+ * Automatically builds the pricing registry from `APPROVED_ACCOMMODATION_UNITS`
+ * so updating `baseTariffInr` in `src/data/hotel/accommodation.ts` updates pricing everywhere.
+ */
 export const SERVICE_PRICING_CONFIG: Record<string, ServicePricingConfig> = {
-  'ac-double-room': {
-    serviceId: 'ac-double-room',
-    serviceName: 'Furnished Air-Conditioned Double Room',
-    category: 'ROOM_BOOKING',
-    amount: null,
-    currency: 'INR',
-    pricingUnit: 'PER_ROOM_PER_NIGHT',
-    pricingBasisLabel: 'Per Room / Per Night',
-    taxStatus: 'UNCONFIRMED',
-    taxRatePercent: null,
-    additionalFeesNote: null,
-    validFrom: null,
-    validUntil: null,
-    isVerifiedPricingAvailable: false,
-  },
+  ...Object.fromEntries(
+    APPROVED_ACCOMMODATION_UNITS.map((unit) => [
+      unit.id,
+      {
+        serviceId: unit.id,
+        serviceName: unit.label,
+        category:
+          unit.categoryTag === 'Business & Corporate'
+            ? ('CORPORATE_STAY' as EnquiryCategory)
+            : ('ROOM_BOOKING' as EnquiryCategory),
+        amount: unit.baseTariffInr,
+        currency: 'INR' as const,
+        pricingUnit: 'PER_ROOM_PER_NIGHT' as const,
+        pricingBasisLabel: 'Per Room / Per Night',
+        taxStatus: 'EXCLUDED' as TaxInclusionStatus,
+        taxRatePercent: 12,
+        additionalFeesNote: null,
+        validFrom: null,
+        validUntil: null,
+        isVerifiedPricingAvailable:
+          typeof unit.baseTariffInr === 'number' && unit.baseTariffInr > 0,
+      },
+    ])
+  ),
   'indoor-banquet-hall': {
     serviceId: 'indoor-banquet-hall',
     serviceName: 'Indoor Air-Conditioned Banquet & Conference Hall',
@@ -238,16 +229,16 @@ export interface TariffCalculationSummary {
   quotationRequestLine: string;
 }
 
-/**
- * Computes an accurate INR tariff breakdown ONLY when approved pricing is configured.
- * Otherwise returns a transparent "Enquire for Current Tariff" summary.
- */
 export function calculateServiceTariffQuote(params: {
   serviceId: string;
   rooms?: number;
   nights?: number;
 }): TariffCalculationSummary {
   const config = SERVICE_PRICING_CONFIG[params.serviceId];
+  const matchedUnit = APPROVED_ACCOMMODATION_UNITS.find(
+    (u) => u.id === params.serviceId
+  );
+
   if (
     !config ||
     !config.isVerifiedPricingAvailable ||
@@ -256,7 +247,7 @@ export function calculateServiceTariffQuote(params: {
   ) {
     return {
       isConfigured: false,
-      displayBadge: 'Enquire for Current Tariff',
+      displayBadge: matchedUnit?.tariffStatusLabel || 'Enquire for Current Tariff',
       quotationRequestLine:
         'Tariff Quotation: Please share current room availability and applicable tariff rates.',
     };

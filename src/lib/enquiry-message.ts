@@ -64,7 +64,7 @@ export function buildStructuredWhatsAppEnquiryMessage(
       }
       if (record.stationTransferRequired) {
         detailLines.push(
-          'Transit Requirement: Anpara Railway Station (~1.0 km) Cab / Transfer Enquiry'
+          'Transit Requirement: Anpara Railway Station Cab / Transfer Enquiry'
         );
       }
       if (record.specialRequests) {
@@ -98,7 +98,7 @@ export function buildStructuredWhatsAppEnquiryMessage(
       }
       if (record.stationTransferRequired) {
         detailLines.push(
-          'Transit Requirement: Anpara Railway Station (~1.0 km) Cab Assistance'
+          'Transit Requirement: Anpara Railway Station Cab Assistance'
         );
       }
       if (record.specialRequests) {
@@ -112,7 +112,7 @@ export function buildStructuredWhatsAppEnquiryMessage(
     case 'CAFE_ENQUIRY': {
       detailLines.push(
         '--- DINING ENQUIRY DETAILS ---',
-        `Dining Venue Preference: ${record.diningPreference || 'In-House Multicuisine Restaurant'}`,
+        `Dining Venue Preference: ${record.diningPreference || 'On-Site Restaurant'}`,
         `Preferred Date: ${record.diningDate}`,
         `Requested Time: ${record.requestedTime || 'Flexible'}`,
         `Number of Guests: ${record.guestCount} Guest(s)`
@@ -137,6 +137,7 @@ export function buildStructuredWhatsAppEnquiryMessage(
         `Event Type: ${record.eventType}`,
         `Preferred Event Date: ${record.eventDate}`,
         `Expected Guest Count: ${record.expectedGuests} Guests`,
+        `Seating Arrangement: ${record.seatingArrangement || 'Custom Layout (Discuss with Reception)'}`,
         `Preferred Venue: ${record.preferredVenue || 'Indoor Air-Conditioned Banquet & Conference Hall'}`,
         `Requested Duration / Session: ${record.requestedDuration || 'To be discussed'}`,
         `In-House Catering Enquiry: ${record.cateringRequired ? 'Yes, please share catering options' : 'Not requested / To be discussed'}`,

@@ -40,8 +40,8 @@ export const LocationMapSection: React.FC<LocationMapSectionProps> = ({
           </h2>
           <p className="text-fluid-body text-[#5C554E] mt-3">
             {lang === 'hi'
-              ? 'होटल श्री राम इंटरनेशनल राष्ट्रीय राजमार्ग-75 (औड़ी मोड़) पर अनपरा रेलवे स्टेशन से लगभग 1 किलोमीटर और अनपरा बस स्टैंड से 2 किलोमीटर की दूरी पर स्थित है।'
-              : 'Conveniently located at Auri More along National Highway 75 adjacent to Anpara Police Station, Hotel Shri Ram International is just 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand (Coordinates: 24.2076875, 82.7676875).'}
+              ? 'होटल श्री राम इंटरनेशनल राष्ट्रीय राजमार्ग-75 (औड़ी मोड़) पर अनपरा पुलिस स्टेशन के पास स्थित है (निर्देशांक: 24.2076875, 82.7676875 · प्लस कोड: 6Q59+33M)।'
+              : 'Situated directly at Auri More along National Highway 75 adjacent to Anpara Police Station, Hotel Shri Ram International provides convenient road access across the Anpara–Renusagar corridor and is approximately a 10–11 minute drive from Chandra Shekhar Azad Eco Park, Bina (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M).'}
           </p>
         </div>
 

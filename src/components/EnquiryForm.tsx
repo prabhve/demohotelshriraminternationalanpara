@@ -32,6 +32,10 @@ import {
   calculateServiceTariffQuote,
 } from '../config/enquiry-config';
 import {
+  SUPPORTED_EVENT_ENQUIRY_TYPES,
+  SUPPORTED_SEATING_ARRANGEMENTS,
+} from '../data/hotel';
+import {
   getTodayInIndiaDateString,
   addDaysToDateString,
   calculateStayNights,
@@ -107,24 +111,27 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
 
   // Dining / Cafe fields
   const [diningDate, setDiningDate] = useState<string>(todayStr);
-  const [requestedTime, setRequestedTime] = useState<string>('08:00 PM');
+  const [requestedTime, setRequestedTime] = useState<string>('08:00 PM (Dinner)');
   const [guestCount, setGuestCount] = useState<number>(4);
   const [diningPreference, setDiningPreference] = useState<string>(
-    'In-House Multicuisine Restaurant'
+    'On-Site Restaurant'
   );
   const [dietaryRequests, setDietaryRequests] = useState<string>('');
 
   // Banquet & Event fields
   const [eventType, setEventType] = useState<string>(
-    'Corporate Meeting / Conference'
+    SUPPORTED_EVENT_ENQUIRY_TYPES[0]
   );
   const [eventDate, setEventDate] = useState<string>(tomorrowStr);
   const [expectedGuests, setExpectedGuests] = useState<number>(50);
+  const [seatingArrangement, setSeatingArrangement] = useState<string>(
+    SUPPORTED_SEATING_ARRANGEMENTS[0]
+  );
   const [preferredVenue, setPreferredVenue] = useState<string>(
     'Indoor Air-Conditioned Banquet & Conference Hall'
   );
   const [requestedDuration, setRequestedDuration] = useState<string>(
-    'Full Day / Custom Session'
+    'Full Day Event'
   );
   const [cateringRequired, setCateringRequired] = useState<boolean>(true);
   const [roomBlockRequired, setRoomBlockRequired] = useState<boolean>(false);
@@ -340,6 +347,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       eventType: eventType.trim() || undefined,
       eventDate,
       expectedGuests,
+      seatingArrangement,
       preferredVenue,
       requestedDuration,
       cateringRequired,
@@ -924,7 +932,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         className="w-4 h-4 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B] shrink-0"
                       />
                       <Train className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
-                      <span>Anpara Station (~1 km) Cab Enquiry</span>
+                      <span>Anpara Railway Station Transfer Enquiry</span>
                     </label>
                   </div>
                 </>
@@ -1028,8 +1036,8 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         onChange={(e) => setDiningPreference(e.target.value)}
                         className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                       >
-                        <option value="In-House Multicuisine Restaurant">
-                          In-House Multicuisine Restaurant
+                        <option value="On-Site Restaurant">
+                          On-Site Restaurant
                         </option>
                         <option value="Family / Group Dining Table">
                           Family / Group Dining Table
@@ -1037,8 +1045,8 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         <option value="Corporate Group Lunch / Dinner">
                           Corporate Group Lunch / Dinner
                         </option>
-                        <option value="Hills Bar & Indoor Lounge Enquiry">
-                          Hills Bar &amp; Indoor Lounge Enquiry
+                        <option value="Indoor Bar & Lounge Enquiry">
+                          Indoor Bar &amp; Lounge Enquiry
                         </option>
                       </select>
                     </div>
@@ -1054,7 +1062,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         id="dietaryRequests"
                         type="text"
                         maxLength={300}
-                        placeholder="e.g. Pure Vegetarian North Indian / Non-Veg / Jain"
+                        placeholder="e.g. Vegetarian / Non-Veg / Group Meal Requirement"
                         value={dietaryRequests}
                         onChange={(e) => setDietaryRequests(e.target.value)}
                         className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
@@ -1081,18 +1089,11 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         onChange={(e) => setEventType(e.target.value)}
                         className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
                       >
-                        <option value="Corporate Meeting / Conference">
-                          Corporate Meeting / Conference
-                        </option>
-                        <option value="Family Celebration / Birthday">
-                          Family Celebration / Birthday
-                        </option>
-                        <option value="Engagement / Wedding Reception">
-                          Engagement / Wedding Reception
-                        </option>
-                        <option value="Official Seminar / Training">
-                          Official Seminar / Training
-                        </option>
+                        {SUPPORTED_EVENT_ENQUIRY_TYPES.map((typeOption) => (
+                          <option key={typeOption} value={typeOption}>
+                            {typeOption}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -1138,7 +1139,28 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label
+                        htmlFor="seatingArrangement"
+                        className="block text-xs font-semibold text-[#292522] mb-1.5"
+                      >
+                        Seating Arrangement
+                      </label>
+                      <select
+                        id="seatingArrangement"
+                        value={seatingArrangement}
+                        onChange={(e) => setSeatingArrangement(e.target.value)}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm bg-[#F6F1E8] border border-[#E4D8C9] rounded-md focus:outline-none focus:border-[#5B202B]"
+                      >
+                        {SUPPORTED_SEATING_ARRANGEMENTS.map((layout) => (
+                          <option key={layout} value={layout}>
+                            {layout}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     <div>
                       <label
                         htmlFor="requestedDuration"
@@ -1167,7 +1189,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
 
                     <div>
                       <label
-                        htmlFor=" preferredVenue"
+                        htmlFor="preferredVenue"
                         className="block text-xs font-semibold text-[#292522] mb-1.5"
                       >
                         <span className="inline-flex items-center gap-1">
@@ -1200,7 +1222,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                         className="w-4 h-4 rounded border-[#E4D8C9] text-[#5B202B] focus:ring-[#5B202B] shrink-0"
                       />
                       <Utensils className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
-                      <span>Include In-House Multicuisine Catering Quote</span>
+                      <span>Include In-House Event Catering Quote</span>
                     </label>
 
                     <label
@@ -1544,8 +1566,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                   Auri More, Near Police Station, NH-75, Anpara, Sonbhadra,
                   Uttar Pradesh 231225
                 </strong>{' '}
-                (1.0 km from Anpara Railway Station) — independent of similarly
-                named properties in Varanasi.
+                (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M) —
+                independent of similarly named properties in Varanasi,
+                Coimbatore, or Lucknow.
               </div>
             </div>
           </div>

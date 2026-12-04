@@ -109,7 +109,7 @@ export default function HomePage() {
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-[#E8DDD0]/80">
               <Train className="w-3.5 h-3.5 text-[#B8955E] shrink-0" />
-              <span>1.0 km from Anpara Railway Station</span>
+              <span>Plus Code: 6Q59+33M · NH-75 Corridor</span>
             </span>
           </div>
 
@@ -153,10 +153,10 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
-                    Property Scale
+                    Property Scale · Est. {HOTEL_CONFIG.establishedYear}
                   </p>
                   <p className="text-sm font-semibold text-[#292522] mt-0.5">
-                    40 Guest Rooms · 3 Floors
+                    {HOTEL_CONFIG.totalRooms} AC Guest Rooms · {HOTEL_CONFIG.totalFloors} Floors
                   </p>
                 </div>
               </div>
@@ -167,10 +167,10 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
-                    Standard Timings
+                    24-Hour Front Desk
                   </p>
                   <p className="text-sm font-semibold text-[#292522] mt-0.5 tabular-nums">
-                    Check-in 11:00 AM · Check-out 11:30 AM
+                    Check-in {HOTEL_CONFIG.timings.checkIn} · Check-out {HOTEL_CONFIG.timings.checkOut}
                   </p>
                 </div>
               </div>
@@ -181,24 +181,24 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
-                    In-House Hospitality
+                    On-Site Dining &amp; Events
                   </p>
                   <p className="text-sm font-semibold text-[#292522] mt-0.5">
-                    Platinum Cafe, Hills Bar &amp; Banquet Hall
+                    Restaurant, Platinum Cafe, Hills Bar &amp; Banquet
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-md bg-[#F6F1E8] border border-[#E4D8C9] flex items-center justify-center text-[#5B202B] shrink-0">
-                  <Train className="w-5 h-5" />
+                  <MapPin className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[#73745F]">
-                    Rail &amp; Highway Access
+                    Highway &amp; Rail Connectivity
                   </p>
                   <p className="text-sm font-semibold text-[#292522] mt-0.5">
-                    1.0 km Anpara Station · NH-75 Auri More
+                    Auri More, NH-75 · ~1.0 km to Railway Station
                   </p>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export default function HomePage() {
                         Three-Storey Elevation
                       </p>
                       <p className="text-[11px] text-[#73745F]">
-                        40 furnished rooms across 3 floors
+                        Verified exterior at Auri More, NH-75
                       </p>
                     </div>
                   </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
                     <p className="text-xs text-[#E8DDD0] mt-2 leading-relaxed">
                       Positioned at Auri More for engineers, project officials,
                       and families visiting Anpara Thermal Power Station,
-                      Renusagar, and NCL coal projects.
+                      Renusagar, and regional industrial projects.
                     </p>
                   </div>
                 </div>
@@ -302,26 +302,26 @@ export default function HomePage() {
                   <strong className="text-[#292522]">
                     Hotel Shri Ram International
                   </strong>{' '}
-                  (also cataloged across travel directories as{' '}
-                  <em>Hotel Sriram International</em>) is an established
-                  three-storey hotel located directly at Auri More, Near Police
-                  Station, along National Highway 75 in Anpara, Sonbhadra
-                  district, Uttar Pradesh (PIN 231225).
+                  (also indexed as <em>Hotel Sriram International</em>, serving
+                  Anpara since {HOTEL_CONFIG.establishedYear}) is a three-storey
+                  hospitality property located directly at Auri More, Near
+                  Police Station, along National Highway 75 in Anpara,
+                  Sonbhadra district, Uttar Pradesh (PIN 231225 · Plus Code:
+                  6Q59+33M).
                 </p>
                 <p className="text-fluid-body text-[#5C554E]">
-                  Designed with warm ivory architectural panels, maroon fascia
-                  detailing, arched glass windows, and a gated driveway, the
-                  property houses{' '}
+                  Recognizable by its warm ivory and burgundy facade, arched
+                  glass windows, and gated forecourt, the property features{' '}
                   <strong className="text-[#292522]">
-                    40 furnished air-conditioned guest rooms
+                    {HOTEL_CONFIG.totalRooms} furnished air-conditioned guest
+                    rooms
                   </strong>
-                  , the ground-floor{' '}
-                  <strong className="text-[#292522]">Platinum Cafe</strong>{' '}
-                  entrance canopy, an in-house multicuisine restaurant,{' '}
+                  , an in-house multicuisine restaurant, the ground-floor{' '}
+                  <strong className="text-[#292522]">Platinum Cafe</strong>,{' '}
                   <strong className="text-[#292522]">
                     Hills Bar &amp; Lounge
                   </strong>
-                  , and a spacious indoor banquet hall.
+                  , and an indoor air-conditioned banquet &amp; conference hall.
                 </p>
 
                 {/* Editorial Key Pillars */}
@@ -330,11 +330,12 @@ export default function HomePage() {
                     <Building2 className="w-5 h-5 text-[#5B202B] shrink-0 mt-0.5" />
                     <div>
                       <h3 className="text-sm font-semibold text-[#292522]">
-                        40 Rooms Across 3 Floors
+                        {HOTEL_CONFIG.totalRooms} AC Rooms · 3 Floors
                       </h3>
                       <p className="text-xs text-[#5C554E] mt-1 leading-relaxed">
-                        Air-conditioned rooms with elevator access, backup
-                        generator, and attentive 24-hour reception service.
+                        Furnished air-conditioned guest rooms with passenger
+                        elevator access, 24-hour generator backup, and 24-hour
+                        front desk assistance.
                       </p>
                     </div>
                   </div>
@@ -343,11 +344,12 @@ export default function HomePage() {
                     <Utensils className="w-5 h-5 text-[#5B202B] shrink-0 mt-0.5" />
                     <div>
                       <h3 className="text-sm font-semibold text-[#292522]">
-                        Platinum Cafe &amp; Hills Bar
+                        Restaurant, Platinum Cafe &amp; Hills Bar
                       </h3>
                       <p className="text-xs text-[#5C554E] mt-1 leading-relaxed">
-                        Freshly prepared North Indian vegetarian and
-                        non-vegetarian meals, room service, and indoor lounge.
+                        North Indian, Tandoor, and Chinese dining, morning
+                        breakfast, Platinum Cafe refreshments, room service, and
+                        Hills Bar &amp; Lounge.
                       </p>
                     </div>
                   </div>
@@ -359,8 +361,9 @@ export default function HomePage() {
                         Indoor Banquet &amp; Event Hall
                       </h3>
                       <p className="text-xs text-[#5C554E] mt-1 leading-relaxed">
-                        Air-conditioned venue with raised stage for corporate
-                        meetings, receptions, and family gatherings.
+                        Air-conditioned function hall with raised stage for
+                        weddings, engagements, birthdays, corporate meetings,
+                        and family gatherings.
                       </p>
                     </div>
                   </div>
@@ -369,11 +372,12 @@ export default function HomePage() {
                     <Car className="w-5 h-5 text-[#5B202B] shrink-0 mt-0.5" />
                     <div>
                       <h3 className="text-sm font-semibold text-[#292522]">
-                        1.0 km to Anpara Station
+                        NH-75 Auri More &amp; Bina Eco Park
                       </h3>
                       <p className="text-xs text-[#5C554E] mt-1 leading-relaxed">
-                        Immediate highway connectivity at Auri More with on-site
-                        vehicle parking and station cab assistance.
+                        Direct NH-75 highway access adjacent to Anpara Police
+                        Station, ~1.0 km from Anpara Railway Station, and ~10–11
+                        minutes from Bina Eco Park.
                       </p>
                     </div>
                   </div>
@@ -394,9 +398,9 @@ export default function HomePage() {
                   </div>
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <div>
-                      <dt className="text-[#73745F] inline">Canonical Entity: </dt>
+                      <dt className="text-[#73745F] inline">Property Scale: </dt>
                       <dd className="font-semibold text-[#292522] inline">
-                        Hotel Shri Ram International (Hotel Sriram International)
+                        {HOTEL_CONFIG.totalRooms} AC Rooms · {HOTEL_CONFIG.totalFloors} Floors (Est. {HOTEL_CONFIG.establishedYear})
                       </dd>
                     </div>
                     <div>
@@ -406,32 +410,32 @@ export default function HomePage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#73745F] inline">Room Inventory: </dt>
-                      <dd className="font-semibold text-[#292522] inline">
-                        40 Furnished AC Rooms across 3 Floors
+                      <dt className="text-[#73745F] inline">Plus Code &amp; GPS: </dt>
+                      <dd className="font-semibold text-[#292522] inline tabular-nums">
+                        6Q59+33M · 24.2076875, 82.7676875
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#73745F] inline">Check-In / Out: </dt>
                       <dd className="font-semibold text-[#292522] inline tabular-nums">
-                        11:00 AM / 11:30 AM
+                        {HOTEL_CONFIG.timings.checkIn} / {HOTEL_CONFIG.timings.checkOut} (24-Hour Front Desk)
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#73745F] inline">Transit Access: </dt>
+                      <dt className="text-[#73745F] inline">Rail &amp; Eco Park: </dt>
                       <dd className="font-semibold text-[#292522] inline">
-                        1.0 km Anpara Railway Station · 2.0 km Bus Stand
+                        ~1.0 km to Railway Station · ~10–11 Mins to Bina Eco Park
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#73745F] inline">Reservations: </dt>
                       <dd className="font-semibold text-[#292522] inline tabular-nums">
-                        WhatsApp +91 95986 14567 · 05446 274049
+                        WhatsApp {HOTEL_CONFIG.contact.mobileDisplay} · {HOTEL_CONFIG.contact.landlineDisplay}
                       </dd>
                     </div>
                   </dl>
                   <p className="text-[11px] text-[#73745F] pt-1 border-t border-[#E4D8C9]">
-                    Note: Independent hospitality property in Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225) — distinct from any similarly named properties in Varanasi.
+                    Note: Independent hospitality property in Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225) — distinct from any similarly named properties in Varanasi, Coimbatore, or Lucknow.
                   </p>
                 </div>
               </div>
@@ -451,7 +455,7 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div className="max-w-3xl">
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
-                  Dining Experience · Restaurant, Cafe &amp; Lounge
+                  Dining Experience · Multicuisine Restaurant, Platinum Cafe &amp; Hills Bar
                 </p>
                 <h2
                   className="text-fluid-section font-semibold text-[#292522]"
@@ -460,18 +464,19 @@ export default function HomePage() {
                       "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                   }}
                 >
-                  Multicuisine Restaurant, Platinum Cafe &amp; Hills Bar
+                  In-House Multicuisine Restaurant, Platinum Cafe &amp; Hills Bar
                 </h2>
                 <p className="text-fluid-body text-[#5C554E] mt-3">
-                  From morning tea and breakfast beneath the ground-floor{' '}
-                  <strong className="text-[#292522]">Platinum Cafe</strong>{' '}
-                  canopy to freshly prepared North Indian lunches, dinners, and
-                  evening relaxation at{' '}
+                  Savor freshly prepared North Indian, Tandoor, and Chinese
+                  dishes at our in-house multicuisine restaurant, enjoy tea,
+                  coffee, and refreshments at the ground-floor{' '}
+                  <strong className="text-[#292522]">Platinum Cafe</strong>, or
+                  unwind at the indoor{' '}
                   <strong className="text-[#292522]">
                     Hills Bar &amp; Lounge
                   </strong>
-                  , our in-house dining facilities serve both resident guests
-                  and local visitors in Anpara.
+                  . Room service and corporate group meal packages are available
+                  daily.
                 </p>
               </div>
 
@@ -481,7 +486,7 @@ export default function HomePage() {
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FFFFFF] hover:bg-[#E8DDD0] text-[#292522] border border-[#E4D8C9] text-xs font-semibold rounded-md transition-colors shadow-2xs"
                 >
                   <Utensils className="w-3.5 h-3.5 text-[#5B202B] shrink-0" />
-                  <span>Explore Dining</span>
+                  <span>Explore Menu &amp; Dining</span>
                 </Link>
                 <Link
                   href="/dining#booking"
@@ -493,9 +498,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Editorial Asymmetric Split Layout for Platinum Cafe & Hills Bar */}
+            {/* Editorial Asymmetric Split Layout for Platinum Cafe / Restaurant & Bar Lounge */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-              {/* Platinum Cafe & Multicuisine Restaurant Showcase */}
+              {/* Platinum Cafe Frontage & Multicuisine Restaurant Showcase */}
               <article className="group card-3d-hover lg:col-span-7 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
                   <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
@@ -510,7 +515,7 @@ export default function HomePage() {
                       className="img-zoom-subtle w-full h-full object-cover"
                     />
                     <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 px-3 py-1 rounded bg-[#5B202B] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
-                      Ground-Floor Frontage · Auri More
+                      07:30 AM – 10:30 PM · Restaurant, Cafe &amp; Room Service
                     </div>
                   </div>
                   <div className="p-5 sm:p-8">
@@ -521,34 +526,41 @@ export default function HomePage() {
                           "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                       }}
                     >
-                      In-House Multicuisine Restaurant &amp; Platinum Cafe
+                      In-House Multicuisine Restaurant &amp; Ground-Floor Platinum Cafe
                     </h3>
                     <p className="text-sm text-[#5C554E] leading-relaxed mb-5">
-                      Welcoming hotel residents, corporate officials, and
-                      walk-in families from Anpara, our kitchen prepares fresh
-                      North Indian vegetarian and non-vegetarian dishes,
-                      tandoori breads, and Chinese accompaniments with table
-                      service and room service support.
+                      Our on-site multicuisine restaurant and ground-floor{' '}
+                      <strong className="text-[#292522]">Platinum Cafe</strong>{' '}
+                      serve freshly cooked North Indian curries, Tandoor breads
+                      and kebabs, Indo-Chinese specialties, morning breakfast,
+                      and quick refreshments for resident guests, highway
+                      travellers, and families at Auri More.
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#292522]">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
                         <span>
-                          Confirmed Cuisines: North Indian &amp; Chinese
+                          North Indian, Tandoor &amp; Chinese (Veg &amp; Non-Veg)
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                        <span>Vegetarian &amp; Non-Vegetarian Preparation</span>
+                        <span>
+                          Ground-Floor Platinum Cafe Tea, Coffee &amp; Snacks
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                        <span>Ground-Floor Platinum Cafe Canopy</span>
+                        <span>
+                          Morning Breakfast &amp; Executive Thali Meals
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                        <span>In-Room Dining Service for Resident Guests</span>
+                        <span>
+                          In-Room Dining &amp; Corporate Group Meal Plans
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -556,11 +568,11 @@ export default function HomePage() {
 
                 <div className="px-5 sm:px-8 py-4 bg-[#F6F1E8]/70 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-3">
                   <Link
-                    href="/dining#booking"
+                    href="/dining"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-1"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                    <span>Send Dining Enquiry</span>
+                    <Utensils className="w-3.5 h-3.5 shrink-0" />
+                    <span>View Culinary Highlights &amp; Menu</span>
                   </Link>
                   <a
                     href={`tel:${HOTEL_CONFIG.contact.mobileTel}`}
@@ -572,13 +584,13 @@ export default function HomePage() {
                 </div>
               </article>
 
-              {/* Hills Bar & Lounge Showcase */}
+              {/* Bar & Lounge Showcase */}
               <article className="group card-3d-hover lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs">
                 <div>
                   <div className="relative aspect-16/10 bg-[#292522] overflow-hidden">
                     <Image
                       src="/assets/hotel/dining/hills-bar-lounge.jpg"
-                      alt="Hills Bar and Lounge counter inside Hotel Shri Ram International, Anpara"
+                      alt="Hills Bar and Indoor Lounge counter inside Hotel Shri Ram International, Anpara"
                       width={2000}
                       height={1325}
                       loading="lazy"
@@ -587,7 +599,7 @@ export default function HomePage() {
                       className="img-zoom-subtle w-full h-full object-cover"
                     />
                     <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 px-3 py-1 rounded bg-[#292522]/90 text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-wider border border-[#B8955E]/40">
-                      On-Site Indoor Lounge
+                      Hills Bar &amp; Lounge · 12:00 PM – 10:30 PM
                     </div>
                   </div>
                   <div className="p-5 sm:p-8">
@@ -598,32 +610,36 @@ export default function HomePage() {
                           "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
                       }}
                     >
-                      Hills Bar &amp; Lounge
+                      Hills Bar &amp; Indoor Lounge
                     </h3>
                     <p className="text-sm text-[#5C554E] leading-relaxed mb-5">
-                      Located inside Hotel Shri Ram International,{' '}
+                      Relax after a workday or highway journey at our indoor{' '}
                       <strong className="text-[#292522]">
                         Hills Bar &amp; Lounge
-                      </strong>{' '}
-                      features an illuminated beverage counter and
-                      air-conditioned indoor seating for guests looking to
-                      unwind in the evening.
+                      </strong>
+                      , featuring a contemporary illuminated counter,
+                      air-conditioned lounge seating, beverages, and freshly
+                      prepared tandoor and Chinese starters.
                     </p>
 
                     <div className="space-y-2.5 text-xs text-[#292522]">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
                         <span>
-                          Dedicated Indoor Bar Counter &amp; Lounge Seating
+                          Air-Conditioned Indoor Bar &amp; Lounge Counter
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                        <span>Evening Refreshments &amp; Starters</span>
+                        <span>
+                          Tandoor Platters, Starters &amp; Lounge Refreshments
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-[#5B202B] shrink-0" />
-                        <span>Convenient On-Property Access for Residents</span>
+                        <span>
+                          Table Reservations &amp; Hospitality Support via Desk
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -634,7 +650,7 @@ export default function HomePage() {
                     href="/dining"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-1"
                   >
-                    <span>Explore Dining</span>
+                    <span>Explore Hills Bar &amp; Lounge</span>
                   </Link>
                   <a
                     href={diningWhatsAppUrl}
@@ -643,7 +659,7 @@ export default function HomePage() {
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-1"
                   >
                     <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                    <span>Quick WhatsApp Dining Chat</span>
+                    <span>Enquire on WhatsApp</span>
                   </a>
                 </div>
               </article>
@@ -776,11 +792,11 @@ export default function HomePage() {
                           {renderFacilityIcon(amenity.id)}
                         </span>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#73745F]">
-                          {amenity.category}
+                          {amenity.categoryGroup}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-[#B8955E] shrink-0">
-                        0{idx + 1}
+                      <span className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E4D8C9] text-[10px] font-semibold text-[#5B202B] shrink-0">
+                        {amenity.statusLabel}
                       </span>
                     </div>
                     <h3
@@ -795,6 +811,17 @@ export default function HomePage() {
                     <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
                       {amenity.description}
                     </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#E4D8C9]/70 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono text-[#73745F]">
+                      0{idx + 1}
+                    </span>
+                    <Link
+                      href={`/contact?type=${amenity.enquiryType}#booking`}
+                      className="text-xs font-semibold text-[#5B202B] hover:underline"
+                    >
+                      {amenity.enquiryCtaLabel} →
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -1012,10 +1039,12 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="text-xs text-[#E8DDD0]/85 leading-relaxed">
-                Established three-storey hotel with 40 air-conditioned guest
-                rooms, ground-floor Platinum Cafe, in-house multicuisine
-                restaurant, Hills Bar &amp; Lounge, and indoor banquet hall at
-                Auri More, NH-75, Anpara, Sonbhadra, Uttar Pradesh – 231225.
+                Three-storey hospitality property (Est. {HOTEL_CONFIG.establishedYear}) offering{' '}
+                {HOTEL_CONFIG.totalRooms} furnished air-conditioned guest rooms,
+                in-house multicuisine restaurant, ground-floor Platinum Cafe,
+                Hills Bar &amp; Lounge, and an indoor banquet &amp; conference
+                hall at Auri More, Near Police Station, NH-75, Anpara,
+                Sonbhadra, Uttar Pradesh – 231225.
               </p>
               <p className="text-xs text-[#B8955E]">
                 होटल श्री राम इंटरनेशनल · औड़ी मोड़, पुलिस स्टेशन के पास, अनपरा,
@@ -1033,7 +1062,7 @@ export default function HomePage() {
                   { href: '/', label: 'Home' },
                   { href: '/about', label: 'About the Hotel' },
                   { href: '/accommodation', label: 'Accommodation' },
-                  { href: '/dining', label: 'Dining & Hills Bar' },
+                  { href: '/dining', label: 'Dining & Lounge' },
                   { href: '/facilities', label: 'Banquet & Facilities' },
                   { href: '/gallery', label: 'Photo Gallery' },
                   { href: '/location', label: 'Map & Location' },
@@ -1060,7 +1089,7 @@ export default function HomePage() {
               <ul className="space-y-2.5 text-xs text-[#E8DDD0]/85">
                 <li>
                   Auri More, Near Police Station, NH-75, Anpara, Sonbhadra,
-                  Uttar Pradesh 231225, India
+                  Uttar Pradesh 231225, India (Plus Code: 6Q59+33M)
                 </li>
                 <li className="tabular-nums">
                   Mobile / WhatsApp:{' '}
@@ -1101,14 +1130,23 @@ export default function HomePage() {
                 Check-In: {HOTEL_CONFIG.timings.checkIn} · Check-Out:{' '}
                 {HOTEL_CONFIG.timings.checkOut}
               </p>
-              <div className="pt-2 space-y-2 text-xs">
+              <div className="pt-2 space-y-1.5 text-xs">
                 <a
                   href={HOTEL_CONFIG.ratingsAndSources.googleMaps.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
-                  <span>Google Business Profile (Anpara)</span>
+                  <span>Google Maps (~3.7/5)</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.googleMaps.googleHotelsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Google Hotels Entity Profile</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
@@ -1117,7 +1155,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
-                  <span>Justdial Anpara Directory</span>
+                  <span>Justdial Sonbhadra (3.7/5 · 851 Ratings)</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
                 <a
@@ -1127,6 +1165,24 @@ export default function HomePage() {
                   className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
                 >
                   <span>Tripadvisor Anpara Listing</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.bharatibiz.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Bharatibiz Directory Record</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+                <a
+                  href={HOTEL_CONFIG.ratingsAndSources.restaurantGuru.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#E8DDD0]/85 hover:text-[#B8955E] py-0.5"
+                >
+                  <span>Restaurant Guru Anpara</span>
                   <ExternalLink className="w-3 h-3 shrink-0" />
                 </a>
               </div>
@@ -1139,8 +1195,9 @@ export default function HomePage() {
               (Sonbhadra, Uttar Pradesh – 231225). All rights reserved.
             </p>
             <p className="text-[11px] text-[#B8955E]">
-              Located at Auri More, Anpara, Sonbhadra (231225) — independent of
-              similarly named properties in Varanasi.
+              Located at Auri More, Near Police Station, NH-75, Anpara,
+              Sonbhadra (231225) — independent of similarly named properties in
+              Varanasi, Coimbatore, or Lucknow.
             </p>
           </div>
         </div>

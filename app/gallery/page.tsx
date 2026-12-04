@@ -12,7 +12,7 @@ export default function GalleryPage() {
       pageKey="gallery"
       eyebrow="Authentic Property Photography · Anpara, Sonbhadra"
       h1Title="Photo Gallery — Hotel Shri Ram International, Auri More, Anpara"
-      introSummary="Browse authentic photographs of Hotel Shri Ram International at Auri More, Near Police Station, Anpara (PIN 231225), including the three-storey facade, Platinum Cafe canopy, furnished AC guest rooms, Hills Bar & Lounge, and indoor banquet hall."
+      introSummary="Browse authentic photographs of Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara (PIN 231225), including the three-storey facade, Platinum Cafe entrance signage, air-conditioned guest room interior, indoor bar counter, and banquet hall."
     >
       <PhotoGalleryClient />
     </SubpageLayout>

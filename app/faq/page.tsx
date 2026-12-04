@@ -13,9 +13,9 @@ export default function FaqPage() {
     <SubpageLayout
       pageKey="faq"
       includeFaqSchema={true}
-      eyebrow="Answer-First Guest Information · AEO & GEO Ready"
+      eyebrow="Answer-First Guest Information · Direct Property Guidance"
       h1Title="Frequently Asked Questions — Hotel Shri Ram International, Anpara"
-      introSummary="Direct, verified answers to common guest questions about Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 — covering property location, check-in timings (11:00 AM / 11:30 AM), 40 AC rooms, dining, banquet hall, and WhatsApp booking."
+      introSummary="Direct, verified answers to common guest questions about Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 — covering our 40 AC guest rooms, check-in timings (11:00 AM / 11:30 AM), railway station proximity (~1.0 km), multicuisine dining, Hills Bar & Lounge, banquet hall packages, and WhatsApp booking."
     >
       <section className="sri-section bg-[#F6F1E8] border-b border-[#E4D8C9]">
         <div className="sri-container max-w-4xl">
@@ -30,7 +30,7 @@ export default function FaqPage() {
               Verified Property, Location &amp; Reservation Answers
             </h2>
             <p className="text-fluid-body text-[#5C554E] mt-2">
-              All answers below reflect the visible, verified facts for Hotel
+              All answers below reflect the verified property details for Hotel
               Shri Ram International in Anpara, Sonbhadra (PIN 231225).
             </p>
           </div>

@@ -70,6 +70,7 @@ export interface EnquirySubmissionPayload {
   eventType?: string;
   eventDate?: string;
   expectedGuests?: number;
+  seatingArrangement?: string;
   preferredVenue?: string;
   requestedDuration?: string;
   cateringRequired?: boolean;
@@ -116,6 +117,7 @@ export interface ValidatedEnquiryRecord {
   eventType?: string;
   eventDate?: string;
   expectedGuests?: number;
+  seatingArrangement?: string;
   preferredVenue?: string;
   requestedDuration?: string;
   cateringRequired?: boolean;
@@ -176,6 +178,7 @@ const rawEnquirySchema = z.object({
   eventType: z.string().max(120).optional(),
   eventDate: z.string().max(20).optional(),
   expectedGuests: z.number().int().min(5).max(1000).optional(),
+  seatingArrangement: z.string().max(150).optional(),
   preferredVenue: z.string().max(150).optional(),
   requestedDuration: z.string().max(100).optional(),
   cateringRequired: z.boolean().optional(),
@@ -359,7 +362,7 @@ export function validateEnquiryPayload(
     record.guestCount = guestCount;
     record.diningPreference =
       sanitizeInputText(input.diningPreference, 120) ||
-      'In-House Multicuisine Restaurant';
+      'On-Site Restaurant';
     record.dietaryRequests = sanitizeInputText(input.dietaryRequests, 350);
   } else if (input.enquiryType === 'BANQUET_EVENT') {
     const eventDate = (input.eventDate || '').trim();
@@ -375,7 +378,7 @@ export function validateEnquiryPayload(
     const cleanEventType = sanitizeInputText(input.eventType, 100);
     if (cleanEventType.length < 2) {
       fieldErrors.eventType =
-        'Please specify the type of event (e.g. Corporate Meeting, Reception, Family Gathering).';
+        'Please specify the type of event (e.g. Wedding Function, Corporate Meeting, Family Gathering).';
     }
 
     const expectedGuests =
@@ -388,6 +391,9 @@ export function validateEnquiryPayload(
     record.eventType = cleanEventType;
     record.eventDate = eventDate;
     record.expectedGuests = expectedGuests;
+    record.seatingArrangement =
+      sanitizeInputText(input.seatingArrangement, 120) ||
+      'Custom Layout (Discuss with Reception)';
     record.preferredVenue =
       sanitizeInputText(input.preferredVenue, 120) ||
       'Indoor Air-Conditioned Banquet & Conference Hall';

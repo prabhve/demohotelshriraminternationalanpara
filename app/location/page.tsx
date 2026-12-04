@@ -13,38 +13,43 @@ export default function LocationPage() {
   return (
     <SubpageLayout
       pageKey="location"
-      eyebrow="Auri More, Near Police Station, NH-75 · PIN 231225"
+      eyebrow="Auri More, Near Police Station, NH-75 · PIN 231225 · Plus Code 6Q59+33M"
       h1Title="Location, Map & Directions — Hotel Shri Ram International, Anpara"
-      introSummary="Find Hotel Shri Ram International at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225 (GPS: 24.2076875, 82.7676875; Plus Code: 6Q59+J83) — just 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand."
+      introSummary="Find Hotel Shri Ram International at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225 (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M) — with direct highway frontage and ~10–11 minutes drive to Chandra Shekhar Azad Eco Park, Bina."
     >
       {/* Answer-First How to Reach Block */}
       <section className="bg-[#FFFFFF] border-b border-[#E4D8C9] py-6">
         <div className="sri-container grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="p-4 bg-[#F6F1E8] border border-[#E4D8C9] rounded-xl">
             <div className="flex items-center gap-2 font-semibold text-[#5B202B] mb-1">
-              <Train className="w-4 h-4" />
-              <span>By Rail (Anpara Railway Station – 1.0 km)</span>
-            </div>
-            <p className="text-[#5C554E] leading-relaxed">
-              Exit Anpara Railway Station and proceed 1.0 km (~3 minutes by auto or cab) to Auri More junction adjacent to Anpara Police Station on NH-75.
-            </p>
-          </div>
-          <div className="p-4 bg-[#F6F1E8] border border-[#E4D8C9] rounded-xl">
-            <div className="flex items-center gap-2 font-semibold text-[#5B202B] mb-1">
               <Navigation className="w-4 h-4" />
-              <span>By Road (Anpara Bus Stand – 2.0 km / NH-75)</span>
+              <span>Highway Frontage (Auri More, NH-75)</span>
             </div>
             <p className="text-[#5C554E] leading-relaxed">
-              Situated directly along National Highway 75 at Auri More, 2.0 km (~5 minutes drive) from Anpara Bus Stand with on-site forecourt vehicle parking.
+              Situated directly along National Highway 75 at Auri More junction,
+              immediately adjacent to Anpara Police Station with on-site
+              forecourt vehicle parking.
             </p>
           </div>
           <div className="p-4 bg-[#F6F1E8] border border-[#E4D8C9] rounded-xl">
             <div className="flex items-center gap-2 font-semibold text-[#5B202B] mb-1">
               <MapPin className="w-4 h-4" />
-              <span>Industrial Power Corridor (3.5 – 4.2 km)</span>
+              <span>Chandra Shekhar Azad Eco Park, Bina (~10–11 Mins)</span>
             </div>
             <p className="text-[#5C554E] leading-relaxed">
-              8–10 minutes drive along NH-75 from Anpara Thermal Power Station, Hindalco Renusagar Power Plant, and regional NCL coal projects.
+              Reported on Google Hotels at approximately a 10 to 11 minute drive
+              from the property along the Anpara–Bina road corridor.
+            </p>
+          </div>
+          <div className="p-4 bg-[#F6F1E8] border border-[#E4D8C9] rounded-xl">
+            <div className="flex items-center gap-2 font-semibold text-[#5B202B] mb-1">
+              <Train className="w-4 h-4" />
+              <span>Anpara Railway Station (~1.0 km · 3–5 Mins)</span>
+            </div>
+            <p className="text-[#5C554E] leading-relaxed">
+              Located approximately 1.0 km (~3–5 minutes by auto or taxi) from
+              Anpara Railway Station and 5–10 minutes from Anpara Thermal Power
+              Station.
             </p>
           </div>
         </div>
@@ -55,7 +60,7 @@ export default function LocationPage() {
       <section className="bg-[#F6F1E8] py-8 border-b border-[#E4D8C9]">
         <div className="sri-container flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-[#292522] font-medium">
-            Need station transfer assistance or front-desk directions at{' '}
+            Need local station transfer guidance or front-desk directions at{' '}
             <span className="font-semibold">{HOTEL_CONFIG.address.full}</span>?
           </p>
           <Link

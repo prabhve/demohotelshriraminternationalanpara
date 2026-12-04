@@ -232,9 +232,10 @@ async function runTests() {
         customerName: 'Amitabh Mishra',
         phone: '9876543210',
         privacyConsent: true,
-        eventType: 'Engagement / Ring Ceremony',
+        eventType: 'Engagement',
         eventDate: twoDaysLater,
         expectedGuests: 120,
+        seatingArrangement: 'Cluster / Round Table',
         cateringRequired: true,
         roomBlockRequired: true,
       },
@@ -243,8 +244,9 @@ async function runTests() {
     assert.equal(res.success, true);
     const msg = buildStructuredWhatsAppEnquiryMessage(res.data);
     assert.ok(msg.includes('--- BANQUET & EVENT ENQUIRY DETAILS ---'));
-    assert.ok(msg.includes('Event Type: Engagement / Ring Ceremony'));
+    assert.ok(msg.includes('Event Type: Engagement'));
     assert.ok(msg.includes('Expected Guest Count: 120 Guests'));
+    assert.ok(msg.includes('Seating Arrangement: Cluster / Round Table'));
     console.log('✓ Test 9 Passed: Banquet / Event enquiry validation & WhatsApp template');
   }
 

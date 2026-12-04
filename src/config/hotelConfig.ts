@@ -1,7 +1,27 @@
 /**
  * Central Hotel Configuration for
- * Hotel Shri Ram International – Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ * Hotel Shri Ram International – Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ *
+ * Wired directly to the Central Property Fact Registry (src/data/hotel/*).
+ * Any future edit to room categories, tariffs, facilities, dining, banquet packages,
+ * contact numbers, or timings in src/data/hotel/* automatically updates the entire website.
  */
+
+import {
+  APPROVED_ACCOMMODATION_UNITS,
+  APPROVED_TOTAL_FLOORS,
+  APPROVED_TOTAL_ROOM_COUNT,
+  CONTACT_FACTS,
+  FACILITIES_CATALOG,
+  HOTEL_HISTORY_FACTS,
+  HOTEL_IDENTITY_FACTS,
+  KNOWN_PROPERTY_SOURCES,
+  POLICY_FACTS,
+  PUBLIC_REVIEW_DIRECTORIES,
+  VERIFIED_LOCAL_LANDMARKS,
+  type FactVerificationStatus,
+  type FacilityCategoryGroup,
+} from '../data/hotel';
 
 export interface RoomPreferenceOption {
   id: string;
@@ -19,6 +39,9 @@ export interface RoomPreferenceOption {
   imageSrc: string;
   imageAlt: string;
   inclusions: string[];
+  tariffDisplay: string;
+  verificationStatus: FactVerificationStatus;
+  sourceNote: string;
 }
 
 export interface GalleryPhotoItem {
@@ -43,43 +66,67 @@ export interface HeroSlideItem {
   objectPosition?: string;
 }
 
+export interface VerifiedFacilityConfigItem {
+  id: string;
+  title: string;
+  hindiTitle: string;
+  description: string;
+  hindiDescription: string;
+  category: string;
+  categoryGroup: FacilityCategoryGroup;
+  verificationStatus: FactVerificationStatus;
+  statusLabel: string;
+  enquiryType:
+    | 'ROOM_BOOKING'
+    | 'DINING_ENQUIRY'
+    | 'BANQUET_EVENT'
+    | 'CORPORATE_STAY'
+    | 'GENERAL_CONTACT';
+  enquiryCtaLabel: string;
+}
+
 export const HOTEL_CONFIG = {
-  name: 'Hotel Shri Ram International',
-  alternateName: 'Hotel Sriram International',
-  hindiName: 'होटल श्री राम इंटरनेशनल',
+  name: HOTEL_IDENTITY_FACTS.canonicalName.value,
+  alternateName: HOTEL_IDENTITY_FACTS.alternateDirectoryName.value,
+  hindiName: HOTEL_IDENTITY_FACTS.hindiName.value,
+  establishedYear: HOTEL_HISTORY_FACTS.directoryReportedEstablishmentYear.value,
+  totalRooms: APPROVED_TOTAL_ROOM_COUNT,
+  totalFloors: APPROVED_TOTAL_FLOORS,
   tagline: 'An Elegant Stay in the Heart of Anpara',
   hindiTagline: 'अनपरा के केंद्र में एक सुखद और भव्य ठहराव',
   subTagline:
-    'Discover a welcoming stay at Auri More, Anpara, Sonbhadra — featuring 40 furnished air-conditioned guest rooms, in-house multicuisine dining, Platinum Cafe, Hills Bar & Lounge, and an indoor banquet hall just 1.0 km from Anpara Railway Station.',
+    'Discover a welcoming stay at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra — featuring 40 air-conditioned guest rooms across a three-storey property with elevator access, ground-floor Platinum Cafe, in-house multicuisine restaurant, Hills Bar & Lounge, and an indoor banquet & conference hall.',
   hindiSubTagline:
-    'औड़ी मोड़, अनपरा पुलिस स्टेशन के पास एक सुखद और आरामदायक ठहराव का अनुभव करें। अनपरा रेलवे स्टेशन से मात्र 1 किमी की दूरी पर सुसज्जित वातानुकूलित कमरे, मल्टी-कुज़ीन डाइनिंग और बैंक्वेट हॉल।',
+    'औड़ी मोड़, अनपरा पुलिस स्टेशन के पास, एनएच-75 पर एक सुखद और आरामदायक ठहराव का अनुभव करें — तीन मंजिला होटल भवन में 40 वातानुकूलित अतिथि कमरे, प्लैटिनम कैफे, इन-हाउस मल्टीकुज़ीन रेस्तरां, हिल्स बार और इनडोर बैंक्वेट हॉल।',
   propertyFacts: {
-    floors: '3 Floors',
-    totalRooms: '40 Furnished Guest Rooms',
-    railwayDistance: '1.0 km from Anpara Railway Station',
-    busStandDistance: '2.0 km from Anpara Bus Stand',
+    floors: `${APPROVED_TOTAL_FLOORS} Floors (Elevator Equipped)`,
+    totalRooms: `${APPROVED_TOTAL_ROOM_COUNT} Air-Conditioned Guest Rooms`,
+    railwayDistance: '~1.0 km from Anpara Railway Station',
+    busStandDistance: '~2.0 km from Anpara Bus Stand · Auri More, NH-75',
+    ecoParkDrive: '~10–11 Mins Drive to Chandra Shekhar Azad Eco Park, Bina',
   },
   address: {
-    street: 'Auri More, Near Police Station, NH-75',
-    locality: 'Anpara',
-    district: 'Sonbhadra',
-    state: 'Uttar Pradesh',
-    postalCode: '231225',
-    plusCode: '6Q59+J83 Anpara, Uttar Pradesh',
+    street: HOTEL_IDENTITY_FACTS.streetAddress.value,
+    locality: HOTEL_IDENTITY_FACTS.locality.value,
+    district: HOTEL_IDENTITY_FACTS.district.value,
+    state: HOTEL_IDENTITY_FACTS.state.value,
+    postalCode: HOTEL_IDENTITY_FACTS.postalCode.value,
+    plusCode: `${HOTEL_IDENTITY_FACTS.plusCode.value} Anpara, Uttar Pradesh`,
     country: 'India',
-    full: 'Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh 231225, India',
+    full: 'Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India',
     hindiFull:
-      'औड़ी मोड़, पुलिस स्टेशन के पास, अनपरा, सोनभद्र, उत्तर प्रदेश 231225, भारत',
+      'औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, सोनभद्र, उत्तर प्रदेश 231225, भारत',
   },
   coordinates: {
-    lat: 24.2076875,
-    lng: 82.7676875,
+    lat: HOTEL_IDENTITY_FACTS.coordinates.value.lat,
+    lng: HOTEL_IDENTITY_FACTS.coordinates.value.lng,
   },
   timings: {
-    checkIn: '11:00 AM',
-    checkOut: '11:30 AM',
-    note: 'Standard check-in and check-out schedule (confirm flexible arrival or departure times directly with reception)',
-    hindiNote: 'मानक चेक-इन और चेक-आउट समय (लचीले समय के लिए रिसेप्शन से संपर्क करें)',
+    checkIn: POLICY_FACTS.checkInTime.value,
+    checkOut: POLICY_FACTS.checkOutTime.value,
+    note: '24-Hour Front Desk · Early check-in or late check-out available on request subject to room availability',
+    hindiNote:
+      '24 घंटे फ्रंट डेस्क सुविधा · उपलब्धता के अनुसार जल्दी आगमन या देर से चेक-आउट की सुविधा',
   },
   heroSlides: [
     {
@@ -95,271 +142,161 @@ export const HOTEL_CONFIG = {
       src: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
       alt: 'Hotel Shri Ram International building fascia, arched glass windows, and wrought-iron gate at Auri More',
       captionTitle: 'Three-Storey Hotel Facade & Gated Forecourt',
-      captionLocation: 'Auri More, Anpara, Sonbhadra – 231225',
+      captionLocation: 'Auri More, Anpara, Sonbhadra – 231225 (Plus Code: 6Q59+33M)',
       objectPosition: 'center 35%',
     },
     {
       id: 'hero-banquet-hall',
       src: '/assets/hotel/facilities/banquet-conference-hall.jpg',
       alt: 'Indoor Banquet and Conference Hall at Hotel Shri Ram International, Anpara',
-      captionTitle: 'Indoor Banquet & Conference Hall',
-      captionLocation: 'Meetings, Corporate Events & Family Celebrations',
+      captionTitle: 'Indoor Air-Conditioned Banquet & Conference Hall',
+      captionLocation: 'Weddings, Corporate Meetings & Family Celebrations',
       objectPosition: 'center center',
     },
     {
       id: 'hero-guest-room',
       src: '/assets/hotel/rooms/guest-room-main.jpg',
-      alt: 'Furnished air-conditioned guest room interior at Hotel Shri Ram International, Anpara',
+      alt: 'Furnished Air-Conditioned Double Room interior at Hotel Shri Ram International, Anpara',
       captionTitle: '40 Furnished Air-Conditioned Guest Rooms',
-      captionLocation: 'Across Three Floors with Elevator & Backup Power',
+      captionLocation: 'Three-Storey Property with Passenger Elevator & 24-Hour Power Backup',
       objectPosition: 'center center',
     },
     {
       id: 'hero-hills-bar',
       src: '/assets/hotel/dining/hills-bar-lounge.jpg',
-      alt: 'Hills Bar and Lounge interior at Hotel Shri Ram International, Anpara',
-      captionTitle: 'In-House Multicuisine Dining & Hills Bar Lounge',
-      captionLocation: 'Ground-Floor Platinum Cafe & Evening Refreshments',
+      alt: 'Hills Bar and indoor lounge counter interior at Hotel Shri Ram International, Anpara',
+      captionTitle: 'Multicuisine Restaurant, Platinum Cafe & Hills Bar',
+      captionLocation: 'On-Site Dining, Refreshments & Indoor Evening Lounge',
       objectPosition: 'center center',
     },
   ] as HeroSlideItem[],
   ratingsAndSources: {
     googleMaps: {
-      platform: 'Google Business Profile',
-      rating: '3.7 / 5',
-      note: 'Public guest rating on Google Maps for Auri More, Anpara',
-      url: 'https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.1981993,82.7670737,3230m/',
+      platform: 'Google Maps & Google Hotels',
+      rating: '~3.7 / 5 (859–862 Reviews)',
+      note: 'Public guest rating across Google Maps & Google Hotels for Auri More, Anpara',
+      url: KNOWN_PROPERTY_SOURCES.googleMaps.url,
+      googleHotelsUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
     },
     justdial: {
-      platform: 'Justdial Anpara',
-      rating: '3.6 / 5',
-      note: 'Local business & multicuisine dining directory listing in Anpara',
-      url: 'https://www.justdial.com/Sonbhadra/Hotel-Sriram-International-Anpara/9999P5445-5445-170715150234-C5B4_BZDET',
-      photosUrl:
-        'https://www.justdial.com/Sonbhadra/Hotel-Sriram-International-Anpara/9999P5445-5445-170715150234-C5B4_BZDET/photos',
+      platform: 'Justdial Sonbhadra',
+      rating: '3.7 / 5 (851 Ratings)',
+      note: 'Verified Justdial rating (3.7/5 across 851 ratings · Established 2009)',
+      url: KNOWN_PROPERTY_SOURCES.justdial.url,
+      photosUrl: KNOWN_PROPERTY_SOURCES.justdial.url,
     },
     tripadvisor: {
-      platform: 'Tripadvisor',
-      rating: 'Listed Property',
-      note: 'Hotel Shri Ram International — Anpara, Sonbhadra District',
-      url: 'https://www.tripadvisor.in/Hotel_Review-g7132598-d13576408-Reviews-Hotel_Shri_Ram_International-Anpara_Sonbhadra_District_Uttar_Pradesh.html',
+      platform: 'Tripadvisor Anpara',
+      rating: 'Listed Property (Anpara, Sonbhadra)',
+      note: 'Hotel Shri Ram International — Anpara, Sonbhadra District (Location ID d13576408)',
+      url: KNOWN_PROPERTY_SOURCES.tripadvisor.url,
+    },
+    bharatibiz: {
+      platform: 'Bharatibiz Directory',
+      rating: 'Verified Business Listing',
+      note: 'Regional business listing referencing Hotel Sriram International (05446 274 049)',
+      url: KNOWN_PROPERTY_SOURCES.bharatibiz.url,
+    },
+    restaurantGuru: {
+      platform: 'Restaurant Guru',
+      rating: 'Listed Dining Profile',
+      note: 'Hospitality and dining record for Hotel Sriram International, Anpara',
+      url: KNOWN_PROPERTY_SOURCES.restaurantGuru.url,
     },
   },
+  publicReviewDirectories: PUBLIC_REVIEW_DIRECTORIES,
   contact: {
     whatsappNumberDigits:
-      process.env.NEXT_PUBLIC_HOTEL_WHATSAPP_NUMBER || '919598614567',
-    mobileDisplay: '+91 95986 14567',
-    mobileTel: '+919598614567',
-    landlineDisplay: process.env.NEXT_PUBLIC_HOTEL_LANDLINE || '05446 274049',
+      process.env.NEXT_PUBLIC_HOTEL_WHATSAPP_NUMBER ||
+      CONTACT_FACTS.mobilePhone.value.replace(/[^0-9]/g, ''),
+    mobileDisplay: CONTACT_FACTS.mobilePhone.value,
+    mobileTel: `+${CONTACT_FACTS.mobilePhone.value.replace(/[^0-9]/g, '')}`,
+    landlineDisplay:
+      process.env.NEXT_PUBLIC_HOTEL_LANDLINE ||
+      CONTACT_FACTS.landlinePhone.value,
     landlineTel: '+915446274049',
     email:
       process.env.NEXT_PUBLIC_HOTEL_EMAIL ||
-      'hotelsriraminternational2009@gmail.com',
-    googleMapsPlaceUrl:
-      'https://www.google.com/maps/place/Hotel+Shri+Ram+International/@24.1981993,82.7670737,3230m/',
+      CONTACT_FACTS.emailAddress.value,
+    googleMapsPlaceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
     googleMapsDirectionsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=24.2076875,82.7676875',
   },
-  verifiedProximity: [
-    {
-      landmark: 'Anpara Police Station (Auri More)',
-      hindiLandmark: 'अनपरा पुलिस स्टेशन (औड़ी मोड़)',
-      distance: 'Adjacent',
-      driveTime: 'Walking distance',
-      category: 'Civic Landmark',
-      description: 'Immediate neighbourhood landmark at Auri More junction on NH-75.',
-    },
-    {
-      landmark: 'Anpara Railway Station',
-      hindiLandmark: 'अनपरा रेलवे स्टेशन',
-      distance: '1.0 km',
-      driveTime: '~3 mins drive',
-      category: 'Rail Transit',
-      description:
-        'Nearest railway station connecting Anpara with Chopan, Singrauli, and regional rail routes.',
-    },
-    {
-      landmark: 'Anpara Bus Stand & Diha Baba',
-      hindiLandmark: 'अनपरा बस स्टैंड एवं डीहा बाबा',
-      distance: '2.0 km',
-      driveTime: '~5 mins drive',
-      category: 'Road Transit',
-      description: 'Convenient local bus transit point and neighbourhood temple landmark.',
-    },
-    {
-      landmark: 'Anpara Market & Purana Shiv Mandir',
-      hindiLandmark: 'अनपरा मार्केट एवं पुराना शिव मंदिर',
-      distance: '3.0 km',
-      driveTime: '~7 mins drive',
-      category: 'Local Market & Temple',
-      description: 'Main commercial market area and local temple in Anpara.',
-    },
-    {
-      landmark: 'Sri Durasini Mata Mandir',
-      hindiLandmark: 'श्री दुरासिनी माता मंदिर',
-      distance: 'Nearby',
-      driveTime: '~5 mins drive',
-      category: 'Spiritual Landmark',
-      description: 'Prominent local temple landmark in Anpara.',
-    },
-    {
-      landmark: 'Renusagar Power Plant & Anpara Thermal Power Station',
-      hindiLandmark: 'रेनुसागर पावर प्लांट एवं अनपरा थर्मल पावर स्टेशन',
-      distance: '3.5 – 4.2 km',
-      driveTime: '~8–10 mins drive',
-      category: 'Industrial Corridor',
-      description:
-        'Major thermal power generation hubs frequently visited by corporate and engineering guests.',
-    },
-  ],
-  verifiedFacilities: [
-    {
-      id: 'ac-rooms',
-      title: 'Air-Conditioned Rooms & Seasonal Heating',
-      hindiTitle: 'वातानुकूलित कमरे एवं रूम हीटर',
-      description:
-        '40 well-furnished guest rooms across three floors equipped with air conditioning, seasonal room heaters, wardrobes, television, and attached bathrooms with hot and cold running water.',
-      hindiDescription:
-        'तीन मंजिलों में 40 सुसज्जित कमरे, जिनमें एयर कंडीशनिंग, रूम हीटर, अलमारी, टीवी और गर्म/ठंडे पानी के साथ अटैच बाथरूम उपलब्ध हैं।',
-      category: 'Accommodation',
-    },
-    {
-      id: 'dining',
-      title: 'Multicuisine Restaurant & Room Service',
-      hindiTitle: 'मल्टी-कुज़ीन रेस्तरां एवं रूम सर्विस',
-      description:
-        'In-house restaurant serving freshly prepared North Indian vegetarian and non-vegetarian dishes alongside ground-floor Platinum Cafe frontage and room service.',
-      hindiDescription:
-        'ताज़ा उत्तर भारतीय शाकाहारी और मांसाहारी व्यंजन परोसने वाला इन-हाउस रेस्तरां और रूम सर्विस की सुविधा।',
-      category: 'Dining',
-    },
-    {
-      id: 'bar-lounge',
-      title: 'Hills Bar & Lounge',
-      hindiTitle: 'हिल्स बार एवं लाउंज',
-      description:
-        'Dedicated on-site bar and indoor lounge offering a relaxed evening setting for resident guests and visitors.',
-      hindiDescription:
-        'मेहमानों के लिए परिसर के भीतर शांत वातावरण वाला इन-हाउस बार और लाउंज।',
-      category: 'Lounge',
-    },
-    {
-      id: 'banquet',
-      title: 'Banquet & Event Hall',
-      hindiTitle: 'बैंक्वेट एवं समारोह हॉल',
-      description:
-        'Spacious indoor banquet facility suitable for family celebrations, receptions, community gatherings, and business meetings in Anpara.',
-      hindiDescription:
-        'पारिवारिक समारोहों, रिसेप्शन और व्यावसायिक बैठकों के लिए विशाल इनडोर बैंक्वेट हॉल।',
-      category: 'Events',
-    },
-    {
-      id: 'parking',
-      title: 'On-Site Vehicle Parking',
-      hindiTitle: 'परिसर में वाहन पार्किंग',
-      description:
-        'Convenient on-site parking at the Auri More property frontage with direct highway access along NH-75.',
-      hindiDescription:
-        'एनएच-75 औड़ी मोड़ पर मेहमानों के वाहनों के लिए सुविधाजनक ऑन-साइट पार्किंग।',
-      category: 'Convenience',
-    },
-    {
-      id: 'wifi',
-      title: 'Free Internet & Wi-Fi Access',
-      hindiTitle: 'निःशुल्क इंटरनेट एवं वाई-फाई',
-      description:
-        'Complimentary internet access enabling business travellers and families to stay connected during their visit.',
-      hindiDescription:
-        'व्यावसायिक यात्रियों और परिवारों के लिए निःशुल्क इंटरनेट और वाई-फाई कनेक्टिविटी।',
-      category: 'Connectivity',
-    },
-    {
-      id: 'laundry',
-      title: 'Laundry & Daily Housekeeping',
-      hindiTitle: 'लॉन्ड्री एवं दैनिक हाउसकीपिंग',
-      description:
-        'Prompt laundry support and daily room housekeeping tailored for both overnight transit stays and multi-week project visits.',
-      hindiDescription:
-        'अल्पकालिक और लंबे समय तक रुकने वाले मेहमानों के लिए लॉन्ड्री और दैनिक सफाई सेवा।',
-      category: 'Guest Care',
-    },
-    {
-      id: 'elevator-backup',
-      title: 'Elevator & Power Backup Generator',
-      hindiTitle: 'लिफ्ट (Elevator) एवं पावर बैकअप जनरेटर',
-      description:
-        'Three-storey building equipped with guest elevator access and backup power generator for uninterrupted comfort.',
-      hindiDescription:
-        'तीन मंजिला भवन में मेहमानों की सुविधा के लिए लिफ्ट और निर्बाध बिजली के लिए बैकअप जनरेटर।',
-      category: 'Infrastructure',
-    },
-    {
-      id: 'front-desk',
-      title: 'Front Desk, Travel Counter & Luggage Storage',
-      hindiTitle: 'फ्रंट डेस्क, ट्रैवल काउंटर एवं लगेज स्टोरेज',
-      description:
-        'Attentive reception desk assisting with check-ins, local Anpara Railway Station transit queries, and secure luggage storage.',
-      hindiDescription:
-        'चेक-इन, स्थानीय यात्रा सहायता और सुरक्षित सामान रखने के लिए समर्पित रिसेप्शन डेस्क।',
-      category: 'Reception',
-    },
-  ],
-  roomPreferences: [
-    {
-      id: 'ac-double-room',
-      categoryTag: 'Guest Rooms',
-      label: 'Furnished Air-Conditioned Double Room',
-      hindiLabel: 'सुसज्जित वातानुकूलित डबल रूम (Furnished AC Double Room)',
-      subtitle:
-        'Verified Guest Room Category Across Three Floors · Suitable for Individual, Family & Corporate Stays',
-      hindiSubtitle:
-        'व्यक्तिगत, पारिवारिक और व्यावसायिक ठहराव के लिए आरामदायक वातानुकूलित कमरा',
-      occupancy: '1–2 Adults (Extra Bedding Requestable with Reception)',
-      bedding: 'Double Bed with Fresh Linens',
-      climateControl: 'Air Conditioning & Seasonal Room Heater',
-      verifiedFeatures:
-        'Air Conditioning · Attached Bathroom · Wooden Wardrobe · Television · Bedside Intercom · Room Service',
-      description:
-        'Well-furnished air-conditioned guest room featuring a double bed, seasonal room heater, wooden wardrobe, television, bedside intercom telephone, and an attached bathroom with hot and cold running water. Suitable for individual travellers, families, and corporate officials visiting the Anpara–Renusagar power corridor.',
-      hindiDescription:
-        'आरामदायक डबल बेड, एयर कंडीशनिंग, रूम हीटर, अलमारी, टेलीविज़न, इंटरकॉम और गर्म/ठंडे पानी के साथ अटैच बाथरूम से सुसज्जित कमरा।',
-      imageSrc: '/assets/hotel/rooms/guest-room-main.jpg',
-      imageAlt:
-        'Furnished air-conditioned double room interior at Hotel Shri Ram International, Anpara',
-      inclusions: [
-        'Air Conditioner & Seasonal Room Heater',
-        'Attached Bathroom with Hot & Cold Running Water',
-        'Double Bed, Wooden Wardrobe & In-Room Television',
-        'Bedside Intercom & Room Service Support',
-        'Passenger Elevator Access & Power Backup Generator',
-        'On-Site Forecourt Vehicle Parking at Auri More (NH-75)',
-      ],
-    },
-  ] as RoomPreferenceOption[],
+  verifiedProximity: VERIFIED_LOCAL_LANDMARKS.map((item) => ({
+    landmark: item.landmark,
+    hindiLandmark: item.hindiLandmark,
+    distance: item.distance,
+    driveTime: item.driveTime,
+    category: item.category,
+    description: item.description,
+    verificationStatus: item.verificationStatus,
+  })),
+  verifiedFacilities: FACILITIES_CATALOG.map((facility) => ({
+    id: facility.id,
+    title: facility.title,
+    hindiTitle: facility.hindiTitle,
+    description: facility.description,
+    hindiDescription: facility.hindiDescription,
+    category:
+      facility.categoryGroup === 'ACCOMMODATION'
+        ? 'Accommodation'
+        : facility.categoryGroup === 'GUEST CONVENIENCE'
+        ? 'Guest Convenience'
+        : facility.categoryGroup === 'DINING'
+        ? 'Dining'
+        : facility.categoryGroup === 'EVENTS'
+        ? 'Events'
+        : 'Business',
+    categoryGroup: facility.categoryGroup,
+    verificationStatus: facility.verificationStatus,
+    statusLabel: facility.statusBadgeLabel,
+    enquiryType: facility.enquiryType,
+    enquiryCtaLabel: facility.enquiryActionLabel,
+  })) as VerifiedFacilityConfigItem[],
+  roomPreferences: APPROVED_ACCOMMODATION_UNITS.map((unit) => ({
+    id: unit.id,
+    categoryTag: unit.categoryTag,
+    label: unit.label,
+    hindiLabel: unit.hindiLabel,
+    subtitle: unit.subtitle,
+    hindiSubtitle: unit.hindiSubtitle,
+    occupancy: unit.occupancy,
+    bedding: unit.bedding,
+    climateControl: unit.climateControl,
+    verifiedFeatures: unit.verifiedFeatures,
+    description: unit.description,
+    hindiDescription: unit.hindiDescription,
+    imageSrc: unit.imageSrc,
+    imageAlt: unit.imageAlt,
+    inclusions: unit.inclusions,
+    tariffDisplay: unit.tariffStatusLabel,
+    verificationStatus: unit.verificationStatus,
+    sourceNote: unit.ownerVerificationNote,
+  })) as RoomPreferenceOption[],
   diningHighlights: [
     {
-      title: 'In-House Multicuisine Restaurant',
-      hindiTitle: 'इन-हाउस मल्टी-कुज़ीन रेस्तरां',
-      desc: 'Enjoy freshly prepared North Indian vegetarian and non-vegetarian dishes, regional meals, and attentive in-room dining service during your stay.',
+      title: 'Platinum Cafe (Ground-Floor Entrance Frontage)',
+      hindiTitle: 'प्लैटिनम कैफे (Platinum Cafe) ग्राउंड-फ्लोर प्रवेश',
+      desc: 'Located directly at the main ground-floor entrance canopy at Auri More, Platinum Cafe welcomes resident guests and highway visitors for tea, coffee, cold beverages, and quick refreshments.',
       hindiDesc:
-        'अपने ठहराव के दौरान ताज़ा तैयार उत्तर भारतीय शाकाहारी और मांसाहारी व्यंजनों और रूम सर्विस का आनंद लें।',
-      tag: 'Freshly Prepared Meals',
+        'औड़ी मोड़ स्थित होटल के मुख्य प्रवेश द्वार पर ग्राउंड-फ्लोर प्लैटिनम कैफे में चाय, कॉफी, शीतल पेय और अल्पाहार उपलब्ध है।',
+      tag: 'Verified On-Site Cafe',
     },
     {
-      title: 'Platinum Cafe Entrance Frontage',
-      hindiTitle: 'प्लैटिनम कैफे (Platinum Cafe) ग्राउंड-फ्लोर प्रवेश',
-      desc: 'The ground-floor entrance canopy at Auri More features the property’s Platinum Cafe frontage, welcoming resident guests and local visitors.',
+      title: 'In-House Multicuisine Restaurant & Room Service',
+      hindiTitle: 'इन-हाउस मल्टीकुज़ीन रेस्तरां एवं रूम सर्विस',
+      desc: 'Our on-site restaurant serves freshly prepared North Indian, Tandoor, and Chinese vegetarian and non-vegetarian dishes, daily morning breakfast, corporate lunches, and in-room dining.',
       hindiDesc:
-        'औड़ी मोड़ स्थित होटल के मुख्य प्रवेश द्वार पर ग्राउंड-फ्लोर प्लैटिनम कैफे मेहमानों का स्वागत करता है।',
-      tag: 'Ground-Floor Frontage',
+        'हमारे इन-हाउस रेस्तरां में उत्तर भारतीय, तंदूर और चाइनीज़ शाकाहारी व मांसाहारी भोजन, सुबह का नाश्ता और रूम सर्विस उपलब्ध है।',
+      tag: 'Verified Restaurant & Room Service',
     },
     {
       title: 'Hills Bar & Indoor Lounge',
-      hindiTitle: 'हिल्स बार एवं इनडोर लाउंज',
-      desc: 'An on-site bar and lounge counter inside the hotel provides a comfortable evening setting for guests.',
+      hindiTitle: 'हिल्स बार एवं इनडोर लाउंज (Hills Bar & Lounge)',
+      desc: 'Relax in our indoor Hills Bar & Lounge featuring an illuminated counter, comfortable seating, and freshly prepared starters and accompaniments from our kitchen.',
       hindiDesc:
-        'होटल परिसर के भीतर स्थित हिल्स बार और लाउंज शाम के समय विश्राम के लिए एक आरामदायक स्थान प्रदान करता है।',
-      tag: 'On-Site Lounge',
+        'शाम के विश्राम और जलपान के लिए परिसर के भीतर स्थित हिल्स बार एवं इनडोर लाउंज।',
+      tag: 'Verified Indoor Lounge',
     },
   ],
   galleryPhotos: [
@@ -391,12 +328,12 @@ export const HOTEL_CONFIG = {
     },
     {
       id: 'guest-room-interior',
-      title: 'Furnished Air-Conditioned Guest Room',
-      hindiTitle: 'सुसज्जित वातानुकूलित अतिथि कमरा',
+      title: 'Furnished Air-Conditioned Double Room',
+      hindiTitle: 'सुसज्जित वातानुकूलित डबल रूम (AC Double Room)',
       subtitle:
-        'Guest room interior featuring a double bed, bedside intercom telephone, television, and wooden windows.',
+        'Authentic guest room photograph showing double bed setup, bedside intercom telephone, television, and wooden windows.',
       hindiSubtitle:
-        'डबल बेड, टेलीविज़न और इंटरकॉम सुविधा से सुसज्जित अतिथि कमरा।',
+        'डबल बेड, टेलीविज़न और इंटरकॉम सुविधा वाला सुसज्जित वातानुकूलित अतिथि कमरा।',
       src: '/assets/hotel/rooms/guest-room-main.jpg',
       category: 'Guest Rooms',
       width: 960,
@@ -404,8 +341,8 @@ export const HOTEL_CONFIG = {
     },
     {
       id: 'platinum-cafe-porch',
-      title: 'Ground-Floor Reception Porch & Platinum Cafe',
-      hindiTitle: 'ग्राउंड-फ्लोर रिसेप्शन पोर्च एवं प्लैटिनम कैफे',
+      title: 'Ground-Floor Reception Porch & Platinum Cafe Signage',
+      hindiTitle: 'ग्राउंड-फ्लोर रिसेप्शन पोर्च एवं प्लैटिनम कैफे साइनेज',
       subtitle:
         'Close-up view of the hotel entrance canopy with Platinum Cafe signage, red entrance pillar, and forecourt greenery.',
       hindiSubtitle:
@@ -417,12 +354,12 @@ export const HOTEL_CONFIG = {
     },
     {
       id: 'hills-bar-interior',
-      title: 'Hills Bar & Lounge Counter',
-      hindiTitle: 'हिल्स बार एवं लाउंज काउंटर',
+      title: 'Hills Bar & Indoor Lounge Counter',
+      hindiTitle: 'इनडोर लाउंज एवं हिल्स बार काउंटर',
       subtitle:
-        'Interior view of the on-site Hills Bar counter and illuminated display shelves inside Hotel Shri Ram International.',
+        'Interior photograph showing the Hills Bar & Lounge counter and illuminated display shelves.',
       hindiSubtitle:
-        'होटल श्री राम इंटरनेशनल के भीतर स्थित हिल्स बार और लाउंज का आंतरिक दृश्य।',
+        'परिसर के भीतर स्थित हिल्स बार और लाउंज काउंटर का आंतरिक दृश्य।',
       src: '/assets/hotel/dining/hills-bar-lounge.jpg',
       category: 'Dining',
       width: 2000,
@@ -430,12 +367,12 @@ export const HOTEL_CONFIG = {
     },
     {
       id: 'banquet-hall-interior',
-      title: 'Indoor Banquet & Function Hall',
-      hindiTitle: 'इनडोर बैंक्वेट एवं समारोह हॉल',
+      title: 'Indoor Air-Conditioned Banquet & Conference Hall',
+      hindiTitle: 'इनडोर वातानुकूलित बैंक्वेट एवं कॉन्फ्रेंस हॉल',
       subtitle:
-        'Spacious indoor banquet and reception hall decorated for family events, weddings, and group gatherings.',
+        'Indoor air-conditioned banquet and function space with raised stage setup for weddings, family celebrations, corporate meetings, and events.',
       hindiSubtitle:
-        'पारिवारिक समारोहों, विवाह और बैठकों के लिए सुसज्जित इनडोर बैंक्वेट हॉल।',
+        'पारिवारिक समारोहों, विवाह और कॉर्पोरेट बैठकों के लिए इनडोर वातानुकूलित बैंक्वेट हॉल।',
       src: '/assets/hotel/facilities/banquet-conference-hall.jpg',
       category: 'Facilities',
       width: 2560,
@@ -446,7 +383,7 @@ export const HOTEL_CONFIG = {
       title: 'Three-Storey Building & Forecourt Driveway',
       hindiTitle: 'तीन मंजिला होटल भवन एवं मुख्य द्वार',
       subtitle:
-        'Full vertical view of the three-storey hotel building, wrought-iron entrance gate, and landscaped garden border at Auri More.',
+        'Full vertical view of the three-storey, 40-room hotel building, wrought-iron entrance gate, and landscaped garden border at Auri More.',
       hindiSubtitle:
         'औड़ी मोड़ स्थित तीन मंजिला होटल भवन और मुख्य प्रवेश द्वार का पूर्ण दृश्य।',
       src: '/assets/hotel/exterior/hotel-exterior-main.jpg',
@@ -459,72 +396,73 @@ export const HOTEL_CONFIG = {
     {
       q: 'Where is Hotel Shri Ram International located?',
       hindiQ: 'होटल श्री राम इंटरनेशनल कहाँ स्थित है?',
-      a: 'Hotel Shri Ram International is located at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225, India. It is approximately 1.0 km from Anpara Railway Station and 2.0 km from Anpara Bus Stand.',
+      a: 'Hotel Shri Ram International is located at Auri More, Near Police Station, along NH-75 in Anpara, Sonbhadra District, Uttar Pradesh 231225, India (Coordinates: 24.2076875, 82.7676875 · Google Plus Code: 6Q59+33M), approximately 1.0 km from Anpara Railway Station.',
       hindiA:
-        'होटल श्री राम इंटरनेशनल औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, जिला सोनभद्र, उत्तर प्रदेश 231225 में स्थित है। यह अनपरा रेलवे स्टेशन से लगभग 1 किमी की दूरी पर है।',
+        'होटल श्री राम इंटरनेशनल औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, जिला सोनभद्र, उत्तर प्रदेश 231225 (प्लस कोड: 6Q59+33M) में अनपरा रेलवे स्टेशन से लगभग 1.0 किमी की दूरी पर स्थित है।',
     },
     {
-      q: 'Is Hotel Shri Ram International in Anpara different from similarly named hotels in Varanasi?',
-      hindiQ: 'क्या अनपरा का होटल श्री राम इंटरनेशनल वाराणसी के इसी नाम के होटलों से अलग है?',
-      a: 'Yes. Hotel Shri Ram International (also cataloged in local directories as Hotel Sriram International) is an independent three-storey property in Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225), and is completely separate from any similarly named hotels in Varanasi or other cities.',
+      q: 'Is Hotel Shri Ram International in Anpara different from similarly named hotels in Varanasi, Lucknow, or Coimbatore?',
+      hindiQ:
+        'क्या अनपरा का होटल श्री राम इंटरनेशनल वाराणसी या अन्य शहरों के समान नाम वाले होटलों से अलग है?',
+      a: 'Yes. Established in 2009, Hotel Shri Ram International (also indexed as Hotel Sriram International) is an independent three-storey, 40-room property at Auri More, Anpara, Sonbhadra District, Uttar Pradesh (PIN 231225). It is completely unrelated to similarly named hotels in Varanasi, Coimbatore, or Lucknow.',
       hindiA:
-        'हाँ, होटल श्री राम इंटरनेशनल (अनपरा, जिला सोनभद्र, पिन 231225) एक स्वतंत्र तीन मंजिला होटल है और वाराणसी या अन्य शहरों के समान नाम वाले होटलों से पूरी तरह अलग है।',
+        'हाँ, 2009 में स्थापित होटल श्री राम इंटरनेशनल (औड़ी मोड़, अनपरा, जिला सोनभद्र, पिन 231225) एक स्वतंत्र तीन मंजिला, 40 कमरों वाला होटल है और अन्य शहरों के समान नाम वाले होटलों से पूरी तरह अलग है।',
+    },
+    {
+      q: 'How many guest rooms and what accommodation options are available?',
+      hindiQ: 'होटल में कितने कमरे हैं और ठहरने के क्या विकल्प उपलब्ध हैं?',
+      a: 'The hotel features 40 furnished air-conditioned guest rooms across 3 floors connected by a passenger elevator. Guests can book our Furnished Air-Conditioned Double Rooms for individual or couple stays, Corporate & Power-Project Executive Stays with invoice billing, or Family & Event Group Multi-Room blocks.',
+      hindiA:
+        'होटल की 3 मंजिलों में कुल 40 सुसज्जित वातानुकूलित (AC) अतिथि कमरे हैं जो लिफ्ट से जुड़े हैं। यहाँ व्यक्तिगत, पारिवारिक, कॉर्पोरेट और समारोह समूह ठहराव के लिए कमरे उपलब्ध हैं।',
     },
     {
       q: 'How can I check room availability and current tariffs?',
       hindiQ: 'मैं कमरों की उपलब्धता और वर्तमान किराया कैसे जान सकता हूँ?',
-      a: 'Room tariffs vary based on dates, occupancy, and room availability. Submit your check-in and check-out dates through our booking enquiry form to connect directly with our reception desk on WhatsApp (+91 95986 14567) or call 05446 274049 for an immediate front-desk quotation.',
+      a: 'Submit your check-in and check-out dates through our booking enquiry form to connect directly with our 24-hour reception desk on WhatsApp (+91 95986 14567) or call 05446 274049 for immediate room availability and current tariff rates.',
       hindiA:
-        'कमरों का किराया तिथियों और अतिथियों की संख्या के अनुसार होता है। हमारे बुकिंग फॉर्म के माध्यम से व्हाट्सएप (+91 95986 14567) पर पूछताछ भेजें या 05446 274049 पर कॉल करें।',
+        'हमारे बुकिंग फॉर्म के माध्यम से अपनी यात्रा तिथियों के साथ व्हाट्सएप (+91 95986 14567) पर पूछताछ भेजें या 05446 274049 पर कॉल करके तुरंत उपलब्धता और किराया जानें।',
     },
     {
       q: 'Does sending a WhatsApp message automatically confirm a room reservation?',
       hindiQ: 'क्या व्हाट्सएप संदेश भेजने से कमरा स्वतः बुक हो जाता है?',
-      a: 'No. Submitting the website booking form prepares a structured WhatsApp enquiry message for our front desk. Your reservation is confirmed only after you send the message in WhatsApp and our Anpara reception desk verifies live room availability and confirms your booking.',
+      a: 'Submitting the website enquiry form generates an official enquiry reference ID and opens a structured WhatsApp message for our reception team. Your reservation is finalized once you send the message in WhatsApp and our Anpara front desk confirms your room allocation.',
       hindiA:
-        'नहीं। वेबसाइट फॉर्म आपके लिए व्हाट्सएप पूछताछ संदेश तैयार करता है। रिसेप्शन द्वारा उपलब्धता की पुष्टि करने के बाद ही बुकिंग कन्फर्म होती है।',
+        'वेबसाइट फॉर्म आपके लिए एक संदर्भ संख्या (Reference ID) और व्हाट्सएप संदेश तैयार करता है। रिसेप्शन द्वारा पुष्टि करने के बाद आपकी बुकिंग कन्फर्म हो जाती है।',
     },
     {
-      q: 'What are the check-in and check-out timings?',
+      q: 'What are the standard check-in and check-out timings?',
       hindiQ: 'होटल में चेक-इन और चेक-आउट का समय क्या है?',
-      a: 'Standard check-in is from 11:00 AM and standard check-out is until 11:30 AM. If you are arriving early by train at Anpara Railway Station or require a late check-out, please inform our front desk via WhatsApp or phone in advance.',
+      a: 'Standard check-in is from 11:00 AM and standard check-out is until 11:30 AM, supported by our 24-hour front desk. If you require early arrival or late check-out for train schedules, please inform reception via WhatsApp or phone prior to arrival.',
       hindiA:
-        'मानक चेक-इन समय सुबह 11:00 बजे और चेक-आउट समय सुबह 11:30 बजे है। जल्दी आगमन या देर से चेक-आउट के लिए कृपया पहले से रिसेप्शन को सूचित करें।',
+        'मानक चेक-इन समय सुबह 11:00 बजे और चेक-आउट समय सुबह 11:30 बजे है। ट्रेन के समय के अनुसार जल्दी आगमन या देर से चेक-आउट के लिए कृपया पहले से रिसेप्शन को सूचित करें।',
     },
     {
-      q: 'How many guest rooms does Hotel Shri Ram International have and what amenities are included?',
-      hindiQ: 'होटल श्री राम इंटरनेशनल में कितने कमरे हैं और उनमें क्या सुविधाएं उपलब्ध हैं?',
-      a: 'The hotel comprises 40 furnished air-conditioned guest rooms across 3 floors. Rooms include double beds, air conditioning, seasonal room heaters, wooden wardrobes, television, bedside intercom, attached bathrooms with hot and cold running water, Wi-Fi access, and room service.',
+      q: 'What nearby landmarks and industrial projects are close to the property?',
+      hindiQ: 'होटल के पास कौन-कौन से प्रमुख स्थल और औद्योगिक परियोजनाएं हैं?',
+      a: 'The hotel is situated directly at Auri More, Near Police Station along NH-75 in Anpara, ~1.0 km from Anpara Railway Station, ~2.0 km from Anpara Bus Stand, ~5–10 minutes from Anpara Thermal Power Station, and ~10–11 minutes drive from Chandra Shekhar Azad Eco Park, Bina.',
       hindiA:
-        'होटल की तीन मंजिलों में 40 सुसज्जित वातानुकूलित कमरे हैं, जिनमें डबल बेड, एसी, रूम हीटर, टीवी, अलमारी, वाई-फाई, रूम सर्विस और गर्म/ठंडे पानी के साथ अटैच बाथरूम उपलब्ध हैं।',
+        'यह होटल एनएच-75 पर औड़ी मोड़ पुलिस स्टेशन के पास, अनपरा रेलवे स्टेशन से ~1.0 किमी, बस स्टैंड से ~2.0 किमी, अनपरा थर्मल पावर स्टेशन से ~5–10 मिनट और चंद्रशेखर आज़ाद इको पार्क (बीना) से ~10–11 मिनट की ड्राइव पर स्थित है।',
     },
     {
-      q: 'How far is the hotel from Anpara Railway Station and Anpara Thermal Power Station?',
-      hindiQ: 'यह होटल अनपरा रेलवे स्टेशन और अनपरा थर्मल पावर स्टेशन से कितनी दूर है?',
-      a: 'Hotel Shri Ram International is approximately 1.0 km (~3 minutes drive) from Anpara Railway Station, 2.0 km from Anpara Bus Stand, and 3.5 to 4.2 km (~8–10 minutes drive along NH-75) from Anpara Thermal Power Station and Hindalco Renusagar Power Plant.',
+      q: 'What dining, café, and lounge facilities are available on-site?',
+      hindiQ: 'होटल में डाइनिंग, कैफे और लाउंज की क्या व्यवस्था है?',
+      a: 'Hotel Shri Ram International features the ground-floor Platinum Cafe for tea, coffee, and refreshments, an in-house multicuisine restaurant serving freshly prepared North Indian, Tandoor, and Chinese vegetarian and non-vegetarian meals, room service (07:30 AM – 10:30 PM), and the indoor Hills Bar & Lounge.',
       hindiA:
-        'होटल अनपरा रेलवे स्टेशन से लगभग 1.0 किमी (~3 मिनट), अनपरा बस स्टैंड से 2.0 किमी और अनपरा थर्मल पावर स्टेशन व रेनुसागर पावर प्लांट से 3.5–4.2 किमी की दूरी पर है।',
+        'होटल में ग्राउंड-फ्लोर प्लैटिनम कैफे, उत्तर भारतीय, तंदूर और चाइनीज़ भोजन परोसने वाला इन-हाउस मल्टीकुज़ीन रेस्तरां, रूम सर्विस और इनडोर हिल्स बार एवं लाउंज उपलब्ध है।',
     },
     {
-      q: 'Does the hotel have an in-house restaurant, Platinum Cafe, and Hills Bar & Lounge?',
-      hindiQ: 'क्या होटल में इन-हाउस रेस्तरां, प्लैटिनम कैफे और हिल्स बार उपलब्ध है?',
-      a: 'Yes. The property features the ground-floor Platinum Cafe entrance frontage at Auri More, an in-house multicuisine restaurant serving freshly prepared North Indian vegetarian and non-vegetarian dishes and Chinese cuisine, room service, and the on-site Hills Bar & Lounge.',
+      q: 'Can I book the indoor banquet hall for weddings, corporate meetings, or family celebrations?',
+      hindiQ: 'क्या मैं बैंक्वेट हॉल में विवाह, कॉर्पोरेट मीटिंग या पारिवारिक समारोह बुक कर सकता हूँ?',
+      a: 'Yes. Our indoor air-conditioned banquet and conference hall features a raised stage platform, recessed cove lighting, flexible seating layouts (Theatre, Cluster, Boardroom, Reception), in-house buffet catering, and coordinated guest room blocks for weddings, engagements, birthdays, and corporate seminars.',
       hindiA:
-        'हाँ, होटल में ग्राउंड-फ्लोर प्लैटिनम कैफे प्रवेश, उत्तर भारतीय शाकाहारी/मांसाहारी और चाइनीज़ व्यंजन परोसने वाला इन-हाउस रेस्तरां, रूम सर्विस और हिल्स बार एवं लाउंज उपलब्ध है।',
+        'हाँ, विवाह, सगाई, जन्मदिन और कॉर्पोरेट बैठकों के लिए स्टेज, एसी, सीटिंग लेआउट और इन-हाउस कैटरिंग से युक्त इनडोर बैंक्वेट एवं कॉन्फ्रेंस हॉल उपलब्ध है।',
     },
     {
-      q: 'Is there a banquet hall and on-site vehicle parking at the property?',
-      hindiQ: 'क्या होटल में बैंक्वेट हॉल और वाहन पार्किंग की सुविधा है?',
-      a: 'Yes. Hotel Shri Ram International has an air-conditioned indoor banquet and conference hall with a raised stage for corporate meetings, receptions, and family celebrations, as well as on-site forecourt vehicle parking at Auri More on NH-75.',
+      q: 'Are elevator access, power backup, Wi-Fi, and parking available at the hotel?',
+      hindiQ: 'क्या होटल में लिफ्ट, पावर बैकअप, वाई-फाई और पार्किंग की सुविधा है?',
+      a: 'Yes. The three-storey property is equipped with a passenger elevator, 24-hour generator power backup, complimentary high-speed Wi-Fi, complimentary gated forecourt parking at Auri More, same-day laundry service, and a 24-hour reception desk.',
       hindiA:
-        'हाँ, व्यावसायिक बैठकों और पारिवारिक समारोहों के लिए वातानुकूलित इनडोर बैंक्वेट हॉल और औड़ी मोड़ (एनएच-75) पर ऑन-साइट वाहन पार्किंग की सुविधा उपलब्ध है।',
-    },
-    {
-      q: 'Does the building have an elevator and power backup generator?',
-      hindiQ: 'क्या होटल भवन में लिफ्ट और पावर बैकअप जनरेटर की सुविधा है?',
-      a: 'Yes. The three-storey hotel building is equipped with a guest elevator connecting all floors, a power backup generator for uninterrupted electricity, laundry service, daily housekeeping, and front-desk luggage assistance.',
-      hindiA:
-        'हाँ, तीन मंजिला होटल भवन में सभी मंजिलों के लिए लिफ्ट, निर्बाध बिजली के लिए बैकअप जनरेटर, लॉन्ड्री और दैनिक हाउसकीपिंग की सुविधा है।',
+        'हाँ, तीन मंजिला होटल भवन में यात्री लिफ्ट, 24 घंटे जनरेटर पावर बैकअप, निःशुल्क वाई-फाई, गेटेड फोरकोर्ट पार्किंग, लॉन्ड्री सेवा और 24 घंटे रिसेप्शन सहायता उपलब्ध है।',
     },
   ],
   stayPurposes: [
@@ -551,10 +489,6 @@ export interface BookingEnquiryFormValues {
   privacyConsent: boolean;
 }
 
-/**
- * Dynamically constructs a clean, structured WhatsApp reservation enquiry message
- * tailored to the guest's exact form values and stay purpose.
- */
 export function buildWhatsAppEnquiryMessage(values: BookingEnquiryFormValues): string {
   const purposeHeaderMap: Record<string, string> = {
     'Room Reservation Enquiry': 'I would like to enquire about a room reservation.',
@@ -607,9 +541,6 @@ export function buildWhatsAppEnquiryMessage(values: BookingEnquiryFormValues): s
   return lines.join('\n');
 }
 
-/**
- * Generates the official WhatsApp Click-to-Chat URL using the central configured number.
- */
 export function buildWhatsAppClickToChatUrl(message: string): string {
   const cleanDigits = HOTEL_CONFIG.contact.whatsappNumberDigits.replace(/[^0-9]/g, '');
   const encoded = encodeURIComponent(message);

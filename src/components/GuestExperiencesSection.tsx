@@ -9,8 +9,14 @@ import {
   Building2,
   MapPin,
   ExternalLink,
+  MessageSquarePlus,
+  ShieldCheck,
 } from 'lucide-react';
 import { HOTEL_CONFIG } from '../config/hotelConfig';
+import {
+  KNOWN_PROPERTY_SOURCES,
+  PUBLIC_REVIEW_DIRECTORIES,
+} from '../data/hotel';
 
 export interface GuestFeedbackHighlight {
   id: string;
@@ -31,74 +37,74 @@ export interface GuestFeedbackHighlight {
 
 const GUEST_FEEDBACK_HIGHLIGHTS: GuestFeedbackHighlight[] = [
   {
-    id: 'highlight-location',
-    sourcePlatform: 'Google Business Profile',
-    hindiSourcePlatform: 'गूगल बिज़नेस प्रोफाइल',
-    sourceUrl: HOTEL_CONFIG.ratingsAndSources.googleMaps.url,
-    platformRatingLabel: 'Google Maps Public Listing',
+    id: 'highlight-google-hotels-maps',
+    sourcePlatform: 'Google Maps & Google Hotels',
+    hindiSourcePlatform: 'गूगल मैप्स एवं गूगल होटल्स',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.googleMaps.url,
+    platformRatingLabel: '~3.7 / 5 (859–862 Reviews Across Snapshots)',
     category: 'location',
-    categoryLabel: 'Location & Accessibility',
-    hindiCategoryLabel: 'स्थान और कनेक्टिविटी',
-    heading: 'Convenient Auri More Location Near Anpara Railway Station',
-    hindiHeading: 'औड़ी मोड़ और अनपरा रेलवे स्टेशन के पास सुविधाजनक स्थान',
+    categoryLabel: 'Location & Highway Access',
+    hindiCategoryLabel: 'स्थान और राजमार्ग कनेक्टिविटी',
+    heading: 'Accessible Auri More Location Along NH-75 Near Police Station',
+    hindiHeading: 'औड़ी मोड़ (एनएच-75) पुलिस स्टेशन के पास सुविधाजनक स्थान',
     summaryText:
-      'Guests frequently appreciate the hotel’s accessible location at Auri More near Anpara Police Station on NH-75, situated about 1.0 km from Anpara Railway Station with on-site vehicle parking.',
+      'Public listings on Google Maps and Google Hotels record an average rating of ~3.7/5 across 859 to 862 public reviews for the Auri More, NH-75 property, highlighting its accessible highway frontage, on-site parking, and proximity to Chandra Shekhar Azad Eco Park, Bina (~10–11 min drive).',
     hindiSummaryText:
-      'मेहमान औड़ी मोड़ (अनपरा पुलिस स्टेशन के पास, एनएच-75) पर होटल की सुविधाजनक स्थिति, अनपरा रेलवे स्टेशन से लगभग 1 किमी की दूरी और ऑन-साइट पार्किंग की सराहना करते हैं।',
-    linkLabel: 'View Google Reviews',
-    hindiLinkLabel: 'गूगल मैप्स पर अतिथि समीक्षाएं देखें',
+      'गूगल मैप्स और गूगल होटल्स पर औड़ी मोड़, एनएच-75 स्थित होटल के लिए लगभग 3.7/5 (~859–862 समीक्षाएं) दर्ज हैं।',
+    linkLabel: 'View Google Maps Profile',
+    hindiLinkLabel: 'गूगल मैप्स प्रोफाइल देखें',
   },
   {
-    id: 'highlight-dining',
-    sourcePlatform: 'Justdial Anpara',
-    hindiSourcePlatform: 'जस्टडायल अनपरा',
-    sourceUrl: HOTEL_CONFIG.ratingsAndSources.justdial.url,
-    platformRatingLabel: 'Justdial Anpara Directory',
+    id: 'highlight-justdial',
+    sourcePlatform: 'Justdial Sonbhadra Directory',
+    hindiSourcePlatform: 'जस्टडायल सोनभद्र डायरेक्टरी',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.justdial.url,
+    platformRatingLabel: '3.7 / 5 (851 Indexed Ratings)',
     category: 'dining',
-    categoryLabel: 'In-House Restaurant & Dining',
-    hindiCategoryLabel: 'इन-हाउस रेस्तरां और भोजन',
-    heading: 'Freshly Prepared Multicuisine Meals & In-House Lounge',
-    hindiHeading: 'ताज़ा मल्टी-कुज़ीन भोजन और इन-हाउस डाइनिंग',
+    categoryLabel: 'Dining & Function Availability',
+    hindiCategoryLabel: 'डाइनिंग और समारोह सुविधा',
+    heading: 'Indexed Regional Directory Profile for Stay, Dining & Functions',
+    hindiHeading: 'ठहराव, डाइनिंग और समारोहों के लिए क्षेत्रीय डायरेक्टरी प्रोफाइल',
     summaryText:
-      'Visitors dining at the hotel highlight the variety of North Indian vegetarian and non-vegetarian dishes, generous portions, and the convenience of having an on-site restaurant, Platinum Cafe, and Hills Bar in Anpara.',
+      'In Justdial’s Sonbhadra directory listing, Hotel Sriram International (Anpara) holds a 3.7/5 rating across 851 ratings and is indexed among regional properties with restaurant and function availability.',
     hindiSummaryText:
-      'होटल में भोजन करने वाले मेहमान उत्तर भारतीय शाकाहारी और मांसाहारी व्यंजनों की विविधता और इन-हाउस रेस्तरां की सुविधा की प्रशंसा करते हैं।',
+      'जस्टडायल सोनभद्र डायरेक्टरी में होटल श्री राम इंटरनेशनल (अनपरा) को 851 रेटिंग्स के आधार पर 3.7/5 रेटिंग प्राप्त है।',
     linkLabel: 'View Justdial Listing',
-    hindiLinkLabel: 'जस्टडायल पर अतिथि समीक्षाएं देखें',
+    hindiLinkLabel: 'जस्टडायल पर लिस्टिंग देखें',
   },
   {
-    id: 'highlight-rooms',
-    sourcePlatform: 'Google Business Profile',
-    hindiSourcePlatform: 'गूगल बिज़नेस प्रोफाइल',
-    sourceUrl: HOTEL_CONFIG.ratingsAndSources.googleMaps.url,
-    platformRatingLabel: 'Google Maps Public Listing',
+    id: 'highlight-google-hotels-stay',
+    sourcePlatform: 'Google Hotels Entity Profile',
+    hindiSourcePlatform: 'गूगल होटल्स प्रोफाइल',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.googleHotels.url,
+    platformRatingLabel: 'Verified Property Amenities & Timings',
     category: 'stay',
-    categoryLabel: 'Rooms & Business Stays',
-    hindiCategoryLabel: 'कमरे और व्यावसायिक ठहराव',
-    heading: 'Practical Air-Conditioned Rooms for Business & Family Visits',
-    hindiHeading: 'व्यावसायिक और पारिवारिक यात्राओं के लिए वातानुकूलित कमरे',
+    categoryLabel: 'Rooms & Property Facilities',
+    hindiCategoryLabel: 'कमरे और परिसर सुविधाएं',
+    heading: '40 Air-Conditioned Rooms with Elevator, Wi-Fi & 24-Hour Front Desk',
+    hindiHeading: 'लिफ्ट, वाई-फाई और 24 घंटे फ्रंट डेस्क के साथ 40 वातानुकूलित कमरे',
     summaryText:
-      'Travellers visiting Anpara Thermal Power Station, Renusagar, and nearby industrial projects value the 40 air-conditioned rooms across three floors, elevator access, backup generator, and attentive front-desk assistance.',
+      'Google Hotels indexes our check-in at 11:00 AM and check-out at 11:30 AM along with core property amenities including air-conditioned guest rooms, complimentary Wi-Fi, free on-site parking, elevator access, room service, laundry service, and a 24-hour front desk.',
     hindiSummaryText:
-      'अनपरा थर्मल पावर स्टेशन और आसपास के औद्योगिक क्षेत्रों में आने वाले यात्री वातानुकूलित कमरों, लिफ्ट और फ्रंट-डेस्क सहयोग को उपयोगी मानते हैं।',
-    linkLabel: 'View Google Reviews',
-    hindiLinkLabel: 'गूगल मैप्स पर अतिथि समीक्षाएं देखें',
+      'गूगल होटल्स पर चेक-इन 11:00 AM, चेक-आउट 11:30 AM तथा वातानुकूलित कमरे, वाई-फाई, पार्किंग, लिफ्ट और 24 घंटे फ्रंट डेस्क सूचीबद्ध हैं।',
+    linkLabel: 'View on Google Hotels',
+    hindiLinkLabel: 'गूगल होटल्स पर देखें',
   },
   {
     id: 'highlight-tripadvisor',
-    sourcePlatform: 'Tripadvisor',
-    hindiSourcePlatform: 'ट्रिपएडवाइजर',
-    sourceUrl: HOTEL_CONFIG.ratingsAndSources.tripadvisor.url,
-    platformRatingLabel: 'Tripadvisor Listed Property',
+    sourcePlatform: 'Tripadvisor Anpara (d13576408)',
+    hindiSourcePlatform: 'ट्रिपएडवाइजर अनपरा',
+    sourceUrl: KNOWN_PROPERTY_SOURCES.tripadvisor.url,
+    platformRatingLabel: 'Listed Property · 0 Written Reviews',
     category: 'stay',
-    categoryLabel: 'Regional Hospitality',
-    hindiCategoryLabel: 'क्षेत्रीय आतिथ्य',
-    heading: 'Established Hotel & Banquet Destination in Anpara, Sonbhadra',
-    hindiHeading: 'अनपरा, सोनभद्र में स्थापित होटल एवं बैंक्वेट गंतव्य',
+    categoryLabel: 'Tripadvisor Directory Record',
+    hindiCategoryLabel: 'ट्रिपएडवाइजर रिकॉर्ड',
+    heading: 'Listed Anpara Hospitality Property Inviting First Guest Reviews',
+    hindiHeading: 'ट्रिपएडवाइजर पर सूचीबद्ध अनपरा होटल प्रोफाइल',
     summaryText:
-      'Recognized across regional travel directories as an established three-storey hospitality property offering 40 guest rooms, indoor banquet facilities, and direct NH-75 highway connectivity.',
+      'Hotel Shri Ram International is cataloged on Tripadvisor under Anpara, Sonbhadra District (Auri More, Near Police Station, 231225). No written reviews are posted on Tripadvisor yet — guests who have stayed with us are welcome to share their honest feedback.',
     hindiSummaryText:
-      '40 अतिथि कमरों, इनडोर बैंक्वेट हॉल और सीधी राजमार्ग कनेक्टिविटी के साथ अनपरा में एक स्थापित तीन मंजिला होटल।',
+      'होटल श्री राम इंटरनेशनल ट्रिपएडवाइजर पर अनपरा, जिला सोनभद्र के अंतर्गत सूचीबद्ध है। यहाँ ठहर चुके मेहमान अपनी समीक्षा साझा कर सकते हैं।',
     linkLabel: 'View on Tripadvisor',
     hindiLinkLabel: 'ट्रिपएडवाइजर पर लिस्टिंग देखें',
   },
@@ -231,7 +237,7 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
 
       <div className="mt-6 pt-4 border-t border-[#E4D8C9] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <span className="text-xs font-medium text-[#73745F]">
-          {lang === 'hi' ? item.hindiSourcePlatform : item.sourcePlatform}
+          Source: {lang === 'hi' ? item.hindiSourcePlatform : item.sourcePlatform}
         </span>
 
         <a
@@ -254,11 +260,11 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
     >
       <div className="sri-container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#5B202B] uppercase mb-2">
               {lang === 'hi'
-                ? 'अतिथि अनुभव एवं सार्वजनिक डायरेक्टरी'
-                : 'Guest Impressions & Public Listings'}
+                ? 'सार्वजनिक डायरेक्टरी रेटिंग्स एवं समीक्षाएं'
+                : 'Source-Attributed Public Ratings & Directory Profiles'}
             </p>
             <h2
               className="text-fluid-section font-semibold text-[#292522]"
@@ -268,13 +274,13 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
               }}
             >
               {lang === 'hi'
-                ? 'मेहमानों की राय और सार्वजनिक समीक्षाएं'
-                : 'What Guests Value About Staying With Us'}
+                ? 'गूगल होटल्स, जस्टडायल और ट्रिपएडवाइजर पर सार्वजनिक रिकॉर्ड'
+                : 'Public Reputation & Verified Directory References'}
             </h2>
             <p className="text-fluid-body text-[#5C554E] mt-2.5">
               {lang === 'hi'
-                ? 'गूगल मैप्स, जस्टडायल और ट्रिपएडवाइजर पर होटल श्री राम इंटरनेशनल की सार्वजनिक समीक्षाएं देखें।'
-                : 'We believe in transparent hospitality without fabricated testimonials. Explore verified guest feedback themes below or read live public reviews directly on Google Maps, Justdial, and Tripadvisor.'}
+                ? 'हम बिना किसी काल्पनिक प्रशंसापत्र के प्रत्येक प्लेटफॉर्म की वास्तविक सार्वजनिक रेटिंग अलग-अलग प्रदर्शित करते हैं।'
+                : 'We never merge review counts across platforms or publish fabricated guest quotes. Each public directory rating below is attributed directly to its source snapshot.'}
             </p>
           </div>
 
@@ -282,13 +288,13 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
           <div
             className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FFFFFF] border border-[#E4D8C9] rounded-md self-start lg:self-auto"
             role="tablist"
-            aria-label="Filter guest review highlights"
+            aria-label="Filter public directory highlights"
           >
             {(
               [
-                { id: 'all', label: 'All Highlights', hi: 'सभी' },
-                { id: 'stay', label: 'Rooms & Stay', hi: 'कमरे' },
-                { id: 'dining', label: 'Dining', hi: 'डाइनिंग' },
+                { id: 'all', label: 'All Sources', hi: 'सभी स्रोत' },
+                { id: 'stay', label: 'Stay & Facilities', hi: 'कमरे व सुविधाएं' },
+                { id: 'dining', label: 'Dining & Events', hi: 'डाइनिंग' },
                 { id: 'location', label: 'Location', hi: 'स्थान' },
               ] as const
             ).map((tab) => (
@@ -310,70 +316,105 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
           </div>
         </div>
 
-        {/* Direct External Review Links Banner */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-10">
-          <a
-            href={HOTEL_CONFIG.ratingsAndSources.googleMaps.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl flex items-center justify-between gap-4 transition-colors group shadow-2xs"
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5B202B]">
-                <Star className="w-4 h-4 fill-[#B8955E] text-[#B8955E] shrink-0" />
-                <span className="truncate">Google Business Profile</span>
-              </div>
-              <p className="text-sm font-semibold text-[#292522] mt-1">
-                View Google Reviews
-              </p>
-              <p className="text-xs text-[#5C554E] mt-0.5 truncate">
-                Auri More, Near Police Station, Anpara
-              </p>
-            </div>
-            <ExternalLink className="w-4 h-4 text-[#73745F] group-hover:text-[#5B202B] shrink-0" />
-          </a>
+        {/* Source-Attributed Public Directory Cards (Google Hotels/Maps, Justdial, Tripadvisor) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          {PUBLIC_REVIEW_DIRECTORIES.map((dir) => (
+            <div
+              key={dir.id}
+              className="p-5 sm:p-6 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl flex flex-col justify-between gap-4 transition-colors shadow-2xs"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E4D8C9]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B]">
+                    <Star className="w-4 h-4 fill-[#B8955E] text-[#B8955E] shrink-0" />
+                    <span>{dir.platformName}</span>
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#F6F1E8] border border-[#E4D8C9] text-[11px] font-semibold text-[#5C554E]">
+                    Public Listing
+                  </span>
+                </div>
 
-          <a
-            href={HOTEL_CONFIG.ratingsAndSources.justdial.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl flex items-center justify-between gap-4 transition-colors group shadow-2xs"
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5B202B]">
-                <Star className="w-4 h-4 fill-[#B8955E] text-[#B8955E] shrink-0" />
-                <span className="truncate">Justdial Anpara</span>
-              </div>
-              <p className="text-sm font-semibold text-[#292522] mt-1">
-                View Justdial Reviews
-              </p>
-              <p className="text-xs text-[#5C554E] mt-0.5 truncate">
-                Hotel Sriram International, Anpara
-              </p>
-            </div>
-            <ExternalLink className="w-4 h-4 text-[#73745F] group-hover:text-[#5B202B] shrink-0" />
-          </a>
+                <div className="flex flex-col gap-1">
+                  <p
+                    className="text-xl sm:text-2xl font-semibold text-[#292522] tabular-nums"
+                    style={{
+                      fontFamily:
+                        "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+                    }}
+                  >
+                    {dir.reportedRating}
+                  </p>
+                  <p className="text-xs font-semibold text-[#5B202B] tabular-nums">
+                    {dir.reportedReviewCountNote}
+                  </p>
+                </div>
 
-          <a
-            href={HOTEL_CONFIG.ratingsAndSources.tripadvisor.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sm:col-span-2 lg:col-span-1 p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] hover:border-[#B8955E] rounded-xl flex items-center justify-between gap-4 transition-colors group shadow-2xs"
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#5B202B]">
-                <Star className="w-4 h-4 fill-[#B8955E] text-[#B8955E] shrink-0" />
-                <span className="truncate">Tripadvisor</span>
+                <p className="text-xs text-[#5C554E] mt-2.5 leading-relaxed">
+                  {lang === 'hi'
+                    ? dir.hindiSummaryDescription
+                    : dir.summaryDescription}
+                </p>
               </div>
-              <p className="text-sm font-semibold text-[#292522] mt-1">
-                View Tripadvisor Listing
-              </p>
-              <p className="text-xs text-[#5C554E] mt-0.5 truncate">
-                Anpara, Sonbhadra District
-              </p>
+
+              <div className="pt-3 border-t border-[#E4D8C9] flex flex-wrap items-center justify-between gap-2">
+                <a
+                  href={dir.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B202B] hover:underline py-1"
+                >
+                  <span>{dir.ctaLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+
+                {dir.secondaryUrl && dir.secondaryUrlLabel && (
+                  <a
+                    href={dir.secondaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#73745F] hover:text-[#5B202B] hover:underline py-1"
+                  >
+                    <span>{dir.secondaryUrlLabel}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                )}
+              </div>
             </div>
-            <ExternalLink className="w-4 h-4 text-[#73745F] group-hover:text-[#5B202B] shrink-0" />
-          </a>
+          ))}
+        </div>
+
+        {/* Additional Public Directory Reference Strip (Bharatibiz & Restaurant Guru + Star Badge Disambiguation) */}
+        <div className="mb-10 p-4 sm:p-5 bg-[#FFFFFF] border border-[#E4D8C9] rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-[#5C554E]">
+          <div className="flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 text-[#5B202B] shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              <strong className="text-[#292522]">
+                Classification &amp; Directory Note:
+              </strong>{' '}
+              While Google Hotels displays an automated &ldquo;5-star
+              hotel&rdquo; label on its entity snippet, no official Ministry of
+              Tourism star classification certificate is claimed. Additional
+              regional records are indexed on{' '}
+              <a
+                href={HOTEL_CONFIG.ratingsAndSources.bharatibiz.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#5B202B] font-semibold underline"
+              >
+                Bharatibiz (05446 274 049)
+              </a>{' '}
+              and{' '}
+              <a
+                href={HOTEL_CONFIG.ratingsAndSources.restaurantGuru.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#5B202B] font-semibold underline"
+              >
+                Restaurant Guru Anpara
+              </a>
+              .
+            </p>
+          </div>
         </div>
 
         {/* Touch-Friendly Responsive Carousel */}
@@ -442,6 +483,52 @@ export const GuestExperiencesSection: React.FC<GuestExperiencesSectionProps> = (
             )}
           </div>
         )}
+
+        {/* Guest Review Request Section (Phase 10 Requirement) */}
+        <div className="mt-10 p-6 sm:p-8 bg-[#292522] text-[#F6F1E8] border border-[#B8955E]/40 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#B8955E]">
+              <MessageSquarePlus className="w-4 h-4 shrink-0" />
+              <span>Guest Review Invitation · Authentic Feedback</span>
+            </div>
+            <h3
+              className="text-xl sm:text-2xl font-semibold text-[#F6F1E8]"
+              style={{
+                fontFamily:
+                  "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+              }}
+            >
+              Have You Stayed, Dined, or Attended an Event With Us in Anpara?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E8DDD0]/90 leading-relaxed">
+              We invite real guests who have visited Hotel Shri Ram
+              International at Auri More, Near Police Station, NH-75, Anpara to
+              share their genuine experience on Google Maps or post one of the
+              first written reviews on our Tripadvisor Anpara page.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+            <a
+              href={KNOWN_PROPERTY_SOURCES.googleMaps.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#B8955E] hover:bg-[#A6834C] text-[#292522] text-xs font-semibold rounded-md transition-colors"
+            >
+              <span>Review on Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            </a>
+            <a
+              href={KNOWN_PROPERTY_SOURCES.tripadvisor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#5B202B] hover:bg-[#45161F] text-[#F6F1E8] border border-[#B8955E]/40 text-xs font-semibold rounded-md transition-colors"
+            >
+              <span>Review on Tripadvisor</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

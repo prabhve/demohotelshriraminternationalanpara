@@ -1,19 +1,22 @@
 /**
  * Central SEO, Canonical URL, Metadata & Schema.org JSON-LD Architecture
- * Hotel Shri Ram International — Auri More, Near Police Station, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
+ *
+ * Synchronized with the Central Property Fact Registry (src/data/hotel/*).
  */
 
 import type { Metadata } from 'next';
 import { HOTEL_CONFIG } from './hotelConfig';
 import { BUSINESS_ENTITY_DISAMBIGUATION } from './business-facts';
+import {
+  APPROVED_ACCOMMODATION_UNITS,
+  KNOWN_PROPERTY_SOURCES,
+  ROOM_INVENTORY_FACTS,
+} from '../data/hotel';
 
 const DEFAULT_PRODUCTION_URL =
   'https://demohotelshriraminternationalanpara.vercel.app';
 
-/**
- * Returns the single canonical HTTPS base URL without a trailing slash.
- * Derives from NEXT_PUBLIC_SITE_URL or APP_URL if valid HTTPS.
- */
 export function getCanonicalSiteUrl(): string {
   const candidate =
     process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || '';
@@ -24,10 +27,6 @@ export function getCanonicalSiteUrl(): string {
   return DEFAULT_PRODUCTION_URL;
 }
 
-/**
- * Determines whether the current environment is a non-production preview deployment.
- * Preview deployments receive noindex so they never compete with the canonical domain.
- */
 export function isPreviewDeployment(): boolean {
   const vercelEnv =
     process.env.VERCEL_ENV || process.env.NEXT_PUBLIC_VERCEL_ENV || '';
@@ -56,37 +55,37 @@ export interface PageSeoConfig {
 export const SITE_PAGES_SEO: Record<PageKey, PageSeoConfig> = {
   home: {
     path: '/',
-    title: 'Hotel Shri Ram International | Hotel in Anpara, Sonbhadra',
+    title: 'Hotel Shri Ram International | Hotel at Auri More, Anpara, Sonbhadra',
     description:
-      'Explore Hotel Shri Ram International at Auri More, Near Police Station, Anpara, Sonbhadra (231225). View genuine property photographs, 40 AC guest rooms, Platinum Cafe, Hills Bar, indoor banquet hall, and enquire via WhatsApp.',
+      'Experience Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra (231225). 40 air-conditioned guest rooms across 3 elevator-equipped floors, Platinum Cafe, multicuisine restaurant, Hills Bar & Lounge, indoor banquet hall, and direct WhatsApp booking.',
     breadcrumbName: 'Home',
     ogImage: '/assets/hotel/exterior/hotel-facade-banner.jpg',
   },
   about: {
     path: '/about',
     title:
-      'About Hotel Shri Ram International | Auri More, Anpara, Sonbhadra',
+      'About Hotel Shri Ram International | Established 2009 at Auri More, Anpara',
     description:
-      'Learn about Hotel Shri Ram International at Auri More, NH-75, Anpara, Sonbhadra (PIN 231225). Established three-storey hospitality property with 40 air-conditioned rooms, dining, and banquet facilities 1.0 km from Anpara Railway Station.',
+      'Established in 2009 at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra (PIN 231225 · Plus Code 6Q59+33M), Hotel Shri Ram International is a 3-storey, 40-room hospitality property with dining, lounge, and banquet facilities.',
     breadcrumbName: 'About the Hotel',
     ogImage: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
   },
   accommodation: {
     path: '/accommodation',
     title:
-      'Accommodation & Guest Rooms in Anpara | Hotel Shri Ram International',
+      'Accommodation & 40 AC Guest Rooms in Anpara | Hotel Shri Ram International',
     description:
-      'Discover 40 furnished air-conditioned guest rooms across 3 floors at Hotel Shri Ram International, Auri More, Anpara, Sonbhadra. Practical stays for corporate engineers, power project visitors, and families.',
+      'Book from 40 furnished air-conditioned guest rooms across 3 floors with passenger elevator and 24-hour power backup at Hotel Shri Ram International, Auri More, NH-75, Anpara, Sonbhadra.',
     breadcrumbName: 'Accommodation',
     ogImage: '/assets/hotel/rooms/guest-room-main.jpg',
   },
   dining: {
     path: '/dining',
     title:
-      'Dining, Platinum Cafe & Hills Bar in Anpara | Hotel Shri Ram International',
+      'Multicuisine Restaurant, Platinum Cafe & Hills Bar | Hotel Shri Ram International, Anpara',
     description:
-      'Experience freshly prepared North Indian and Chinese dining at Hotel Shri Ram International in Auri More, Anpara. Featuring the ground-floor Platinum Cafe canopy, multicuisine restaurant, and Hills Bar & Lounge.',
-    breadcrumbName: 'Dining & Lounge',
+      'Dine at Hotel Shri Ram International, Auri More, Anpara — featuring our in-house multicuisine restaurant (North Indian, Tandoor & Chinese), ground-floor Platinum Cafe, room service, and Hills Bar & Lounge.',
+    breadcrumbName: 'Dining, Cafe & Hills Bar',
     ogImage: '/assets/hotel/dining/platinum-cafe-entrance.jpg',
   },
   facilities: {
@@ -94,7 +93,7 @@ export const SITE_PAGES_SEO: Record<PageKey, PageSeoConfig> = {
     title:
       'Indoor Banquet Hall & Hotel Facilities in Anpara | Hotel Shri Ram International',
     description:
-      'Explore verified guest amenities and the indoor banquet & conference hall at Hotel Shri Ram International, Auri More, Anpara, Sonbhadra. Elevator access, generator power backup, Wi-Fi, laundry, and on-site parking.',
+      'Host weddings, engagements, birthdays, and corporate meetings in our indoor air-conditioned banquet & conference hall at Hotel Shri Ram International, Auri More, Anpara. Elevator, 24-hour power backup, free Wi-Fi, laundry, and gated parking.',
     breadcrumbName: 'Banquet & Facilities',
     ogImage: '/assets/hotel/facilities/banquet-conference-hall.jpg',
   },
@@ -103,7 +102,7 @@ export const SITE_PAGES_SEO: Record<PageKey, PageSeoConfig> = {
     title:
       'Property Photo Gallery | Hotel Shri Ram International, Anpara, Sonbhadra',
     description:
-      'View authentic photographs of Hotel Shri Ram International at Auri More, Anpara, Sonbhadra — including the three-storey facade, Platinum Cafe entrance, air-conditioned guest rooms, Hills Bar, and indoor banquet hall.',
+      'View authentic photographs of Hotel Shri Ram International at Auri More, Anpara, Sonbhadra — including the three-storey facade, Platinum Cafe entrance, furnished AC double room, Hills Bar & Lounge, and indoor banquet hall.',
     breadcrumbName: 'Photo Gallery',
     ogImage: '/assets/hotel/exterior/hotel-facade-banner.jpg',
   },
@@ -112,16 +111,16 @@ export const SITE_PAGES_SEO: Record<PageKey, PageSeoConfig> = {
     title:
       'Location, Map & Directions to Auri More, Anpara | Hotel Shri Ram International',
     description:
-      'Find directions to Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 (Coordinates: 24.2076875, 82.7676875). Located 1.0 km from Anpara Railway Station.',
+      'Find directions to Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225 (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M · ~1.0 km from Anpara Railway Station).',
     breadcrumbName: 'Location & Directions',
     ogImage: '/assets/hotel/reception/platinum-cafe-tripadvisor.jpg',
   },
   contact: {
     path: '/contact',
     title:
-      'Contact & WhatsApp Room Enquiry | Hotel Shri Ram International, Anpara',
+      'Contact & WhatsApp Room Booking | Hotel Shri Ram International, Anpara',
     description:
-      'Contact the front desk of Hotel Shri Ram International at Auri More, Anpara, Sonbhadra (+91 95986 14567 / 05446 274049) or send a structured WhatsApp room availability and tariff enquiry.',
+      'Contact the 24-hour front desk of Hotel Shri Ram International at Auri More, Anpara, Sonbhadra (+91 95986 14567 / 05446 274049) or send an instant WhatsApp room, corporate, dining, or banquet reservation enquiry.',
     breadcrumbName: 'Contact & Booking Enquiry',
     ogImage: '/assets/hotel/exterior/hotel-facade-banner.jpg',
   },
@@ -130,15 +129,12 @@ export const SITE_PAGES_SEO: Record<PageKey, PageSeoConfig> = {
     title:
       'Frequently Asked Questions (FAQ) | Hotel Shri Ram International, Anpara',
     description:
-      'Direct answers to common questions about staying at Hotel Shri Ram International in Auri More, Anpara, Sonbhadra — location, check-in timings (11:00 AM), Anpara Railway Station distance (1.0 km), rooms, dining, and WhatsApp booking.',
+      'Direct answers to guest questions about staying at Hotel Shri Ram International in Auri More, Anpara, Sonbhadra — 40 AC guest rooms, check-in timings (11:00 AM / 11:30 AM), multicuisine dining, banquet packages, and WhatsApp booking.',
     breadcrumbName: 'Frequently Asked Questions',
     ogImage: '/assets/hotel/exterior/hotel-facade-banner.jpg',
   },
 };
 
-/**
- * Generates Next.js Metadata for any canonical route while respecting preview noindex rules.
- */
 export function buildPageMetadata(pageKey: keyof typeof SITE_PAGES_SEO): Metadata {
   const siteUrl = getCanonicalSiteUrl();
   const page = SITE_PAGES_SEO[pageKey] || SITE_PAGES_SEO.home;
@@ -165,7 +161,7 @@ export function buildPageMetadata(pageKey: keyof typeof SITE_PAGES_SEO): Metadat
           url: ogImageUrl,
           width: 1536,
           height: 1480,
-          alt: 'Hotel Shri Ram International at Auri More, Near Police Station, Anpara, Sonbhadra',
+          alt: 'Hotel Shri Ram International at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra',
         },
       ],
     },
@@ -201,13 +197,6 @@ export function buildPageMetadata(pageKey: keyof typeof SITE_PAGES_SEO): Metadat
   };
 }
 
-/**
- * Builds the linked Schema.org @graph JSON-LD for Hotel, WebSite, WebPage, and BreadcrumbList.
- * Strictly adheres to Google structured data policies:
- * - No fabricated AggregateRating or self-serving review markup.
- * - No fabricated room prices or star ratings.
- * - Stable @id references across all pages.
- */
 export function buildHotelEntityGraphJsonLd(options?: {
   pageKey?: PageKey;
   includeFaqSchema?: boolean;
@@ -223,7 +212,7 @@ export function buildHotelEntityGraphJsonLd(options?: {
   const webpageEntityId = `${pageUrl}#webpage`;
   const breadcrumbEntityId = `${pageUrl}#breadcrumb`;
 
-  const hotelNode = {
+  const hotelNode: Record<string, unknown> = {
     '@type': 'Hotel',
     '@id': hotelEntityId,
     name: HOTEL_CONFIG.name,
@@ -232,8 +221,10 @@ export function buildHotelEntityGraphJsonLd(options?: {
       HOTEL_CONFIG.hindiName,
       'Hotel Shri Ram International Anpara',
     ],
-    description: `${BUSINESS_ENTITY_DISAMBIGUATION.disambiguationStatement} Featuring 40 furnished air-conditioned guest rooms across 3 floors, ground-floor Platinum Cafe, in-house multicuisine restaurant, Hills Bar & Lounge, indoor banquet hall, and on-site parking.`,
+    description: `${BUSINESS_ENTITY_DISAMBIGUATION.disambiguationStatement} Three-storey hospitality property featuring 40 air-conditioned guest rooms, ground-floor Platinum Cafe, in-house multicuisine restaurant, Hills Bar & Lounge, indoor banquet & conference hall, passenger elevator, 24-hour power backup, and forecourt parking.`,
     url: siteUrl,
+    foundingDate: '2009',
+    numberOfRooms: ROOM_INVENTORY_FACTS.confirmedTotalRoomCount.value,
     image: [
       `${siteUrl}/assets/hotel/exterior/hotel-facade-banner.jpg`,
       `${siteUrl}/assets/hotel/reception/platinum-cafe-tripadvisor.jpg`,
@@ -248,8 +239,8 @@ export function buildHotelEntityGraphJsonLd(options?: {
     email: HOTEL_CONFIG.contact.email,
     checkinTime: '11:00',
     checkoutTime: '11:30',
-    numberOfRooms: 40,
     currenciesAccepted: 'INR',
+    paymentAccepted: 'Cash, UPI, Bank Transfer, Corporate Billing',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Auri More, Near Police Station, NH-75',
@@ -265,9 +256,12 @@ export function buildHotelEntityGraphJsonLd(options?: {
     },
     hasMap: HOTEL_CONFIG.contact.googleMapsPlaceUrl,
     sameAs: [
-      HOTEL_CONFIG.ratingsAndSources.googleMaps.url,
-      HOTEL_CONFIG.ratingsAndSources.justdial.url,
-      HOTEL_CONFIG.ratingsAndSources.tripadvisor.url,
+      KNOWN_PROPERTY_SOURCES.googleMaps.url,
+      KNOWN_PROPERTY_SOURCES.googleHotels.url,
+      KNOWN_PROPERTY_SOURCES.tripadvisor.url,
+      KNOWN_PROPERTY_SOURCES.bharatibiz.url,
+      KNOWN_PROPERTY_SOURCES.restaurantGuru.url,
+      KNOWN_PROPERTY_SOURCES.justdial.url,
     ],
     amenityFeature: HOTEL_CONFIG.verifiedFacilities.map((facility) => ({
       '@type': 'LocationFeatureSpecification',
@@ -275,14 +269,23 @@ export function buildHotelEntityGraphJsonLd(options?: {
       value: true,
     })),
     containsPlace: [
+      ...APPROVED_ACCOMMODATION_UNITS.map((unit) => ({
+        '@type': 'HotelRoom',
+        name: unit.label,
+        description: unit.description,
+      })),
       {
         '@type': 'Restaurant',
-        name: 'Platinum Cafe & In-House Multicuisine Restaurant',
-        servesCuisine: ['North Indian', 'Chinese'],
+        name: 'In-House Multicuisine Restaurant at Hotel Shri Ram International',
+        servesCuisine: ['North Indian', 'Tandoor', 'Chinese'],
+      },
+      {
+        '@type': 'CafeOrCoffeeShop',
+        name: 'Platinum Cafe (Ground-Floor Entrance Frontage)',
       },
       {
         '@type': 'BarOrPub',
-        name: 'Hills Bar & Lounge',
+        name: 'Hills Bar & Indoor Lounge',
       },
       {
         '@type': 'EventVenue',

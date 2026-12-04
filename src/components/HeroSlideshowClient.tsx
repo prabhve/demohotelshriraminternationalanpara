@@ -185,13 +185,16 @@ export const HeroSlideshowClient: React.FC = () => {
           </p>
 
           <p className="text-xs sm:text-sm text-[#E8DDD0]/95 max-w-2xl leading-relaxed">
-            Situated on National Highway 75 adjacent to Anpara Police Station
-            and just 1.0 km from Anpara Railway Station, our three-storey hotel
-            features 40 furnished air-conditioned guest rooms, ground-floor{' '}
-            <strong className="text-[#F6F1E8]">Platinum Cafe</strong>, in-house
-            multicuisine dining,{' '}
+            Situated on National Highway 75 adjacent to Anpara Police Station at
+            Auri More (Plus Code: 6Q59+33M), our three-storey hospitality
+            property features{' '}
+            <strong className="text-[#F6F1E8]">
+              {HOTEL_CONFIG.totalRooms} air-conditioned guest rooms
+            </strong>
+            , an in-house multicuisine restaurant, ground-floor{' '}
+            <strong className="text-[#F6F1E8]">Platinum Cafe</strong>,{' '}
             <strong className="text-[#F6F1E8]">Hills Bar &amp; Lounge</strong>,
-            and a spacious indoor banquet hall.
+            and an indoor banquet &amp; conference hall.
           </p>
 
           {/* Primary, Secondary & WhatsApp CTA Buttons (Stack on <420px phones, inline on larger widths) */}

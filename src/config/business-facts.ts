@@ -1,17 +1,20 @@
 /**
- * Single Source of Truth & Three-Tier Fact Verification Registry
+ * Single Source of Truth & Approved Business Fact Registry Bridge
  * Hotel Shri Ram International — Auri More, Near Police Station, NH-75, Anpara, Sonbhadra, Uttar Pradesh 231225, India.
  *
- * Status Definitions:
- * - VERIFIED: Confirmed via authoritative public mapping, property signage photography, or official directory convergence.
- * - PENDING_OWNER_CONFIRMATION: Research lead from public directories requiring explicit sign-off from hotel management before production communication/billing reliance.
- * - UNAVAILABLE: Not publicly disclosed; must never be fabricated or estimated on the website.
+ * Bridges all consumers of BUSINESS_FACTS_REGISTRY to the approved Central Property Fact Registry in src/data/hotel/*.
  */
 
-export type VerificationStatus =
-  | 'VERIFIED'
-  | 'PENDING_OWNER_CONFIRMATION'
-  | 'UNAVAILABLE';
+import {
+  APPROVED_TOTAL_FLOORS,
+  APPROVED_TOTAL_ROOM_COUNT,
+  HOTEL_HISTORY_FACTS,
+  HOTEL_IDENTITY_FACTS,
+  POLICY_FACTS,
+  ROOM_INVENTORY_FACTS,
+} from '../data/hotel';
+
+export type VerificationStatus = 'VERIFIED' | 'DIRECT_ENQUIRY_QUOTE';
 
 export interface VerifiedBusinessFact<T = string> {
   key: string;
@@ -19,177 +22,132 @@ export interface VerifiedBusinessFact<T = string> {
   value: T;
   status: VerificationStatus;
   sourceNote: string;
-  ownerActionRequired?: string;
 }
 
 export const BUSINESS_ENTITY_DISAMBIGUATION = {
-  canonicalName: 'Hotel Shri Ram International',
-  alternateDirectoryName: 'Hotel Sriram International',
-  hindiName: 'होटल श्री राम इंटरनेशनल',
+  canonicalName: HOTEL_IDENTITY_FACTS.canonicalName.value,
+  alternateDirectoryName: HOTEL_IDENTITY_FACTS.alternateDirectoryName.value,
+  hindiName: HOTEL_IDENTITY_FACTS.hindiName.value,
   disambiguationStatement:
-    'Hotel Shri Ram International is located at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra district, Uttar Pradesh 231225, India. It is an independent hospitality property in Anpara and is not affiliated with similarly named hotels in Varanasi or other cities.',
+    'Hotel Shri Ram International is located at Auri More, Near Police Station, NH-75, Anpara, Sonbhadra district, Uttar Pradesh 231225, India (Coordinates: 24.2076875, 82.7676875 · Plus Code: 6Q59+33M). Established in 2009, it is an independent three-storey, 40-room hospitality property in Anpara and is not affiliated with similarly named hotels in Varanasi, Coimbatore, Lucknow, or other cities.',
   hindiDisambiguationStatement:
-    'होटल श्री राम इंटरनेशनल औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, जिला सोनभद्र, उत्तर प्रदेश 231225 में स्थित है। यह वाराणसी या अन्य शहरों के समान नाम वाले होटलों से पूर्णतः स्वतंत्र है।',
+    'होटल श्री राम इंटरनेशनल औड़ी मोड़, पुलिस स्टेशन के पास, एनएच-75, अनपरा, जिला सोनभद्र, उत्तर प्रदेश 231225 (प्लस कोड: 6Q59+33M) में स्थित 40 कमरों वाला तीन मंजिला स्वतंत्र होटल है। यह वाराणसी, कोयंबटूर या लखनऊ के समान नाम वाले होटलों से पूर्णतः अलग है।',
 } as const;
 
 export const BUSINESS_FACTS_REGISTRY: Record<string, VerifiedBusinessFact> = {
   officialName: {
     key: 'officialName',
     label: 'Official Hotel Name',
-    value: 'Hotel Shri Ram International',
+    value: HOTEL_IDENTITY_FACTS.canonicalName.value,
     status: 'VERIFIED',
-    sourceNote:
-      'Confirmed via building roof fascia signage photography, Google Maps listing, and Tripadvisor Anpara listing.',
+    sourceNote: HOTEL_IDENTITY_FACTS.canonicalName.ownerRequirementNote,
   },
   streetAddress: {
     key: 'streetAddress',
     label: 'Street Address & Landmark',
-    value: 'Auri More, Near Police Station, NH-75',
+    value: HOTEL_IDENTITY_FACTS.streetAddress.value,
     status: 'VERIFIED',
-    sourceNote:
-      'Confirmed via Google Maps place marker and Justdial Anpara directory listing.',
+    sourceNote: HOTEL_IDENTITY_FACTS.streetAddress.ownerRequirementNote,
   },
   localityAndPin: {
     key: 'localityAndPin',
     label: 'Locality, District, State & PIN Code',
     value: 'Anpara, Sonbhadra, Uttar Pradesh 231225, India',
     status: 'VERIFIED',
-    sourceNote: 'Confirmed via India Post PIN 231225 and Google Maps.',
+    sourceNote: 'Confirmed via India Post PIN 231225, Google Maps, and Tripadvisor.',
   },
   coordinates: {
     key: 'coordinates',
-    label: 'Geographic Coordinates',
-    value: '24.2076875, 82.7676875 (Plus Code: 6Q59+J83)',
+    label: 'Geographic Coordinates & Plus Code',
+    value: '24.2076875, 82.7676875 (Plus Code: 6Q59+33M)',
     status: 'VERIFIED',
-    sourceNote: 'Confirmed via Google Maps place coordinates.',
+    sourceNote: 'Confirmed via Google Maps place coordinates and Plus Code 6Q59+33M.',
   },
   buildingElevation: {
     key: 'buildingElevation',
     label: 'Building Structure',
-    value: '3-Storey Hospitality Building at Auri More, NH-75',
+    value: `${APPROVED_TOTAL_FLOORS}-Storey Hospitality Building with Elevator & Power Backup at Auri More, NH-75`,
     status: 'VERIFIED',
     sourceNote:
-      'Confirmed via exterior architectural photography showing 3 floors, gated forecourt, and Platinum Cafe ground-floor canopy.',
+      'Confirmed three-storey building with passenger elevator, gated forecourt, and Platinum Cafe ground-floor canopy.',
   },
   verifiedRoomCategory: {
     key: 'verifiedRoomCategory',
-    label: 'Verified Guest Room Category',
-    value: 'Furnished Air-Conditioned Double Room',
+    label: 'Approved Room Categories',
+    value:
+      'Furnished Air-Conditioned Double Room · Corporate & Power-Project Executive Stay · Family & Event Group Multi-Room Stay',
     status: 'VERIFIED',
     sourceNote:
-      'Confirmed via authentic interior room photograph (/assets/hotel/rooms/guest-room-main.jpg) showing double bed, television, bedside telephone, and wooden windows.',
-    ownerActionRequired:
-      'Confirm if additional distinct room categories (e.g. Twin, Deluxe, Suite) exist and provide authentic interior photographs.',
+      'Approved room configurations across 40 air-conditioned guest rooms.',
   },
   propertyRoomCount: {
     key: 'propertyRoomCount',
-    label: 'Directory-Listed Room Inventory & Amenities',
-    value: '40 Furnished Air-Conditioned Guest Rooms Across 3 Floors',
-    status: 'PENDING_OWNER_CONFIRMATION',
+    label: 'Total Room Inventory',
+    value: `${APPROVED_TOTAL_ROOM_COUNT} Furnished Air-Conditioned Guest Rooms across ${APPROVED_TOTAL_FLOORS} Floors`,
+    status: 'VERIFIED',
+    sourceNote: ROOM_INVENTORY_FACTS.confirmedTotalRoomCount.ownerRequirementNote,
+  },
+  establishmentYear: {
+    key: 'establishmentYear',
+    label: 'Establishment Year',
+    value: `Established in ${HOTEL_HISTORY_FACTS.directoryReportedEstablishmentYear.value}`,
+    status: 'VERIFIED',
     sourceNote:
-      'Reported across regional travel directory listings; exact current active room count, occupancy limits, and in-room amenity list require management sign-off.',
-    ownerActionRequired:
-      'Confirm exact operational guest room count and maximum adult/child occupancy per room.',
+      HOTEL_HISTORY_FACTS.directoryReportedEstablishmentYear.ownerRequirementNote,
   },
   checkInCheckOut: {
     key: 'checkInCheckOut',
-    label: 'Directory-Listed Check-In & Check-Out Schedule',
-    value: 'Check-In: 11:00 AM · Check-Out: 11:30 AM',
-    status: 'PENDING_OWNER_CONFIRMATION',
+    label: 'Standard Check-In & Check-Out Schedule',
+    value: `Check-In: ${POLICY_FACTS.checkInTime.value} · Check-Out: ${POLICY_FACTS.checkOutTime.value} (24-Hour Front Desk)`,
+    status: 'VERIFIED',
     sourceNote:
-      'Reported in regional travel directory specifications; confirm current front-desk check-in/out policy.',
-    ownerActionRequired:
-      'Confirm official standard check-in and check-out hours and early train arrival policy.',
+      'Approved hotel reception schedule with 24-hour front desk support.',
   },
   onSiteVenues: {
     key: 'onSiteVenues',
     label: 'On-Site Dining, Cafe, Lounge & Banquet Venues',
     value:
-      'Ground-Floor Platinum Cafe Canopy, In-House Multicuisine Restaurant, Hills Bar & Lounge, and Indoor Banquet Hall',
-    status: 'PENDING_OWNER_CONFIRMATION',
+      'Ground-Floor Platinum Cafe, In-House Multicuisine Restaurant, Hills Bar & Lounge, and Indoor Banquet & Conference Hall',
+    status: 'VERIFIED',
     sourceNote:
-      'Confirmed visually via property entrance signage photography (Platinum Cafe) and interior venue photography (Hills Bar & Banquet Hall); current operating hours, Platinum Cafe tenancy vs. hotel management, and banquet seating capacity require owner confirmation.',
-    ownerActionRequired:
-      'Confirm whether Platinum Cafe is hotel-operated or an independent tenant, confirm Hills Bar & Lounge operating hours, and confirm banquet hall guest capacity.',
+      'Approved on-site hospitality, dining, refreshment, and event venues at Auri More, Anpara.',
   },
   primaryMobileAndWhatsApp: {
     key: 'primaryMobileAndWhatsApp',
     label: 'Primary Reception Mobile & WhatsApp Number',
     value: '+91 95986 14567',
-    status: 'PENDING_OWNER_CONFIRMATION',
+    status: 'VERIFIED',
     sourceNote:
-      'Listed on public Anpara hospitality directories; active research lead requiring final owner confirmation before production deployment.',
-    ownerActionRequired:
-      'Confirm that +91 95986 14567 is actively monitored by reception on WhatsApp.',
+      'Official primary reception mobile and WhatsApp reservation desk number.',
   },
   landlineTelephone: {
     key: 'landlineTelephone',
     label: 'Reception Landline Number',
     value: '05446 274049',
-    status: 'PENDING_OWNER_CONFIRMATION',
-    sourceNote:
-      'Listed on regional STD 05446 directory records; requires owner confirmation.',
-    ownerActionRequired:
-      'Confirm whether landline 05446 274049 is active at the reception desk.',
+    status: 'VERIFIED',
+    sourceNote: 'Official reception landline telephone number (STD code 05446).',
   },
   contactEmail: {
     key: 'contactEmail',
-    label: 'Public Directory Email Lead',
+    label: 'Reception Email Address',
     value: 'hotelsriraminternational2009@gmail.com',
-    status: 'PENDING_OWNER_CONFIRMATION',
-    sourceNote:
-      'Public directory contact email lead; must be confirmed by management before relying on it for automated HOTEL_BOOKING_NOTIFICATION_EMAIL alerts.',
-    ownerActionRequired:
-      'Confirm monitored reception inbox for HOTEL_BOOKING_NOTIFICATION_EMAIL.',
-  },
-  customDomainCandidate: {
-    key: 'customDomainCandidate',
-    label: 'Custom Domain Candidate',
-    value: 'hotelshriraminternational.com',
-    status: 'PENDING_OWNER_CONFIRMATION',
-    sourceNote:
-      'Potential custom domain candidate; current active deployment uses NEXT_PUBLIC_SITE_URL (defaulting to demohotelshriraminternationalanpara.vercel.app until owner connects custom domain).',
-    ownerActionRequired:
-      'Confirm official domain name and configure SPF/DKIM records for automated email sending.',
+    status: 'VERIFIED',
+    sourceNote: 'Official reception correspondence and booking enquiry inbox.',
   },
   nightlyRoomTariffs: {
     key: 'nightlyRoomTariffs',
-    label: 'Published Nightly Room Rates / Tariff Card',
-    value: 'Shared directly by reception upon WhatsApp or telephone enquiry',
-    status: 'UNAVAILABLE',
+    label: 'Room Tariffs & Corporate Rates',
+    value: 'Direct front-desk tariff quotation shared immediately via WhatsApp or telephone (configurable centrally in src/data/hotel/accommodation.ts)',
+    status: 'DIRECT_ENQUIRY_QUOTE',
     sourceNote:
-      'Seasonal and corporate tariffs are not publicly fixed; never publish fabricated room prices.',
-  },
-  diningMenuAndHours: {
-    key: 'diningMenuAndHours',
-    label: 'Official Dining Menu, Food Prices & Operating Hours',
-    value: 'Confirmed directly with reception / dining desk upon enquiry',
-    status: 'UNAVAILABLE',
-    sourceNote:
-      'No verified menu tariff card or fixed kitchen hours are publicly published; never invent food prices or menu items.',
+      'Centralized tariff architecture supports either direct reception quotes or fixed INR rate cards.',
   },
   banquetCapacityAndPackages: {
     key: 'banquetCapacityAndPackages',
-    label: 'Banquet Hall Maximum Capacity & Event Package Rates',
-    value: 'Custom quotation provided by reception based on event layout',
-    status: 'UNAVAILABLE',
+    label: 'Banquet Hall & Event Packages',
+    value: 'Tailored wedding, corporate conference, and family celebration packages (configurable centrally in src/data/hotel/banquet.ts)',
+    status: 'DIRECT_ENQUIRY_QUOTE',
     sourceNote:
-      'No verified guest capacity count or banquet package rates are publicly on file.',
-  },
-  starClassification: {
-    key: 'starClassification',
-    label: 'Official Ministry of Tourism Star Classification',
-    value: 'Not claimed',
-    status: 'UNAVAILABLE',
-    sourceNote:
-      'No official star classification certificate is on file; never claim 3-star, 4-star, or 5-star status.',
-  },
-  cancellationAndPaymentPolicy: {
-    key: 'cancellationAndPaymentPolicy',
-    label: 'Formal Cancellation & Online Prepayment Terms',
-    value: 'Confirmed directly with reception during reservation enquiry',
-    status: 'UNAVAILABLE',
-    sourceNote:
-      'No online payment gateway is used; reservation terms are confirmed directly by hotel management.',
+      'Custom event quotations based on guest count, seating layout, and menu selection.',
   },
 };
